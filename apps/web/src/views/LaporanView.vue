@@ -58,6 +58,7 @@ function exportCsv() {
   rows.push(['RINGKASAN', '', '', 'Total Transfer (incl. pelunasan)', '', '', sum.value.totalTransfer, '', ''])
   rows.push(['RINGKASAN', '', '', 'Total Diskon', '', '', sum.value.totalDiskon, '', ''])
   rows.push(['RINGKASAN', '', '', 'Piutang Belum Lunas (Periode)', '', '', sum.value.totalPiutang, '', ''])
+  rows.push(['RINGKASAN', '', '', 'Piutang Belum Lunas (Semua Periode)', '', '', store.totalUnpaidAll, '', ''])
   rows.push(['RINGKASAN', '', '', 'Total Pemasukan Diterima', '', '', sum.value.totalPemasukan, '', ''])
   rows.push(['RINGKASAN', '', '', 'Total Pengeluaran', '', '', sum.value.totalPengeluaran, '', ''])
   rows.push(['RINGKASAN', '', '', 'Sisa / Bersih', '', '', sum.value.sisa, '', ''])
@@ -100,7 +101,13 @@ function exportCsv() {
       <div class="p-3"><div class="label">Total Cash</div><div class="font-mono font-bold text-sm tabular-nums text-apotek">{{ formatRp(sum.totalCash) }}</div></div>
       <div class="p-3"><div class="label">Total Transfer</div><div class="font-mono font-bold text-sm tabular-nums text-transfer">{{ formatRp(sum.totalTransfer) }}</div></div>
       <div class="p-3"><div class="label">Diskon</div><div class="font-mono font-bold text-sm tabular-nums text-muted">{{ formatRp(sum.totalDiskon) }}</div></div>
-      <div class="p-3 bg-warn-soft/50"><div class="label text-warn">Piutang Aktif</div><div class="font-mono font-bold text-sm tabular-nums text-warn">{{ formatRp(store.totalUnpaidAll) }}</div></div>
+      <div class="p-3 bg-warn-soft/50">
+        <div class="label text-warn">Piutang Periode</div>
+        <div class="font-mono font-bold text-sm tabular-nums text-warn">{{ formatRp(sum.totalPiutang) }}</div>
+        <div v-if="store.totalUnpaidAll !== sum.totalPiutang" class="font-mono text-[10px] text-warn/80 mt-0.5 tabular-nums">
+          Total aktif: {{ formatRp(store.totalUnpaidAll) }}
+        </div>
+      </div>
       <div class="p-3 bg-danger-soft/50"><div class="label text-danger">Pengeluaran</div><div class="font-mono font-bold text-sm tabular-nums text-danger">{{ formatRp(sum.totalPengeluaran) }}</div></div>
       <div class="p-3 bg-apotek text-white">
         <div class="text-[11px] font-semibold uppercase tracking-wider text-white/75 mb-1">Sisa / Bersih</div>

@@ -311,13 +311,14 @@ export const useApotekStore = defineStore('apotek', () => {
         routeLabel: 'Kasir'
       })
       for (const pay of (s.payments || [])) {
+        const isRev = s.status === RECORD_STATUS.REVERSED
         items.push({
           key: `pay-${pay.id}`,
           type: 'sale',
-          tag: 'BAYAR HUTANG',
-          cls: 'text-apotek',
+          tag: isRev ? 'BAYAR (BATAL)' : 'BAYAR HUTANG',
+          cls: isRev ? 'text-muted' : 'text-apotek',
           title: `Bayar ${s.id} (${s.pelangganNama || 'Pelanggan'}) ${formatRp(pay.nominal)}`,
-          detail: `${pay.metode.toUpperCase()}${pay.catatan ? ' · ' + pay.catatan : ''}`,
+          detail: `${pay.metode.toUpperCase()}${pay.catatan ? ' · ' + pay.catatan : ''}${isRev ? ' · Nota induk dibatalkan' : ''}`,
           actorId: pay.dibuatOleh,
           actor: getActorName(pay.dibuatOleh),
           ts: pay.dibuatPada,

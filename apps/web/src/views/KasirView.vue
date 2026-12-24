@@ -166,7 +166,11 @@ function startEditSale(sale) {
   pelangganNama.value = sale.pelangganNama || ''
   jatuhTempo.value = sale.jatuhTempo || ''
   dpNominal.value = 0
-  store.notify(`Mode edit ${sale.id}. Nota lama otomatis di-reverse saat simpan.`)
+  if (sale.metode === 'hutang' && (sale.terbayar || 0) > 0) {
+    store.notify(`Perhatian: ${sale.id} sudah dibayar ${formatRp(sale.terbayar)}. Pembayaran lama akan dibatalkan — isi ulang DP bila perlu.`, 'error')
+  } else {
+    store.notify(`Mode edit ${sale.id}. Nota lama otomatis di-reverse saat simpan.`)
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
