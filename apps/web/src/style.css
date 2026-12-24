@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    background-color: #F6F4EF;
+    color: #17211C;
+  }
+  button, input, select, textarea {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apotek focus-visible:ring-offset-1;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-[4px] border transition-transform active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed;
+}
+.btn-primary {
+  @apply btn bg-apotek text-white border-apotek hover:bg-apotek-hover;
+}
+.btn-ghost {
+  @apply btn bg-white text-ink border-line hover:bg-paper hover:border-line-strong;
+}
+.btn-danger {
+  @apply btn bg-white text-danger border-danger/40 hover:bg-danger-soft;
+}
+.btn-danger-solid {
+  @apply btn bg-danger text-white border-danger hover:opacity-90;
+}
+.field {
+  @apply w-full bg-white border border-line rounded-[4px] px-2.5 py-1.5 text-sm text-ink placeholder:text-muted/70;
+}
+.label {
+  @apply block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1;
+}
+.panel {
+  @apply bg-surface border border-line rounded-[6px];
+}
+.th {
+  @apply px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted border-b border-line bg-paper/70 whitespace-nowrap;
+}
+.td {
+  @apply px-3 py-2.5 text-sm border-b border-line/70;
+}

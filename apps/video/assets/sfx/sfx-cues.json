@@ -1,0 +1,39 @@
+{
+  "note": "Optional Foley cues aligned to GSAP beats. Add local royalty-free WAV/MP3 files under assets/sfx/ and wire as <audio data-start='...' data-track-index='11'> if desired.",
+  "episodes": {
+    "ep01-kasir-racikan": [
+      { "t": 0.0, "type": "whoosh_in", "note": "Hook headline slap" },
+      { "t": 3.8, "type": "click", "note": "Tap tab Kasir" },
+      { "t": 6.4, "type": "click", "note": "Tap R Demam (5)" },
+      { "t": 9.8, "type": "pop", "note": "Arrow draws to Simpan button" },
+      { "t": 11.2, "type": "click", "note": "Tap Simpan Transaksi" },
+      { "t": 13.0, "type": "stamp", "note": "TERPOTONG -5 stamp reveal" },
+      { "t": 20.5, "type": "whoosh_out", "note": "CTA Part 2 card" }
+    ],
+    "ep02-reverse-audit": [
+      { "t": 0.0, "type": "whoosh_in", "note": "Hook salah klik" },
+      { "t": 4.2, "type": "click", "note": "Tap tab Audit" },
+      { "t": 9.2, "type": "pop", "note": "Dashed box locks TRX-20261222-005" },
+      { "t": 11.0, "type": "click", "note": "Tap Reverse" },
+      { "t": 12.6, "type": "stamp", "note": "REVERSED + LOG PERMANEN" },
+      { "t": 19.0, "type": "whoosh_out", "note": "CTA Part 3 card" }
+    ],
+    "ep03-harga-histori": [
+      { "t": 0.0, "type": "whoosh_in", "note": "Hook harga naik" },
+      { "t": 4.4, "type": "click", "note": "Tap tab Stok" },
+      { "t": 7.0, "type": "click", "note": "Select A0002 Amlodipine 10mg HJ" },
+      { "t": 10.6, "type": "click", "note": "Tap Simpan Harga Baru" },
+      { "t": 12.2, "type": "stamp", "note": "HISTORI TERCATAT" },
+      { "t": 16.5, "type": "pop", "note": "Dashed lock on old invoice Rp8.000" },
+      { "t": 20.8, "type": "whoosh_out", "note": "CTA Part 4 card" }
+    ],
+    "ep04-keluar-rekap": [
+      { "t": 0.0, "type": "whoosh_in", "note": "Hook tutup kas malam" },
+      { "t": 3.8, "type": "click", "note": "Tap tab Keluar" },
+      { "t": 6.0, "type": "pop", "note": "Expense rows cascade in" },
+      { "t": 12.4, "type": "click", "note": "Tap tab Rekap" },
+      { "t": 15.6, "type": "stamp", "note": "BERSIH Rp349.500" },
+      { "t": 21.8, "type": "whoosh_out", "note": "Outro selesai" }
+    ]
+  }
+}

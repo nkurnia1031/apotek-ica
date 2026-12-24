@@ -1,0 +1,14 @@
+{
+  "name": "apotek-ica",
+  "private": true,
+  "version": "1.0.0",
+  "description": "All-in-one monorepo: Vue 3 MVP (apps/web), backend starter (apps/api), and HyperFrames 9:16 demo series (apps/video).",
+  "scripts": {
+    "web:install": "npm --prefix apps/web install",
+    "web:dev": "npm --prefix apps/web run dev",
+    "web:build": "npm --prefix apps/web run build",
+    "video:lint": "npm --prefix apps/video run lint",
+    "video:preview": "npm --prefix apps/video run preview",
+    "video:render:all": "npm --prefix apps/video run render:all"
+  }
+}

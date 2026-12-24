@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apotek Ica — HyperFrames Demo Series (9:16)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+</head>
+<body>
+  <div id="root" class="stage" data-composition-id="apotek-ica-hub" data-start="0" data-width="1080" data-height="1920" data-duration="6.0">
+    <div class="progress-rail"><div id="hub-prog" class="progress-fill"></div></div>
+
+    <div class="ep-header">
+      <div class="ep-pill"><span class="ep-dot"></span><span>APOTEK ICA</span></div>
+      <div class="ep-tag">HYPERFRAMES 9:16</div>
+    </div>
+
+    <div id="hub-banner" class="beat-banner" style="top:160px;">
+      <h1 class="beat-headline" style="font-size:68px;">4 VIDEO DEMO<br /><span class="hl-verm">ANTI-SLOP</span> MVP</h1>
+      <p class="beat-sub" style="font-size:28px;margin-top:16px;">Vue 3 Kasir, Racikan, Audit Reverse, Harga &amp; Rekap Kas.</p>
+    </div>
+
+    <div style="position:absolute;left:56px;right:56px;top:490px;display:flex;flex-direction:column;gap:20px;">
+      <a href="./compositions/ep01-kasir-racikan.html" class="panel-strong hub-card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;padding:28px;">
+        <div>
+          <div class="mono" style="font-size:18px;font-weight:700;color:var(--vermilion);">EP 01 · 24.0s</div>
+          <div style="font-size:32px;font-weight:700;margin-top:6px;">Kasir &amp; Racikan Auto-Potong</div>
+          <div style="font-size:22px;color:var(--muted);margin-top:4px;">R Demam (5) → GRATHEOS &amp; DEXTEEM -5</div>
+        </div>
+        <span class="badge badge-ink" style="font-size:18px;">BUKA →</span>
+      </a>
+
+      <a href="./compositions/ep02-reverse-audit.html" class="panel-strong hub-card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;padding:28px;">
+        <div>
+          <div class="mono" style="font-size:18px;font-weight:700;color:var(--vermilion);">EP 02 · 22.5s</div>
+          <div style="font-size:32px;font-weight:700;margin-top:6px;">Salah Input? Reverse + Log</div>
+          <div style="font-size:22px;color:var(--muted);margin-top:4px;">Stok balik utuh, audit log tetap permanen</div>
+        </div>
+        <span class="badge badge-ink" style="font-size:18px;">BUKA →</span>
+      </a>
+
+      <a href="./compositions/ep03-harga-histori.html" class="panel-strong hub-card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;padding:28px;">
+        <div>
+          <div class="mono" style="font-size:18px;font-weight:700;color:var(--vermilion);">EP 03 · 24.2s</div>
+          <div style="font-size:32px;font-weight:700;margin-top:6px;">Ubah Harga Tetap &amp; Histori</div>
+          <div style="font-size:22px;color:var(--muted);margin-top:4px;">Amlo 10 HJ: siapa, kapan, lama → baru</div>
+        </div>
+        <span class="badge badge-ink" style="font-size:18px;">BUKA →</span>
+      </a>
+
+      <a href="./compositions/ep04-keluar-rekap.html" class="panel-strong hub-card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;padding:28px;">
+        <div>
+          <div class="mono" style="font-size:18px;font-weight:700;color:var(--vermilion);">EP 04 · 25.3s</div>
+          <div style="font-size:32px;font-weight:700;margin-top:6px;">Pengeluaran &amp; Tutup Kas</div>
+          <div style="font-size:22px;color:var(--muted);margin-top:4px;">Investor, Belanja Icha, Sales → Bersih Rp349.500</div>
+        </div>
+        <span class="badge badge-ink" style="font-size:18px;">BUKA →</span>
+      </a>
+    </div>
+
+    <div class="panel" style="position:absolute;left:56px;right:56px;bottom:190px;background:var(--ink);color:#F6F4EF;border-color:var(--ink);padding:24px 28px;">
+      <div class="mono" style="font-size:18px;color:#F59E0B;margin-bottom:8px;">RENDER COMMAND</div>
+      <div class="mono" style="font-size:24px;font-weight:600;">npm run render:all</div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#hub-prog", { scaleX: 1, duration: 6.0, ease: "none" }, 0);
+    tl.from(".hub-card", { y: 24, opacity: 0, duration: 0.45, stagger: 0.12, ease: "power3.out" }, 0.15);
+    window.__timelines["apotek-ica-hub"] = tl;
+  </script>
+</body>
+</html>

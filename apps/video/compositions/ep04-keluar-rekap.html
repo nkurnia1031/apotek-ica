@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>EP 04 — Pengeluaran, Investor &amp; Tutup Kas Harian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+</head>
+<body>
+  <div id="root" class="stage" data-composition-id="ep04-keluar-rekap" data-start="0" data-width="1080" data-height="1920" data-duration="25.3">
+    <audio id="vo-ep04" src="../assets/vo/ep04_keluar_rekap.wav" data-start="0" data-track-index="10"></audio>
+
+    <div class="progress-rail"><div id="prog" class="progress-fill"></div></div>
+
+    <div class="ep-header">
+      <div class="ep-pill"><span class="ep-dot"></span><span>EP 04 / 04</span></div>
+      <div class="ep-tag">KELUAR &amp; REKAP</div>
+    </div>
+
+    <div id="banner-1" class="beat-banner clip" data-start="0" data-duration="5.0" data-track-index="1">
+      <h1 class="beat-headline">JAM <span class="hl-verm">TUTUP</span> APOTEK</h1>
+      <p class="beat-sub">Hitung kas nggak perlu ngantuk pakai kalkulator.</p>
+    </div>
+
+    <div id="banner-2" class="beat-banner clip" data-start="5.0" data-duration="7.2" data-track-index="1" style="opacity:0;">
+      <h1 class="beat-headline">FORMAT <span class="hl-green">EXCEL LAMA</span></h1>
+      <p class="beat-sub">Investor, Belanja Uang Icha, Sales, Bensin, Makan.</p>
+    </div>
+
+    <div id="banner-3" class="beat-banner clip" data-start="12.2" data-duration="8.6" data-track-index="1" style="opacity:0;">
+      <h1 class="beat-headline">BERSIH <span class="hl-verm">OTOMATIS</span></h1>
+      <p class="beat-sub">Rekap harian 22 Des 2026 langsung balance.</p>
+    </div>
+
+    <div id="banner-4" class="beat-banner clip" data-start="20.8" data-duration="4.5" data-track-index="1" style="opacity:0;">
+      <h1 class="beat-headline">BERES <span class="hl-green">HITUNGAN DETIK</span></h1>
+      <p class="beat-sub">Full MVP Vue 3 Apotek Ica siap dipakai.</p>
+    </div>
+
+    <div id="mvp-frame" class="mvp-frame">
+      <div class="mvp-topbar">
+        <div class="mvp-brand">
+          <div class="mvp-plus">+</div>
+          <div>
+            <div class="mvp-brand-title">Apotek Ica</div>
+            <div id="sub-view" class="mvp-brand-sub">Pengeluaran · 22 Des 2026</div>
+          </div>
+        </div>
+        <div class="mvp-actor">Kasir: Ica</div>
+      </div>
+
+      <div class="mvp-body">
+        <!-- View 1: PengeluaranView -->
+        <div id="view-keluar">
+          <div class="section-label">Pos Pengeluaran Harian (Format Excel)</div>
+          <div class="panel-strong">
+            <div class="row-ledger exp-row">
+              <div><div style="font-size:21px;font-weight:700;">Investor</div><span class="badge badge-ink">modal_investor</span></div>
+              <div class="mono" style="font-size:24px;font-weight:700;">Rp500.000</div>
+            </div>
+            <div class="row-ledger exp-row">
+              <div><div style="font-size:21px;font-weight:700;">Belanja Uang Icha</div><span class="badge badge-ink">belanja_sales</span></div>
+              <div class="mono" style="font-size:24px;font-weight:700;">Rp400.000</div>
+            </div>
+            <div class="row-ledger exp-row">
+              <div><div style="font-size:21px;font-weight:700;">Sales Dodo</div><span class="badge badge-ink">belanja_sales</span></div>
+              <div class="mono" style="font-size:24px;font-weight:700;">Rp341.000</div>
+            </div>
+            <div class="row-ledger exp-row">
+              <div><div style="font-size:21px;font-weight:700;">Sales Madu Enak</div><span class="badge badge-ink">belanja_sales</span></div>
+              <div class="mono" style="font-size:24px;font-weight:700;">Rp237.000</div>
+            </div>
+            <div class="row-ledger exp-row">
+              <div><div style="font-size:21px;font-weight:700;">Bensin Belanja</div><span class="badge badge-ink">operasional</span></div>
+              <div class="mono" style="font-size:24px;font-weight:700;">Rp30.000</div>
+            </div>
+            <div class="row-ledger exp-row">
+              <div><div style="font-size:21px;font-weight:700;">Makan Ber2 @20.000</div><span class="badge badge-ink">makan</span></div>
+              <div class="mono" style="font-size:24px;font-weight:700;">Rp40.000</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 2: LaporanView (22 Des 2026) -->
+        <div id="view-rekap" style="display:none;">
+          <div class="section-label">Rekap Kas Harian · 22 Des 2026</div>
+          <div class="panel" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="mono" style="font-size:17px;color:var(--muted);">PEMASUKAN CASH</div>
+              <div class="mono" style="font-size:40px;font-weight:700;color:var(--apotek);margin-top:4px;">Rp3.178.000</div>
+            </div>
+            <span class="badge badge-green">MASUK</span>
+          </div>
+
+          <div class="panel" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="mono" style="font-size:17px;color:var(--muted);">TOTAL PENGELUARAN</div>
+              <div class="mono" style="font-size:40px;font-weight:700;color:var(--danger);margin-top:4px;">Rp2.828.500</div>
+            </div>
+            <span class="badge badge-red">KELUAR</span>
+          </div>
+
+          <div id="card-bersih" class="panel-strong" style="background:var(--apotek);color:#FFFFFF;border-color:var(--ink);padding:28px;">
+            <div class="mono" style="font-size:18px;letter-spacing:0.08em;color:#D1FAE5;">PENDAPATAN BERSIH</div>
+            <div class="mono" style="font-size:58px;font-weight:700;margin-top:8px;">Rp349.500</div>
+            <div style="margin-top:12px;font-size:20px;color:#E5F0EB;">Rp3.178.000 − Rp2.828.500 = Rp349.500</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mvp-bottomnav">
+        <div class="mvp-navitem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+          <span>Kasir</span>
+        </div>
+        <div class="mvp-navitem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Stok</span>
+        </div>
+        <div id="nav-keluar" class="mvp-navitem active">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Keluar</span>
+        </div>
+        <div id="nav-rekap" class="mvp-navitem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15V9M12 15V5M17 15v-4"/></svg>
+          <span>Rekap</span>
+        </div>
+        <div class="mvp-navitem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Audit</span>
+        </div>
+      </div>
+    </div>
+
+    <svg class="annot-layer" viewBox="0 0 1080 1920">
+      <defs>
+        <marker id="arrow-v4" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+          <path d="M0 1 L11 6 L0 11 z" fill="#D9480F" />
+        </marker>
+      </defs>
+      <path id="arr-rekap" d="M 730 1250 Q 730 1320 730 1358" fill="none" stroke="#D9480F" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-v4)" stroke-dasharray="140" stroke-dashoffset="140" />
+      <rect id="dash-bersih" x="78" y="838" width="924" height="222" rx="6" fill="none" stroke="#D9480F" stroke-width="6" stroke-dasharray="14 10" opacity="0" />
+    </svg>
+
+    <div id="tap-rekap" class="tap-dot" style="left:730px;top:1395px;"></div>
+    <div id="stamp-ok" class="stamp" style="right:88px;top:790px;">BALANCE OK</div>
+
+    <div class="capcut-zone">
+      <div id="capcut-box" class="capcut-box"></div>
+    </div>
+
+    <div class="ep-footer">
+      <span>APOTEK ICA · VUE 3 MVP</span>
+      <span>PART 4/4 · END OF SERIES</span>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to("#prog", { scaleX: 1, duration: 25.3, ease: "none" }, 0);
+    tl.fromTo("#mvp-frame", { scale: 0.96, y: 18 }, { scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
+
+    tl.to("#banner-1", { opacity: 0, y: -16, duration: 0.25 }, 4.75);
+    tl.fromTo("#banner-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 5.0);
+    tl.to("#banner-2", { opacity: 0, y: -16, duration: 0.25 }, 11.95);
+    tl.fromTo("#banner-3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 12.2);
+    tl.to("#banner-3", { opacity: 0, y: -16, duration: 0.25 }, 20.55);
+    tl.fromTo("#banner-4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 20.8);
+
+    tl.from(".exp-row", { x: -24, opacity: 0, duration: 0.3, stagger: 0.22, ease: "power2.out" }, 5.2);
+
+    // Arrow to Rekap tab + switch view
+    tl.to("#arr-rekap", { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 10.6);
+    tl.to("#tap-rekap", { scale: 1.4, opacity: 1, duration: 0.22 }, 11.8);
+    tl.to("#tap-rekap", { scale: 2.0, opacity: 0, duration: 0.25 }, 12.02);
+    tl.to("#arr-rekap", { opacity: 0, duration: 0.2 }, 12.1);
+
+    tl.set("#view-keluar", { display: "none" }, 12.2);
+    tl.set("#view-rekap", { display: "block" }, 12.2);
+    tl.set("#sub-view", { textContent: "Rekap Kas · 22 Des 2026" }, 12.2);
+    tl.to("#nav-keluar", { backgroundColor: "transparent", color: "#5A635D", borderTopColor: "transparent", duration: 0.15 }, 12.2);
+    tl.to("#nav-rekap", { backgroundColor: "#E5F0EB", color: "#14533C", borderTopColor: "#14533C", duration: 0.15 }, 12.2);
+    tl.from("#view-rekap > div", { y: 20, opacity: 0, duration: 0.35, stagger: 0.16, ease: "back.out(1.5)" }, 12.25);
+
+    tl.to("#dash-bersih", { opacity: 1, duration: 0.25 }, 15.2);
+    tl.to("#stamp-ok", { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)" }, 15.5);
+    tl.to("#mvp-frame", { scale: 1.03, y: -14, duration: 0.4, ease: "power2.out" }, 15.6);
+    tl.to("#mvp-frame", { scale: 1, y: 0, duration: 0.4, ease: "power2.inOut" }, 20.6);
+
+    const phrases = [
+      { start: 0.0, end: 4.0, words: ["Jam", "tutup", "apotek:", "hitung", "kas!"] },
+      { start: 4.0, end: 10.6, words: ["Input", "Investor,", "Icha,", "Sales,", "Bensin."] },
+      { start: 10.6, end: 14.0, words: ["Pindah", "ke", "tab", "Rekap."] },
+      { start: 14.0, end: 20.4, words: ["Cash", "3,1jt −", "Keluar", "2,8jt", "= Rp349.500!"] },
+      { start: 20.4, end: 24.8, words: ["Beres", "tanpa", "kalkulator", "tambahan."] }
+    ];
+    const box = document.getElementById("capcut-box");
+    phrases.forEach((p) => {
+      const group = document.createElement("div");
+      group.style.cssText = "display:none;flex-wrap:wrap;justify-content:center;gap:10px 12px;";
+      const spans = p.words.map((w) => {
+        const s = document.createElement("span");
+        s.className = "cap-word";
+        s.textContent = w;
+        group.appendChild(s);
+        return s;
+      });
+      box.appendChild(group);
+      tl.set(group, { display: "flex" }, p.start);
+      const step = (p.end - p.start) / spans.length;
+      spans.forEach((s, wi) => {
+        const ws = p.start + wi * step;
+        const we = ws + step;
+        tl.to(s, { backgroundColor: "#D9480F", color: "#FFFFFF", scale: 1.09, duration: 0.08, ease: "power2.out" }, ws);
+        tl.to(s, { backgroundColor: "rgba(0,0,0,0)", color: "#F6F4EF", scale: 1.0, duration: 0.08 }, we - 0.02);
+      });
+      tl.set(group, { display: "none" }, p.end);
+    });
+
+    window.__timelines["ep04-keluar-rekap"] = tl;
+  </script>
+</body>
+</html>

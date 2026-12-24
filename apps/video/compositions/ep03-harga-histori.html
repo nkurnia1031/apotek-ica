@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>EP 03 — Ubah Harga Tetap &amp; Histori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+</head>
+<body>
+  <div id="root" class="stage" data-composition-id="ep03-harga-histori" data-start="0" data-width="1080" data-height="1920" data-duration="24.2">
+    <audio id="vo-ep03" src="../assets/vo/ep03_harga_histori.wav" data-start="0" data-track-index="10"></audio>
+
+    <div class="progress-rail"><div id="prog" class="progress-fill"></div></div>
+
+    <div class="ep-header">
+      <div class="ep-pill"><span class="ep-dot"></span><span>EP 03 / 04</span></div>
+      <div class="ep-tag">HARGA &amp; HISTORI</div>
+    </div>
+
+    <div id="banner-1" class="beat-banner clip" data-start="0" data-duration="5.8" data-track-index="1">
+      <h1 class="beat-headline">HARGA OBAT <span class="hl-verm">NAIK?</span></h1>
+      <p class="beat-sub">Ubah harga tanpa merusak nota transaksi lama.</p>
+    </div>
+
+    <div id="banner-2" class="beat-banner clip" data-start="5.8" data-duration="6.2" data-track-index="1" style="opacity:0;">
+      <h1 class="beat-headline">EDIT <span class="hl-green">AMLO 10 HJ</span></h1>
+      <p class="beat-sub">Rp8.000 → Rp9.500 · Pilih aktor &amp; simpan.</p>
+    </div>
+
+    <div id="banner-3" class="beat-banner clip" data-start="12.0" data-duration="8.6" data-track-index="1" style="opacity:0;">
+      <h1 class="beat-headline">HISTORI <span class="hl-verm">TERCATAT</span></h1>
+      <p class="beat-sub">Siapa, kapan, lama→baru. Nota lama tetap terkunci.</p>
+    </div>
+
+    <div id="banner-4" class="beat-banner clip" data-start="20.6" data-duration="3.6" data-track-index="1" style="opacity:0;">
+      <h1 class="beat-headline">PART 4: <span class="hl-green">TUTUP KAS</span></h1>
+      <p class="beat-sub">Investor, belanja, sales &amp; pendapatan bersih otomatis.</p>
+    </div>
+
+    <div id="mvp-frame" class="mvp-frame">
+      <div class="mvp-topbar">
+        <div class="mvp-brand">
+          <div class="mvp-plus">+</div>
+          <div>
+            <div class="mvp-brand-title">Apotek Ica</div>
+            <div class="mvp-brand-sub">Master Stok &amp; Harga</div>
+          </div>
+        </div>
+        <div class="mvp-actor">Owner / Abi</div>
+      </div>
+
+      <div class="mvp-body">
+        <div class="section-label">Master Produk (StokView)</div>
+
+        <div id="card-amlo" class="panel-strong" style="margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="mono" style="font-size:16px;color:var(--muted);">A0002 · STRIP · BOX</div>
+              <div style="font-size:26px;font-weight:700;margin-top:4px;">AMLODIPINE 10MG HJ</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono" style="font-size:15px;color:var(--muted);">HARGA TETAP</div>
+              <div id="harga-amlo" class="mono" style="font-size:32px;font-weight:700;color:var(--apotek);">Rp8.000</div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--line);display:flex;gap:12px;align-items:center;">
+            <div id="input-harga" class="mono" style="flex:1;border:2px solid var(--ink);background:var(--paper);padding:14px 16px;border-radius:4px;font-size:24px;font-weight:700;">Rp9.500</div>
+            <div id="btn-simpan-harga" class="btn-primary" style="padding:14px 22px;font-size:21px;">Simpan Harga</div>
+          </div>
+        </div>
+
+        <!-- Price Change History Log -->
+        <div id="panel-history" class="panel" style="margin-bottom:18px;">
+          <div class="section-label">Riwayat Perubahan Harga</div>
+          <div id="hist-new" class="row-ledger" style="opacity:0;transform:translateY(12px);">
+            <div>
+              <div class="mono" style="font-size:16px;font-weight:700;color:var(--vermilion);">22 Des · 14:05 · Owner / Abi</div>
+              <div style="font-size:20px;font-weight:600;">AMLODIPINE 10MG HJ</div>
+            </div>
+            <span class="badge badge-verm">8.000 → 9.500</span>
+          </div>
+          <div class="row-ledger">
+            <div>
+              <div class="mono" style="font-size:16px;font-weight:700;color:var(--muted);">20 Des · 14:20 · Owner / Abi</div>
+              <div style="font-size:20px;">MINYAK KAPAK BESAR</div>
+            </div>
+            <span class="badge badge-ink">42.000 → 45.000</span>
+          </div>
+        </div>
+
+        <!-- Locked Old Transaction Snapshot -->
+        <div id="panel-oldtrx" class="panel" style="background:var(--surface-alt);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="section-label" style="margin:0;">Snapshot Transaksi Lama</span>
+            <span class="badge badge-green">TERKUNCI</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="mono" style="font-size:16px;font-weight:700;">TRX-20261222-002 · 09:10</div>
+              <div style="font-size:21px;">AMLODIPINE 10MG HJ (1)</div>
+            </div>
+            <div class="mono" style="font-size:28px;font-weight:700;color:var(--apotek);">Rp8.000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mvp-bottomnav">
+        <div class="mvp-navitem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+          <span>Kasir</span>
+        </div>
+        <div class="mvp-navitem active">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Stok</span>
+        </div>
+        <div class="mvp-navitem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Keluar</span>
+        </div>
+        <div class="mvp-navitem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15V9M12 15V5M17 15v-4"/></svg>
+          <span>Rekap</span>
+        </div>
+        <div class="mvp-navitem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Audit</span>
+        </div>
+      </div>
+    </div>
+
+    <svg class="annot-layer" viewBox="0 0 1080 1920">
+      <defs>
+        <marker id="arrow-v3" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+          <path d="M0 1 L11 6 L0 11 z" fill="#D9480F" />
+        </marker>
+      </defs>
+      <path id="arr-save" d="M 880 430 Q 900 520 845 585" fill="none" stroke="#D9480F" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-v3)" stroke-dasharray="220" stroke-dashoffset="220" />
+      <rect id="dash-old" x="78" y="968" width="924" height="148" rx="6" fill="none" stroke="#14533C" stroke-width="6" stroke-dasharray="14 10" opacity="0" />
+    </svg>
+
+    <div id="tap-save" class="tap-dot" style="left:820px;top:605px;"></div>
+    <div id="stamp-hist" class="stamp" style="right:88px;top:665px;">HISTORI TERCATAT</div>
+
+    <div class="capcut-zone">
+      <div id="capcut-box" class="capcut-box"></div>
+    </div>
+
+    <div class="ep-footer">
+      <span>APOTEK ICA · VUE 3 MVP</span>
+      <span>PART 3/4 · NEXT: TUTUP KAS</span>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to("#prog", { scaleX: 1, duration: 24.2, ease: "none" }, 0);
+    tl.fromTo("#mvp-frame", { scale: 0.96, y: 18 }, { scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
+
+    tl.to("#banner-1", { opacity: 0, y: -16, duration: 0.25 }, 5.55);
+    tl.fromTo("#banner-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 5.8);
+    tl.to("#banner-2", { opacity: 0, y: -16, duration: 0.25 }, 11.75);
+    tl.fromTo("#banner-3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 12.0);
+    tl.to("#banner-3", { opacity: 0, y: -16, duration: 0.25 }, 20.35);
+    tl.fromTo("#banner-4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 20.6);
+
+    tl.to("#input-harga", { borderColor: "#D9480F", backgroundColor: "#FFF0E8", duration: 0.2 }, 7.0);
+    tl.to("#arr-save", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 9.2);
+    tl.to("#tap-save", { scale: 1.4, opacity: 1, duration: 0.22 }, 10.6);
+    tl.to("#tap-save", { scale: 2.0, opacity: 0, duration: 0.25 }, 10.82);
+    tl.to("#btn-simpan-harga", { scale: 0.95, duration: 0.1 }, 10.65);
+    tl.to("#btn-simpan-harga", { scale: 1, backgroundColor: "#17211C", duration: 0.18 }, 10.75);
+    tl.set("#harga-amlo", { textContent: "Rp9.500", color: "#D9480F" }, 10.9);
+    tl.to("#arr-save", { opacity: 0, duration: 0.2 }, 11.6);
+
+    tl.to("#hist-new", { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 12.2);
+    tl.to("#stamp-hist", { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)" }, 12.5);
+    tl.to("#dash-old", { opacity: 1, duration: 0.25 }, 15.8);
+    tl.to("#mvp-frame", { scale: 1.025, y: -16, duration: 0.4, ease: "power2.out" }, 16.0);
+    tl.to("#mvp-frame", { scale: 1, y: 0, duration: 0.35, ease: "power2.inOut" }, 20.2);
+
+    const phrases = [
+      { start: 0.0, end: 3.8, words: ["Harga", "naik,", "nota", "lama", "aman?"] },
+      { start: 3.8, end: 5.8, words: ["Aman", "banget!"] },
+      { start: 5.8, end: 10.2, words: ["Tab", "Stok:", "Amlo", "10 HJ", "→ Rp9.500"] },
+      { start: 10.2, end: 14.8, words: ["Tercatat:", "siapa,", "kapan,", "lama→baru."] },
+      { start: 14.8, end: 18.8, words: ["Nota", "lama", "tetap", "Rp8.000!"] },
+      { start: 18.8, end: 21.0, words: ["Rapi", "buat", "owner", "& kasir."] },
+      { start: 21.0, end: 23.8, words: ["Lanjut", "PART 4:", "tutup", "kas →"] }
+    ];
+    const box = document.getElementById("capcut-box");
+    phrases.forEach((p) => {
+      const group = document.createElement("div");
+      group.style.cssText = "display:none;flex-wrap:wrap;justify-content:center;gap:10px 12px;";
+      const spans = p.words.map((w) => {
+        const s = document.createElement("span");
+        s.className = "cap-word";
+        s.textContent = w;
+        group.appendChild(s);
+        return s;
+      });
+      box.appendChild(group);
+      tl.set(group, { display: "flex" }, p.start);
+      const step = (p.end - p.start) / spans.length;
+      spans.forEach((s, wi) => {
+        const ws = p.start + wi * step;
+        const we = ws + step;
+        tl.to(s, { backgroundColor: "#D9480F", color: "#FFFFFF", scale: 1.09, duration: 0.08, ease: "power2.out" }, ws);
+        tl.to(s, { backgroundColor: "rgba(0,0,0,0)", color: "#F6F4EF", scale: 1.0, duration: 0.08 }, we - 0.02);
+      });
+      tl.set(group, { display: "none" }, p.end);
+    });
+
+    window.__timelines["ep03-harga-histori"] = tl;
+  </script>
+</body>
+</html>
