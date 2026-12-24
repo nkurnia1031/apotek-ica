@@ -26,6 +26,17 @@ export const EXPENSE_CATEGORIES = [
   { value: 'lainnya', label: 'Lainnya' }
 ]
 
+export function getExpiryStatus(expiredDate, refDate = '2026-12-22') {
+  if (!expiredDate) return { status: 'none', daysLeft: null }
+  const expMs = Date.parse(`${expiredDate}T00:00:00Z`)
+  const refMs = Date.parse(`${refDate}T00:00:00Z`)
+  if (Number.isNaN(expMs) || Number.isNaN(refMs)) return { status: 'none', daysLeft: null }
+  const daysLeft = Math.round((expMs - refMs) / 86400000)
+  if (daysLeft <= 0) return { status: 'expired', daysLeft }
+  if (daysLeft <= 90) return { status: 'near', daysLeft }
+  return { status: 'ok', daysLeft }
+}
+
 export function buildSaleLedgerEntries(sale, makeId) {
   const entries = []
   for (const item of sale.items) {
@@ -36,6 +47,7 @@ export function buildSaleLedgerEntries(sale, makeId) {
         productId: comp.productId,
         kodeProduk: comp.kodeProduk,
         namaProduk: comp.namaProduk,
+        expiredDate: comp.expiredDate || '',
         tipe: isRacikan ? LEDGER_TYPES.KELUAR_RACIKAN : LEDGER_TYPES.KELUAR_PRODUK,
         qtyDelta: -(comp.qty * item.qty),
         referensiTipe: 'sale',

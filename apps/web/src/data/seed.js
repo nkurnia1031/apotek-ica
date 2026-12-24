@@ -3,8 +3,8 @@ import { INIT_SEED_REF_ID, LEDGER_TYPES, RECORD_STATUS, buildSaleLedgerEntries }
 export function createSeedState() {
   const baseTime = '2026-12-22T09:00:00+07:00'
   const actors = [
-    { id: 'ica', nama: 'Ica', peran: 'kasir' },
-    { id: 'owner', nama: 'Owner / Abi', peran: 'owner' }
+    { id: 'ica', nama: 'Ica', peran: 'kasir', aktif: true },
+    { id: 'owner', nama: 'Owner / Abi', peran: 'owner', aktif: true }
   ]
 
   // 10 SKU dari KATALOG STOK.xlsx (A0001-A0010) + item populer 22 Des 2026
@@ -32,18 +32,27 @@ export function createSeedState() {
 
   const initStocks = {
     p1: 87, p2: 99, p3: 100, p4: 100, p5: 99, p6: 99, p7: 98, p8: 107,
-    p9: 47, p10: 90, p11: 35, p12: 40, p13: 12, p14: 14, p15: 9, p16: 30, p17: 25, p18: 6, p19: 20
+    p9: 27, p10: 60, p11: 35, p12: 40, p13: 12, p14: 14, p15: 9, p16: 30, p17: 25, p18: 6, p19: 20
+  }
+
+  // Realistis FEFO expired date per SKU (beberapa dekat ED <= 90 hari dari 2026-12-22)
+  const initExpiredDates = {
+    p1: '2027-08-31', p2: '2027-09-30', p3: '2027-07-31', p4: '2027-11-30',
+    p5: '2027-06-30', p6: '2027-10-31', p7: '2027-05-31', p8: '2027-08-15',
+    p9: '2027-02-15', p10: '2027-03-10', p11: '2027-09-15', p12: '2027-12-31',
+    p13: '2028-06-30', p14: '2027-11-15', p15: '2027-02-28', p16: '2027-10-15',
+    p17: '2028-12-31', p18: '2027-07-15', p19: '2028-12-31'
   }
 
   const racikanTemplates = [
-    { id: 'rt1', nama: 'R Demam', hargaDefault: 49000, komponen: [{ productId: 'p9', qty: 1 }, { productId: 'p10', qty: 1 }] },
-    { id: 'rt2', nama: '1/2 R Demam', hargaDefault: 35000, komponen: [{ productId: 'p9', qty: 1 }] },
-    { id: 'rt3', nama: 'R Pegal', hargaDefault: 55000, komponen: [{ productId: 'p8', qty: 1 }, { productId: 'p9', qty: 1 }] },
-    { id: 'rt8', nama: '1/2 R Pegal', hargaDefault: 35000, komponen: [{ productId: 'p8', qty: 1 }] },
-    { id: 'rt4', nama: 'R AU', hargaDefault: 55000, komponen: [{ productId: 'p3', qty: 1 }, { productId: 'p10', qty: 1 }] },
-    { id: 'rt5', nama: 'R. Gatal', hargaDefault: 50000, komponen: [{ productId: 'p6', qty: 1 }, { productId: 'p10', qty: 1 }] },
-    { id: 'rt6', nama: 'R. Gigi', hargaDefault: 55000, komponen: [{ productId: 'p7', qty: 1 }, { productId: 'p9', qty: 1 }] },
-    { id: 'rt7', nama: 'Salep Racik', hargaDefault: 20000, komponen: [{ productId: 'p11', qty: 1 }] }
+    { id: 'rt1', nama: 'R Demam', hargaDefault: 49000, aktif: true, komponen: [{ productId: 'p9', qty: 1 }, { productId: 'p10', qty: 1 }] },
+    { id: 'rt2', nama: '1/2 R Demam', hargaDefault: 35000, aktif: true, komponen: [{ productId: 'p9', qty: 1 }] },
+    { id: 'rt3', nama: 'R Pegal', hargaDefault: 55000, aktif: true, komponen: [{ productId: 'p8', qty: 1 }, { productId: 'p9', qty: 1 }] },
+    { id: 'rt8', nama: '1/2 R Pegal', hargaDefault: 35000, aktif: true, komponen: [{ productId: 'p8', qty: 1 }] },
+    { id: 'rt4', nama: 'R AU', hargaDefault: 55000, aktif: true, komponen: [{ productId: 'p3', qty: 1 }, { productId: 'p10', qty: 1 }] },
+    { id: 'rt5', nama: 'R. Gatal', hargaDefault: 50000, aktif: true, komponen: [{ productId: 'p6', qty: 1 }, { productId: 'p10', qty: 1 }] },
+    { id: 'rt6', nama: 'R. Gigi', hargaDefault: 55000, aktif: true, komponen: [{ productId: 'p7', qty: 1 }, { productId: 'p9', qty: 1 }] },
+    { id: 'rt7', nama: 'Salep Racik', hargaDefault: 20000, aktif: true, komponen: [{ productId: 'p11', qty: 1 }] }
   ]
 
   const stockLedger = products.map((p, i) => ({
@@ -51,6 +60,7 @@ export function createSeedState() {
     productId: p.id,
     kodeProduk: p.kode,
     namaProduk: p.nama,
+    expiredDate: initExpiredDates[p.id] || '2027-12-31',
     tipe: LEDGER_TYPES.STOK_AWAL,
     qtyDelta: initStocks[p.id] || 20,
     referensiTipe: 'init',
@@ -60,6 +70,46 @@ export function createSeedState() {
     dibuatPada: '2026-12-22T07:30:00+07:00'
   }))
 
+  // Sample Penerimaan Barang (Nota Supplier) — membentuk batch FEFO kedua untuk p9 & p10
+  const stockReceipts = [
+    {
+      id: 'RCV-20261222-001',
+      tanggal: '2026-12-22',
+      noNota: 'FAK-KF-1222',
+      supplier: 'PBF Kimia Farma',
+      statusBayar: 'lunas',
+      catatan: 'Restock obat racikan demam',
+      totalBeli: 290000,
+      status: RECORD_STATUS.ACTIVE,
+      dibuatOleh: 'ica',
+      dibuatPada: '2026-12-22T08:00:00+07:00',
+      items: [
+        { productId: 'p9', kodeProduk: 'A0009', namaProduk: 'GRATHEOS', qty: 20, expiredDate: '2028-06-30', hargaBeli: 10000 },
+        { productId: 'p10', kodeProduk: 'A0010', namaProduk: 'DEXTEEM PLUS', qty: 30, expiredDate: '2028-04-30', hargaBeli: 3000 }
+      ]
+    }
+  ]
+
+  for (const r of stockReceipts) {
+    r.items.forEach((it, idx) => {
+      stockLedger.push({
+        id: `LED-RCV-${String(idx + 1).padStart(3, '0')}`,
+        productId: it.productId,
+        kodeProduk: it.kodeProduk,
+        namaProduk: it.namaProduk,
+        expiredDate: it.expiredDate,
+        tipe: LEDGER_TYPES.MASUK,
+        qtyDelta: it.qty,
+        referensiTipe: 'receipt',
+        referensiId: r.id,
+        labelSumber: `Nota ${r.noNota} (${r.supplier})`,
+        catatan: r.catatan,
+        dibuatOleh: r.dibuatOleh,
+        dibuatPada: r.dibuatPada
+      })
+    })
+  }
+
   const sales = [
     {
       id: 'TRX-20261222-001', tanggal: '2026-12-22', waktu: '08:15', metode: 'transfer', total: 55000, status: RECORD_STATUS.ACTIVE,
@@ -67,8 +117,8 @@ export function createSeedState() {
       items: [{
         id: 'IT-1', tipe: 'racikan', nama: 'R AU', racikanTemplateId: 'rt4', qty: 1, hargaSatuan: 55000, subtotal: 55000,
         komponen: [
-          { productId: 'p3', kodeProduk: 'A0003', namaProduk: 'ALLOFAR 100MG', qty: 1 },
-          { productId: 'p10', kodeProduk: 'A0010', namaProduk: 'DEXTEEM PLUS', qty: 1 }
+          { productId: 'p3', kodeProduk: 'A0003', namaProduk: 'ALLOFAR 100MG', qty: 1, expiredDate: '2027-07-31' },
+          { productId: 'p10', kodeProduk: 'A0010', namaProduk: 'DEXTEEM PLUS', qty: 1, expiredDate: '2027-03-10' }
         ]
       }]
     },
@@ -76,8 +126,8 @@ export function createSeedState() {
       id: 'TRX-20261222-002', tanggal: '2026-12-22', waktu: '09:10', metode: 'transfer', total: 8000, status: RECORD_STATUS.ACTIVE,
       dibuatOleh: 'ica', dibuatPada: '2026-12-22T09:10:00+07:00',
       items: [{
-        id: 'IT-2', tipe: 'produk', nama: 'AMLODIPINE 10MG HJ', qty: 1, hargaSatuan: 8000, subtotal: 8000,
-        komponen: [{ productId: 'p2', kodeProduk: 'A0002', namaProduk: 'AMLODIPINE 10MG HJ', qty: 1 }]
+        id: 'IT-2', tipe: 'produk', nama: 'AMLODIPINE 10MG HJ', productId: 'p2', qty: 1, hargaSatuan: 8000, subtotal: 8000,
+        komponen: [{ productId: 'p2', kodeProduk: 'A0002', namaProduk: 'AMLODIPINE 10MG HJ', qty: 1, expiredDate: '2027-09-30' }]
       }]
     },
     {
@@ -86,8 +136,8 @@ export function createSeedState() {
       items: [{
         id: 'IT-3', tipe: 'racikan', nama: 'R Pegal', racikanTemplateId: 'rt3', qty: 1, hargaSatuan: 55000, subtotal: 55000,
         komponen: [
-          { productId: 'p8', kodeProduk: 'A0008', namaProduk: 'WIROS', qty: 1 },
-          { productId: 'p9', kodeProduk: 'A0009', namaProduk: 'GRATHEOS', qty: 1 }
+          { productId: 'p8', kodeProduk: 'A0008', namaProduk: 'WIROS', qty: 1, expiredDate: '2027-08-15' },
+          { productId: 'p9', kodeProduk: 'A0009', namaProduk: 'GRATHEOS', qty: 1, expiredDate: '2027-02-15' }
         ]
       }]
     },
@@ -95,8 +145,8 @@ export function createSeedState() {
       id: 'TRX-20261222-004', tanggal: '2026-12-22', waktu: '10:42', metode: 'transfer', total: 45000, status: RECORD_STATUS.ACTIVE,
       dibuatOleh: 'ica', dibuatPada: '2026-12-22T10:42:00+07:00',
       items: [{
-        id: 'IT-4', tipe: 'produk', nama: 'MINYAK KAPAK BESAR', qty: 1, hargaSatuan: 45000, subtotal: 45000,
-        komponen: [{ productId: 'p13', kodeProduk: 'A0013', namaProduk: 'MINYAK KAPAK BESAR', qty: 1 }]
+        id: 'IT-4', tipe: 'produk', nama: 'MINYAK KAPAK BESAR', productId: 'p13', qty: 1, hargaSatuan: 45000, subtotal: 45000,
+        komponen: [{ productId: 'p13', kodeProduk: 'A0013', namaProduk: 'MINYAK KAPAK BESAR', qty: 1, expiredDate: '2028-06-30' }]
       }]
     },
     {
@@ -105,8 +155,8 @@ export function createSeedState() {
       items: [{
         id: 'IT-5', tipe: 'racikan', nama: 'R Demam', racikanTemplateId: 'rt1', qty: 5, hargaSatuan: 49000, subtotal: 245000,
         komponen: [
-          { productId: 'p9', kodeProduk: 'A0009', namaProduk: 'GRATHEOS', qty: 1 },
-          { productId: 'p10', kodeProduk: 'A0010', namaProduk: 'DEXTEEM PLUS', qty: 1 }
+          { productId: 'p9', kodeProduk: 'A0009', namaProduk: 'GRATHEOS', qty: 1, expiredDate: '2027-02-15' },
+          { productId: 'p10', kodeProduk: 'A0010', namaProduk: 'DEXTEEM PLUS', qty: 1, expiredDate: '2027-03-10' }
         ]
       }]
     }
@@ -142,5 +192,5 @@ export function createSeedState() {
     }
   ]
 
-  return { actors, currentActorId: 'ica', products, racikanTemplates, stockLedger, sales, expenses, priceHistory }
+  return { actors, currentActorId: 'ica', products, racikanTemplates, stockLedger, stockReceipts, sales, expenses, priceHistory }
 }

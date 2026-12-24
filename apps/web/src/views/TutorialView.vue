@@ -5,7 +5,7 @@ import IconSvg from '@/components/IconSvg.vue'
 const episodes = [
   {
     id: 'ep01',
-    code: 'EP 01 / 04',
+    code: 'EP 01 / 05',
     duration: '24.0s',
     title: 'Kasir & Racikan Auto-Potong Stok',
     subtitle: 'Input R Demam (5) Rp245.000 Cash dan potong komponen GRATHEOS & DEXTEEM PLUS otomatis.',
@@ -22,7 +22,7 @@ const episodes = [
   },
   {
     id: 'ep02',
-    code: 'EP 02 / 04',
+    code: 'EP 02 / 05',
     duration: '22.5s',
     title: 'Salah Input? Hapus / Edit (Konsep Reverse)',
     subtitle: 'Hapus nota TRX-20261222-005 secara aman — sistem otomatis membuat log reverse tanpa hard-delete.',
@@ -39,7 +39,7 @@ const episodes = [
   },
   {
     id: 'ep03',
-    code: 'EP 03 / 04',
+    code: 'EP 03 / 05',
     duration: '24.2s',
     title: 'Ubah Harga Tetap & Histori Snapshot',
     subtitle: 'Perbarui harga AMLODIPINE 10MG HJ dari Rp8.000 ke Rp9.500 tanpa merusak nota lama.',
@@ -56,7 +56,7 @@ const episodes = [
   },
   {
     id: 'ep04',
-    code: 'EP 04 / 04',
+    code: 'EP 04 / 05',
     duration: '25.3s',
     title: 'Pengeluaran & Tutup Kas Harian',
     subtitle: 'Catat pos familiar (Investor, Belanja Uang Icha, Sales, Bensin, Makan) hingga rekap kas.',
@@ -69,6 +69,23 @@ const episodes = [
       'Input pengeluaran harian memakai kategori Excel yang sudah familiar bagi tim apotek.',
       'Pantau pemasukan, total pengeluaran, dan kas bersih harian secara langsung.',
       'Siap dipakai untuk tutup kas akhir shift dan ekspor laporan.'
+    ]
+  },
+  {
+    id: 'ep05',
+    code: 'EP 05 / 05',
+    duration: '30.8s',
+    title: 'CRUD Obat, Preset Racikan, Diskon & Piutang',
+    subtitle: 'Kelola obat & preset racikan (edit/arsip), kasih diskon Rp/%, dan catat transaksi terhutang + pelunasan.',
+    videoSrc: '/videos/ep05-crud-diskon-hutang.mp4',
+    fileName: 'ep05-crud-diskon-hutang.mp4',
+    targetRoute: '/stok?tab=racikan',
+    targetLabel: 'Kelola Preset',
+    moduleLabel: 'StokView & KasirView',
+    highlights: [
+      'Buka Stok → Preset Racikan untuk tambah/edit/arsip racikan beserta bahan potong stoknya.',
+      'Di Kasir, aktifkan Diskon (Rp / %) atau pilih metode Terhutang lengkap dengan nama pelanggan.',
+      'Catat cicilan atau pelunasan piutang — kas masuk otomatis bertambah dan tercatat di Audit Log.'
     ]
   }
 ]

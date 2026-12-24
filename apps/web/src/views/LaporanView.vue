@@ -7,6 +7,8 @@ import IconSvg from '@/components/IconSvg.vue'
 const store = useApotekStore()
 const period = ref('harian')
 const showReversed = ref(false)
+const payTarget = ref(null)
+const payForm = ref({ nominal: 0, metode: 'cash', catatan: '' })
 
 const baseSales = computed(() =>
   store.sales.filter(s => period.value === 'harian' ? s.tanggal === store.activeDate : s.tanggal.startsWith(store.activeMonth))
@@ -16,18 +18,49 @@ const baseExpenses = computed(() =>
 )
 const repSales = computed(() => showReversed.value ? baseSales.value : baseSales.value.filter(s => s.status === 'active'))
 const repExpenses = computed(() => showReversed.value ? baseExpenses.value : baseExpenses.value.filter(e => e.status === 'active'))
-const sum = computed(() => store.summarize(baseSales.value, baseExpenses.value))
+const sum = computed(() =>
+  store.summarize(
+    baseSales.value,
+    baseExpenses.value,
+    (d) => period.value === 'harian' ? d === store.activeDate : (d || '').startsWith(store.activeMonth)
+  )
+)
+
+function openPay(sale) {
+  payTarget.value = sale
+  payForm.value = { nominal: store.getRemainingDebt(sale), metode: 'cash', catatan: '' }
+}
+
+function confirmPay() {
+  if (!payForm.value.nominal || Number(payForm.value.nominal) <= 0) {
+    return store.notify('Nominal bayar harus > 0', 'error')
+  }
+  store.payDebt(payTarget.value.id, payForm.value)
+  payTarget.value = null
+}
 
 function exportCsv() {
   const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
-  const rows = [['Tipe', 'Tanggal', 'ID', 'Keterangan / Racikan', 'Metode / Kategori', 'Nominal (Rp)', 'Status', 'Oleh']]
-  repSales.value.forEach(s => rows.push(['PEMASUKAN', s.tanggal, s.id, s.items.map(i => i.qty > 1 ? `${i.nama} (${i.qty})` : i.nama).join(' + '), s.metode.toUpperCase(), s.total, s.status, store.getActorName(s.dibuatOleh)]))
-  repExpenses.value.forEach(e => rows.push(['PENGELUARAN', e.tanggal, e.id, e.keterangan, catLabel(e.kategori), e.nominal, e.status, store.getActorName(e.dibuatOleh)]))
-  rows.push([], ['RINGKASAN', period.value === 'harian' ? store.activeDate : store.activeMonth, '', 'Total Cash', '', sum.value.totalCash, '', ''])
-  rows.push(['RINGKASAN', '', '', 'Total Transfer', '', sum.value.totalTransfer, '', ''])
-  rows.push(['RINGKASAN', '', '', 'Total Pemasukan', '', sum.value.totalPemasukan, '', ''])
-  rows.push(['RINGKASAN', '', '', 'Total Pengeluaran', '', sum.value.totalPengeluaran, '', ''])
-  rows.push(['RINGKASAN', '', '', 'Sisa / Bersih', '', sum.value.sisa, '', ''])
+  const rows = [['Tipe', 'Tanggal', 'ID', 'Keterangan / Racikan', 'Metode / Kategori', 'Diskon (Rp)', 'Nominal (Rp)', 'Status', 'Oleh']]
+  repSales.value.forEach(s => rows.push([
+    'PEMASUKAN',
+    s.tanggal,
+    s.id,
+    s.items.map(i => i.qty > 1 ? `${i.nama} (${i.qty})` : i.nama).join(' + ') + (s.pelangganNama ? ` [${s.pelangganNama}]` : ''),
+    s.metode.toUpperCase(),
+    s.diskonNominal || 0,
+    s.total,
+    s.status === 'active' && s.metode === 'hutang' ? s.statusBayar : s.status,
+    store.getActorName(s.dibuatOleh)
+  ]))
+  repExpenses.value.forEach(e => rows.push(['PENGELUARAN', e.tanggal, e.id, e.keterangan, catLabel(e.kategori), 0, e.nominal, e.status, store.getActorName(e.dibuatOleh)]))
+  rows.push([], ['RINGKASAN', period.value === 'harian' ? store.activeDate : store.activeMonth, '', 'Total Cash (incl. pelunasan)', '', '', sum.value.totalCash, '', ''])
+  rows.push(['RINGKASAN', '', '', 'Total Transfer (incl. pelunasan)', '', '', sum.value.totalTransfer, '', ''])
+  rows.push(['RINGKASAN', '', '', 'Total Diskon', '', '', sum.value.totalDiskon, '', ''])
+  rows.push(['RINGKASAN', '', '', 'Piutang Belum Lunas (Periode)', '', '', sum.value.totalPiutang, '', ''])
+  rows.push(['RINGKASAN', '', '', 'Total Pemasukan Diterima', '', '', sum.value.totalPemasukan, '', ''])
+  rows.push(['RINGKASAN', '', '', 'Total Pengeluaran', '', '', sum.value.totalPengeluaran, '', ''])
+  rows.push(['RINGKASAN', '', '', 'Sisa / Bersih', '', '', sum.value.sisa, '', ''])
 
   const blob = new Blob(['\uFEFF' + rows.map(r => r.map(esc).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })
   const url = URL.createObjectURL(blob)
@@ -62,15 +95,52 @@ function exportCsv() {
       </button>
     </div>
 
-    <!-- 5 KPI Ledger Strip -->
-    <div class="panel grid grid-cols-2 md:grid-cols-5 divide-y md:divide-y-0 divide-x divide-line overflow-hidden">
+    <!-- 6 KPI Ledger Strip -->
+    <div class="panel grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y lg:divide-y-0 divide-x divide-line overflow-hidden">
       <div class="p-3"><div class="label">Total Cash</div><div class="font-mono font-bold text-sm tabular-nums text-apotek">{{ formatRp(sum.totalCash) }}</div></div>
       <div class="p-3"><div class="label">Total Transfer</div><div class="font-mono font-bold text-sm tabular-nums text-transfer">{{ formatRp(sum.totalTransfer) }}</div></div>
-      <div class="p-3 bg-warn-soft/50"><div class="label text-warn">Pemasukan</div><div class="font-mono font-bold text-sm tabular-nums text-warn">{{ formatRp(sum.totalPemasukan) }}</div></div>
+      <div class="p-3"><div class="label">Diskon</div><div class="font-mono font-bold text-sm tabular-nums text-muted">{{ formatRp(sum.totalDiskon) }}</div></div>
+      <div class="p-3 bg-warn-soft/50"><div class="label text-warn">Piutang Aktif</div><div class="font-mono font-bold text-sm tabular-nums text-warn">{{ formatRp(store.totalUnpaidAll) }}</div></div>
       <div class="p-3 bg-danger-soft/50"><div class="label text-danger">Pengeluaran</div><div class="font-mono font-bold text-sm tabular-nums text-danger">{{ formatRp(sum.totalPengeluaran) }}</div></div>
-      <div class="col-span-2 md:col-span-1 p-3 bg-apotek text-white">
+      <div class="p-3 bg-apotek text-white">
         <div class="text-[11px] font-semibold uppercase tracking-wider text-white/75 mb-1">Sisa / Bersih</div>
         <div class="font-mono font-bold text-sm tabular-nums">{{ formatRp(sum.sisa) }}</div>
+      </div>
+    </div>
+
+    <!-- Daftar Piutang / Terhutang Aktif -->
+    <div v-if="store.unpaidSales.length" class="panel overflow-hidden border-warn/40">
+      <div class="px-3 py-2 bg-warn-soft/60 border-b border-warn/30 flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-warn">Piutang / Terhutang Belum Lunas ({{ store.unpaidSales.length }})</span>
+        <span class="font-mono text-xs font-bold text-warn tabular-nums">{{ formatRp(store.totalUnpaidAll) }}</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr>
+              <th class="th">Pelanggan</th>
+              <th class="th">Nota / Tgl</th>
+              <th class="th">Jatuh Tempo</th>
+              <th class="th text-right">Total</th>
+              <th class="th text-right">Terbayar</th>
+              <th class="th text-right">Sisa</th>
+              <th class="th text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="s in store.unpaidSales" :key="s.id" class="hover:bg-paper/40">
+              <td class="td text-xs font-semibold">{{ s.pelangganNama || '-' }}</td>
+              <td class="td font-mono text-xs whitespace-nowrap">{{ s.id }} · {{ s.tanggal }}</td>
+              <td class="td font-mono text-xs text-muted whitespace-nowrap">{{ s.jatuhTempo || '-' }}</td>
+              <td class="td text-right font-mono text-xs tabular-nums">{{ formatRp(s.total) }}</td>
+              <td class="td text-right font-mono text-xs text-apotek tabular-nums">{{ formatRp(s.terbayar) }}</td>
+              <td class="td text-right font-mono text-xs font-bold text-warn tabular-nums">{{ formatRp(store.getRemainingDebt(s)) }}</td>
+              <td class="td text-right whitespace-nowrap">
+                <button @click="openPay(s)" class="btn-primary py-0.5 px-2.5 text-[11px]">Bayar / Lunasi</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -84,7 +154,14 @@ function exportCsv() {
               <tr v-if="!repSales.length"><td colspan="4" class="td text-center text-xs text-muted py-6">Kosong.</td></tr>
               <tr v-for="s in repSales" :key="s.id" :class="s.status === 'reversed' ? 'bg-danger-soft/40 text-muted line-through' : ''">
                 <td class="td font-mono text-xs whitespace-nowrap">{{ s.tanggal }}</td>
-                <td class="td text-xs">{{ s.items.map(i => i.qty > 1 ? `${i.nama} (${i.qty})` : i.nama).join(', ') }}</td>
+                <td class="td text-xs">
+                  <div>{{ s.items.map(i => i.qty > 1 ? `${i.nama} (${i.qty})` : i.nama).join(', ') }}</div>
+                  <div v-if="s.diskonNominal > 0 || s.pelangganNama" class="font-mono text-[10px] text-muted">
+                    <span v-if="s.pelangganNama">{{ s.pelangganNama }}</span>
+                    <span v-if="s.pelangganNama && s.diskonNominal > 0"> · </span>
+                    <span v-if="s.diskonNominal > 0">Disc −{{ formatRp(s.diskonNominal) }}</span>
+                  </div>
+                </td>
                 <td class="td font-mono text-[10px] uppercase font-semibold">{{ s.metode }}</td>
                 <td class="td text-right font-mono text-xs font-semibold tabular-nums">{{ formatRp(s.total) }}</td>
               </tr>
@@ -107,6 +184,30 @@ function exportCsv() {
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pay Debt Modal -->
+    <div v-if="payTarget" class="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4" @click.self="payTarget = null">
+      <div class="panel max-w-sm w-full p-4 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold">Bayar / Lunasi Piutang</h3>
+          <div class="font-mono text-xs text-muted">{{ payTarget.id }} · {{ payTarget.pelangganNama }}</div>
+          <div class="font-mono text-xs text-warn font-semibold mt-0.5">Sisa: {{ formatRp(store.getRemainingDebt(payTarget)) }}</div>
+        </div>
+        <div><label class="label">Nominal Bayar (Rp)</label><input v-model.number="payForm.nominal" type="number" min="1" :max="store.getRemainingDebt(payTarget)" step="1000" class="field font-mono" /></div>
+        <div>
+          <label class="label">Metode</label>
+          <div class="grid grid-cols-2 border border-line rounded-[4px] overflow-hidden bg-white">
+            <button @click="payForm.metode = 'cash'" class="py-1.5 text-xs font-semibold" :class="payForm.metode === 'cash' ? 'bg-apotek text-white' : 'text-muted'">Cash</button>
+            <button @click="payForm.metode = 'transfer'" class="py-1.5 text-xs font-semibold border-l border-line" :class="payForm.metode === 'transfer' ? 'bg-transfer text-white' : 'text-muted'">Transfer</button>
+          </div>
+        </div>
+        <div><label class="label">Catatan</label><input v-model="payForm.catatan" class="field text-xs" placeholder="Pelunasan / cicilan..." /></div>
+        <div class="flex justify-end gap-2">
+          <button @click="payTarget = null" class="btn-ghost">Batal</button>
+          <button @click="confirmPay" class="btn-primary">Simpan</button>
         </div>
       </div>
     </div>
