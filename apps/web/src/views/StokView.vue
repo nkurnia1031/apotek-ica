@@ -34,6 +34,21 @@ const revLedgerEntry = ref(null)
 const receiptForm = ref(createEmptyReceipt())
 const detailReceipt = ref(null)
 const revReceiptTarget = ref(null)
+const paySupTarget = ref(null)
+const paySupForm = ref({ nominal: 0, catatan: '' })
+
+function openPaySupplier(rc) {
+  paySupTarget.value = rc
+  paySupForm.value = { nominal: store.getRemainingSupplierDebt(rc), catatan: '' }
+}
+
+function confirmPaySupplier() {
+  if (!paySupForm.value.nominal || Number(paySupForm.value.nominal) <= 0) {
+    return store.notify('Nominal bayar harus > 0', 'error')
+  }
+  store.paySupplierDebt(paySupTarget.value.id, paySupForm.value)
+  paySupTarget.value = null
+}
 
 function createEmptyReceipt() {
   return {
@@ -399,10 +414,14 @@ function confirmLedgerReverse(reason) {
                   <td class="td text-right font-mono text-xs font-semibold tabular-nums whitespace-nowrap">{{ formatRp(rc.totalBeli) }}</td>
                   <td class="td font-mono text-[10px] font-semibold uppercase whitespace-nowrap">
                     <span v-if="rc.status === 'reversed'" class="text-danger">BATAL</span>
-                    <span v-else-if="rc.statusBayar === 'hutang'" class="text-warn">TEMPO</span>
+                    <template v-else-if="rc.statusBayar === 'hutang' || rc.statusBayar === 'cicil'">
+                      <span class="text-warn">{{ rc.statusBayar === 'cicil' ? 'CICIL' : 'TEMPO' }}</span>
+                      <div class="text-[10px] text-danger font-normal normal-case tabular-nums">Sisa {{ formatRp(store.getRemainingSupplierDebt(rc)) }}</div>
+                    </template>
                     <span v-else class="text-apotek">LUNAS</span>
                   </td>
                   <td class="td text-right whitespace-nowrap space-x-1">
+                    <button v-if="rc.status === 'active' && store.getRemainingSupplierDebt(rc) > 0" @click="openPaySupplier(rc)" class="btn-primary py-0.5 px-2 text-[11px]">Bayar</button>
                     <button @click="detailReceipt = rc" class="btn-ghost py-0.5 px-2 text-[11px]">Detail</button>
                     <button v-if="rc.status === 'active'" @click="revReceiptTarget = rc" class="btn-danger py-0.5 px-2 text-[11px]">Hapus</button>
                   </td>
@@ -707,5 +726,22 @@ function confirmLedgerReverse(reason) {
       @close="revReceiptTarget = null"
       @confirm="confirmReceiptReverse"
     />
+    <!-- Pay Supplier Debt Modal -->
+    <div v-if="paySupTarget" class="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4" @click.self="paySupTarget = null">
+      <div class="panel max-w-sm w-full p-4 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold">Bayar / Lunasi Hutang Supplier</h3>
+          <div class="font-mono text-xs text-muted">{{ paySupTarget.noNota }} · {{ paySupTarget.supplier }}</div>
+          <div class="font-mono text-xs text-danger font-semibold mt-0.5">Sisa: {{ formatRp(store.getRemainingSupplierDebt(paySupTarget)) }}</div>
+        </div>
+        <div><label class="label">Nominal Bayar (Rp)</label><input v-model.number="paySupForm.nominal" type="number" min="1" :max="store.getRemainingSupplierDebt(paySupTarget)" step="1000" class="field font-mono" /></div>
+        <div><label class="label">Catatan</label><input v-model="paySupForm.catatan" class="field text-xs" placeholder="Pelunasan / cicilan..." /></div>
+        <p class="text-[11px] text-muted">Pembayaran otomatis tercatat sebagai Pengeluaran kategori Belanja Sales.</p>
+        <div class="flex justify-end gap-2">
+          <button @click="paySupTarget = null" class="btn-ghost">Batal</button>
+          <button @click="confirmPaySupplier" class="btn-primary">Simpan</button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>

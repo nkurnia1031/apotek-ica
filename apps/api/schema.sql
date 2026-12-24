@@ -45,7 +45,8 @@ CREATE TABLE stock_receipts (
   tanggal DATE NOT NULL,
   no_nota TEXT NOT NULL,
   supplier TEXT NOT NULL,
-  status_bayar TEXT NOT NULL CHECK (status_bayar IN ('lunas', 'hutang')) DEFAULT 'lunas',
+  status_bayar TEXT NOT NULL CHECK (status_bayar IN ('lunas', 'cicil', 'hutang')) DEFAULT 'lunas',
+  terbayar INTEGER NOT NULL CHECK (terbayar >= 0) DEFAULT 0,
   catatan TEXT,
   total_beli INTEGER NOT NULL CHECK (total_beli >= 0) DEFAULT 0,
   status TEXT NOT NULL CHECK (status IN ('active', 'reversed')) DEFAULT 'active',
@@ -63,6 +64,17 @@ CREATE TABLE stock_receipt_items (
   qty INTEGER NOT NULL CHECK (qty > 0),
   expired_date DATE,
   harga_beli INTEGER NOT NULL CHECK (harga_beli >= 0) DEFAULT 0
+);
+
+CREATE TABLE stock_receipt_payments (
+  id TEXT PRIMARY KEY,
+  receipt_id TEXT NOT NULL REFERENCES stock_receipts(id),
+  tanggal DATE NOT NULL,
+  nominal INTEGER NOT NULL CHECK (nominal > 0),
+  catatan TEXT,
+  expense_id TEXT REFERENCES expenses(id),
+  dibuat_oleh TEXT NOT NULL REFERENCES actors(id),
+  dibuat_pada TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE sales (

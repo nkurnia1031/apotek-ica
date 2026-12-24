@@ -9,6 +9,8 @@ const period = ref('harian')
 const showReversed = ref(false)
 const payTarget = ref(null)
 const payForm = ref({ nominal: 0, metode: 'cash', catatan: '' })
+const paySupTarget = ref(null)
+const paySupForm = ref({ nominal: 0, catatan: '' })
 
 const baseSales = computed(() =>
   store.sales.filter(s => period.value === 'harian' ? s.tanggal === store.activeDate : s.tanggal.startsWith(store.activeMonth))
@@ -37,6 +39,19 @@ function confirmPay() {
   }
   store.payDebt(payTarget.value.id, payForm.value)
   payTarget.value = null
+}
+
+function openPaySupplier(receipt) {
+  paySupTarget.value = receipt
+  paySupForm.value = { nominal: store.getRemainingSupplierDebt(receipt), catatan: '' }
+}
+
+function confirmPaySupplier() {
+  if (!paySupForm.value.nominal || Number(paySupForm.value.nominal) <= 0) {
+    return store.notify('Nominal bayar harus > 0', 'error')
+  }
+  store.paySupplierDebt(paySupTarget.value.id, paySupForm.value)
+  paySupTarget.value = null
 }
 
 function exportCsv() {
@@ -151,6 +166,40 @@ function exportCsv() {
       </div>
     </div>
 
+    <!-- Daftar Hutang Supplier Aktif -->
+    <div v-if="store.unpaidReceipts.length" class="panel overflow-hidden border-danger/30">
+      <div class="px-3 py-2 bg-danger-soft/50 border-b border-danger/20 flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-danger">Hutang Supplier Belum Lunas ({{ store.unpaidReceipts.length }})</span>
+        <span class="font-mono text-xs font-bold text-danger tabular-nums">{{ formatRp(store.totalUnpaidReceiptsAll) }}</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr>
+              <th class="th">Supplier</th>
+              <th class="th">No. Nota / Tgl</th>
+              <th class="th text-right">Total Beli</th>
+              <th class="th text-right">Terbayar</th>
+              <th class="th text-right">Sisa</th>
+              <th class="th text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="rc in store.unpaidReceipts" :key="rc.id" class="hover:bg-paper/40">
+              <td class="td text-xs font-semibold">{{ rc.supplier }}</td>
+              <td class="td font-mono text-xs whitespace-nowrap">{{ rc.noNota }} · {{ rc.tanggal }}</td>
+              <td class="td text-right font-mono text-xs tabular-nums">{{ formatRp(rc.totalBeli) }}</td>
+              <td class="td text-right font-mono text-xs text-apotek tabular-nums">{{ formatRp(rc.terbayar) }}</td>
+              <td class="td text-right font-mono text-xs font-bold text-danger tabular-nums">{{ formatRp(store.getRemainingSupplierDebt(rc)) }}</td>
+              <td class="td text-right whitespace-nowrap">
+                <button @click="openPaySupplier(rc)" class="btn-primary py-0.5 px-2.5 text-[11px]">Bayar / Lunasi</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="panel overflow-hidden">
         <div class="px-3 py-2 bg-paper/70 border-b border-line text-xs font-bold uppercase tracking-wider">Pemasukan Penjualan</div>
@@ -215,6 +264,23 @@ function exportCsv() {
         <div class="flex justify-end gap-2">
           <button @click="payTarget = null" class="btn-ghost">Batal</button>
           <button @click="confirmPay" class="btn-primary">Simpan</button>
+        </div>
+      </div>
+    </div>
+    <!-- Pay Supplier Debt Modal -->
+    <div v-if="paySupTarget" class="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4" @click.self="paySupTarget = null">
+      <div class="panel max-w-sm w-full p-4 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold">Bayar / Lunasi Hutang Supplier</h3>
+          <div class="font-mono text-xs text-muted">{{ paySupTarget.noNota }} · {{ paySupTarget.supplier }}</div>
+          <div class="font-mono text-xs text-danger font-semibold mt-0.5">Sisa: {{ formatRp(store.getRemainingSupplierDebt(paySupTarget)) }}</div>
+        </div>
+        <div><label class="label">Nominal Bayar (Rp)</label><input v-model.number="paySupForm.nominal" type="number" min="1" :max="store.getRemainingSupplierDebt(paySupTarget)" step="1000" class="field font-mono" /></div>
+        <div><label class="label">Catatan</label><input v-model="paySupForm.catatan" class="field text-xs" placeholder="Pelunasan / cicilan..." /></div>
+        <p class="text-[11px] text-muted">Pembayaran otomatis tercatat sebagai Pengeluaran kategori Belanja Sales.</p>
+        <div class="flex justify-end gap-2">
+          <button @click="paySupTarget = null" class="btn-ghost">Batal</button>
+          <button @click="confirmPaySupplier" class="btn-primary">Simpan</button>
         </div>
       </div>
     </div>

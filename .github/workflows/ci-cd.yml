@@ -73,7 +73,7 @@ jobs:
             -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes \
             -o ConnectTimeout=15 \
-            root@"$DEPLOY_HOST" deploy
+            ica-deploy@"$DEPLOY_HOST" deploy
 
       - name: Smoke test live site
         run: |
