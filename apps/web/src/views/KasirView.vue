@@ -47,12 +47,21 @@ const stockWarnings = computed(() => {
   for (const it of cart.value) {
     for (const c of it.komponen) need[c.productId] = (need[c.productId] || 0) + c.qty * it.qty
   }
+  const returned = {}
+  if (editSaleId.value) {
+    const origSale = store.sales.find(s => s.id === editSaleId.value && s.status === 'active')
+    if (origSale) {
+      for (const it of origSale.items) {
+        for (const c of it.komponen) returned[c.productId] = (returned[c.productId] || 0) + c.qty * it.qty
+      }
+    }
+  }
   return Object.entries(need)
-    .filter(([pid, q]) => q > store.getProductStock(pid))
+    .filter(([pid, q]) => q > (store.getProductStock(pid) + (returned[pid] || 0)))
     .map(([pid, q]) => ({
       nama: store.products.find(x => x.id === pid)?.nama || pid,
       butuh: q,
-      sisa: store.getProductStock(pid)
+      sisa: store.getProductStock(pid) + (returned[pid] || 0)
     }))
 })
 
@@ -107,6 +116,7 @@ function addRacikan() {
     nama: r.nama.trim(), qty: Math.max(1, Number(r.qty) || 1), hargaSatuan: Number(r.hargaSatuan),
     komponen: valid.map(k => {
       const p = store.products.find(x => x.id === k.productId)
+      if (!p) return null
       return {
         productId: p.id,
         kodeProduk: p.kode,
@@ -114,7 +124,7 @@ function addRacikan() {
         qty: Number(k.qty),
         expiredDate: k.expiredDate || store.getDefaultFefoDate(p.id) || ''
       }
-    })
+    }).filter(Boolean)
   })
   store.notify(`Racikan ${r.nama.trim()} ditambah`)
   racikan.value = { templateId: '', nama: '', hargaSatuan: 35000, qty: 1, komponen: [] }

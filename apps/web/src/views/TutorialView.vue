@@ -2,14 +2,22 @@
 import { ref, computed } from 'vue'
 import IconSvg from '@/components/IconSvg.vue'
 
+const DEFAULT_VIDEO_BASE_URL = 'https://github.com/nkurnia1031/apotek-ica/releases/download/videos-latest'
+const VIDEO_BASE_URL = (import.meta.env.VITE_VIDEO_BASE_URL || DEFAULT_VIDEO_BASE_URL).replace(/\/+$/, '')
+
+function videoUrl(fileName) {
+  return `${VIDEO_BASE_URL}/${fileName}`
+}
+
 const episodes = [
   {
     id: 'ep01',
     code: 'EP 01 / 05',
+    durationSec: 24.0,
     duration: '24.0s',
     title: 'Kasir & Racikan Auto-Potong Stok',
     subtitle: 'Input R Demam (5) Rp245.000 Cash dan potong komponen GRATHEOS & DEXTEEM PLUS otomatis.',
-    videoSrc: '/videos/ep01-kasir-racikan.mp4',
+    videoSrc: videoUrl('ep01-kasir-racikan.mp4'),
     fileName: 'ep01-kasir-racikan.mp4',
     targetRoute: '/kasir',
     targetLabel: 'Buka Kasir',
@@ -23,10 +31,11 @@ const episodes = [
   {
     id: 'ep02',
     code: 'EP 02 / 05',
+    durationSec: 22.5,
     duration: '22.5s',
     title: 'Salah Input? Hapus / Edit (Konsep Reverse)',
     subtitle: 'Hapus nota TRX-20261222-005 secara aman — sistem otomatis membuat log reverse tanpa hard-delete.',
-    videoSrc: '/videos/ep02-reverse-audit.mp4',
+    videoSrc: videoUrl('ep02-reverse-audit.mp4'),
     fileName: 'ep02-reverse-audit.mp4',
     targetRoute: '/audit',
     targetLabel: 'Buka Audit Log',
@@ -40,10 +49,11 @@ const episodes = [
   {
     id: 'ep03',
     code: 'EP 03 / 05',
+    durationSec: 24.2,
     duration: '24.2s',
     title: 'Ubah Harga Tetap & Histori Snapshot',
     subtitle: 'Perbarui harga AMLODIPINE 10MG HJ dari Rp8.000 ke Rp9.500 tanpa merusak nota lama.',
-    videoSrc: '/videos/ep03-harga-histori.mp4',
+    videoSrc: videoUrl('ep03-harga-histori.mp4'),
     fileName: 'ep03-harga-histori.mp4',
     targetRoute: '/stok',
     targetLabel: 'Buka Stok Barang',
@@ -57,10 +67,11 @@ const episodes = [
   {
     id: 'ep04',
     code: 'EP 04 / 05',
+    durationSec: 25.3,
     duration: '25.3s',
     title: 'Pengeluaran & Tutup Kas Harian',
     subtitle: 'Catat pos familiar (Investor, Belanja Uang Icha, Sales, Bensin, Makan) hingga rekap kas.',
-    videoSrc: '/videos/ep04-keluar-rekap.mp4',
+    videoSrc: videoUrl('ep04-keluar-rekap.mp4'),
     fileName: 'ep04-keluar-rekap.mp4',
     targetRoute: '/laporan',
     targetLabel: 'Buka Rekap Kas',
@@ -74,10 +85,11 @@ const episodes = [
   {
     id: 'ep05',
     code: 'EP 05 / 05',
+    durationSec: 30.8,
     duration: '30.8s',
     title: 'CRUD Obat, Preset Racikan, Diskon & Piutang',
     subtitle: 'Kelola obat & preset racikan (edit/arsip), kasih diskon Rp/%, dan catat transaksi terhutang + pelunasan.',
-    videoSrc: '/videos/ep05-crud-diskon-hutang.mp4',
+    videoSrc: videoUrl('ep05-crud-diskon-hutang.mp4'),
     fileName: 'ep05-crud-diskon-hutang.mp4',
     targetRoute: '/stok?tab=racikan',
     targetLabel: 'Kelola Preset',
@@ -89,6 +101,8 @@ const episodes = [
     ]
   }
 ]
+
+const totalDurationLabel = `${episodes.reduce((sum, ep) => sum + ep.durationSec, 0).toFixed(1)}s`
 
 const selectedId = ref(episodes[0].id)
 const videoError = ref(false)
@@ -115,12 +129,12 @@ function selectEpisode(id) {
           Panduan Video Operasional Aplikasi Apotek
         </h2>
         <p class="text-xs text-muted mt-0.5">
-          4 video singkat untuk onboarding kasir dan owner — mencakup kasir racikan, reverse audit, riwayat harga, dan tutup kas.
+          {{ episodes.length }} video singkat untuk onboarding kasir dan owner — mencakup kasir racikan, reverse audit, riwayat harga, tutup kas, serta CRUD preset, diskon &amp; piutang.
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <span class="font-mono text-xs px-2.5 py-1 rounded-[4px] border border-line bg-paper text-ink font-semibold">
-          4 Episode · 96.0s Total
+          {{ episodes.length }} Episode · {{ totalDurationLabel }} Total
         </span>
       </div>
     </div>
@@ -154,7 +168,7 @@ function selectEpisode(id) {
           <div v-else class="p-5 text-center space-y-2 text-paper">
             <div class="font-mono text-xs uppercase tracking-wider text-warn-soft">File video belum tersedia</div>
             <p class="text-xs text-paper/80">
-              Jalankan <code class="font-mono bg-white/10 px-1.5 py-0.5 rounded-[4px]">npm run video:render:all</code> lalu salin hasil render ke <code class="font-mono bg-white/10 px-1.5 py-0.5 rounded-[4px]">apps/web/public/videos/</code>.
+              Jalankan workflow GitHub Actions <code class="font-mono bg-white/10 px-1.5 py-0.5 rounded-[4px]">Render HyperFrames Videos</code> untuk merender dan mempublikasikan MP4 ke GitHub Release <code class="font-mono bg-white/10 px-1.5 py-0.5 rounded-[4px]">videos-latest</code>.
             </p>
           </div>
         </div>
@@ -166,6 +180,8 @@ function selectEpisode(id) {
           <a
             :href="activeEpisode.videoSrc"
             :download="activeEpisode.fileName"
+            target="_blank"
+            rel="noopener"
             class="btn-ghost"
           >
             <IconSvg name="download" cls="w-3.5 h-3.5" />

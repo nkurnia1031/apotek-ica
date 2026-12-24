@@ -140,8 +140,8 @@ function openEditProd(p) {
 function saveProd() {
   const f = prodModal.value
   if (!f.kode.trim() || !f.nama.trim()) return store.notify('Kode & nama barang wajib', 'error')
-  if (f.isEdit) store.updateProduct(f.id, f)
-  else store.addProduct(f)
+  const ok = f.isEdit ? store.updateProduct(f.id, f) : store.addProduct(f)
+  if (!ok) return
   prodModal.value = null
 }
 

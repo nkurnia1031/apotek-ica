@@ -589,6 +589,7 @@ export const useApotekStore = defineStore('apotek', () => {
       .filter(it => it.productId && Number(it.qty) >= 1)
       .map(it => {
         const p = products.value.find(x => x.id === it.productId)
+        if (!p) return null
         return {
           productId: p.id,
           kodeProduk: p.kode,
@@ -598,6 +599,7 @@ export const useApotekStore = defineStore('apotek', () => {
           hargaBeli: Number(it.hargaBeli) > 0 ? Number(it.hargaBeli) : (p.hargaBeli || 0)
         }
       })
+      .filter(Boolean)
     if (!noNota.trim() || !supplier.trim() || !valid.length) return null
 
     const dStr = tanggal || activeDate.value
@@ -749,10 +751,14 @@ export const useApotekStore = defineStore('apotek', () => {
   }
 
   function addProduct({ kode, nama, sediaan, satuan, hargaJual, hargaBeli, stokAwal, stokMin, expiredDate = '' }) {
-    const id = 'p' + Date.now().toString(36)
-    const ts = new Date().toISOString()
     const cleanKode = kode.trim().toUpperCase()
     const cleanNama = nama.trim().toUpperCase()
+    if (products.value.some(x => x.kode.toUpperCase() === cleanKode)) {
+      notify(`Kode barang ${cleanKode} sudah terdaftar.`, 'error')
+      return false
+    }
+    const id = 'p' + Date.now().toString(36)
+    const ts = new Date().toISOString()
     products.value.push({
       id,
       kode: cleanKode,
@@ -783,19 +789,26 @@ export const useApotekStore = defineStore('apotek', () => {
       })
     }
     notify(`${cleanNama} ditambah.`)
+    return true
   }
 
   function updateProduct(productId, { kode, nama, sediaan, satuan, hargaJual, stokMin, catatanHarga }) {
     const p = products.value.find(x => x.id === productId)
     if (!p) return false
+    const cleanKode = kode.trim().toUpperCase()
+    const cleanNama = nama.trim().toUpperCase()
+    if (products.value.some(x => x.id !== productId && x.kode.toUpperCase() === cleanKode)) {
+      notify(`Kode barang ${cleanKode} sudah dipakai obat lain.`, 'error')
+      return false
+    }
     const ts = new Date().toISOString()
     const nextPrice = Number(hargaJual)
     if (nextPrice > 0 && nextPrice !== p.hargaJual) {
       priceHistory.value.unshift({
         id: uid('PRH'),
         productId: p.id,
-        kodeProduk: kode.trim().toUpperCase(),
-        namaProduk: nama.trim().toUpperCase(),
+        kodeProduk: cleanKode,
+        namaProduk: cleanNama,
         hargaLama: p.hargaJual,
         hargaBaru: nextPrice,
         diubahPada: ts,
@@ -804,8 +817,8 @@ export const useApotekStore = defineStore('apotek', () => {
       })
       p.hargaJual = nextPrice
     }
-    p.kode = kode.trim().toUpperCase()
-    p.nama = nama.trim().toUpperCase()
+    p.kode = cleanKode
+    p.nama = cleanNama
     p.sediaan = sediaan
     p.satuan = satuan
     p.stokMin = Math.max(0, Number(stokMin) || 0)
@@ -833,10 +846,17 @@ export const useApotekStore = defineStore('apotek', () => {
     notify(`${p.nama} dipulihkan.`)
   }
 
+  function mergeKomponen(komponen) {
+    const map = new Map()
+    for (const k of (komponen || [])) {
+      if (!k.productId || Number(k.qty) < 1) continue
+      map.set(k.productId, (map.get(k.productId) || 0) + Number(k.qty))
+    }
+    return Array.from(map.entries()).map(([productId, qty]) => ({ productId, qty }))
+  }
+
   function addRacikanTemplate({ nama, hargaDefault, komponen }) {
-    const cleanKomp = (komponen || [])
-      .filter(k => k.productId && Number(k.qty) >= 1)
-      .map(k => ({ productId: k.productId, qty: Number(k.qty) }))
+    const cleanKomp = mergeKomponen(komponen)
     if (!nama.trim() || !cleanKomp.length) return false
     racikanTemplates.value.push({
       id: 'rt' + Date.now().toString(36),
@@ -851,9 +871,7 @@ export const useApotekStore = defineStore('apotek', () => {
 
   function updateRacikanTemplate(templateId, { nama, hargaDefault, komponen }) {
     const t = racikanTemplates.value.find(x => x.id === templateId)
-    const cleanKomp = (komponen || [])
-      .filter(k => k.productId && Number(k.qty) >= 1)
-      .map(k => ({ productId: k.productId, qty: Number(k.qty) }))
+    const cleanKomp = mergeKomponen(komponen)
     if (!t || !nama.trim() || !cleanKomp.length) return false
     t.nama = nama.trim()
     t.hargaDefault = Math.max(0, Number(hargaDefault) || 0)

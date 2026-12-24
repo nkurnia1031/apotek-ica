@@ -1,0 +1,107 @@
+name: Render HyperFrames Videos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/video/**"
+      - ".github/workflows/render-videos.yml"
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode to render (all, ep01, ep02, ep03, ep04, ep05)
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - ep01
+          - ep02
+          - ep03
+          - ep04
+          - ep05
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-hyperframes-videos
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render & Publish Videos to GitHub Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Ensure FFmpeg is installed
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Install HyperFrames CLI & ensure Chromium
+        run: |
+          npm install -g hyperframes
+          hyperframes --version
+          hyperframes browser ensure
+
+      - name: Lint HyperFrames compositions
+        working-directory: apps/video
+        run: hyperframes lint
+
+      - name: Render compositions
+        working-directory: apps/video
+        env:
+          EPISODE: ${{ inputs.episode || 'all' }}
+        run: |
+          set -euo pipefail
+          mkdir -p renders
+          render_one() {
+            local comp="$1"
+            local out="$2"
+            echo "=== Rendering $comp -> $out ==="
+            hyperframes render . -c "$comp" -o "$out"
+            test -s "$out"
+            ffprobe -v error -show_entries format=duration -show_entries stream=width,height -of compact "$out"
+          }
+          case "$EPISODE" in
+            all)
+              render_one compositions/ep01-kasir-racikan.html renders/ep01-kasir-racikan.mp4
+              render_one compositions/ep02-reverse-audit.html renders/ep02-reverse-audit.mp4
+              render_one compositions/ep03-harga-histori.html renders/ep03-harga-histori.mp4
+              render_one compositions/ep04-keluar-rekap.html renders/ep04-keluar-rekap.mp4
+              render_one compositions/ep05-crud-diskon-hutang.html renders/ep05-crud-diskon-hutang.mp4
+              ;;
+            ep01) render_one compositions/ep01-kasir-racikan.html renders/ep01-kasir-racikan.mp4 ;;
+            ep02) render_one compositions/ep02-reverse-audit.html renders/ep02-reverse-audit.mp4 ;;
+            ep03) render_one compositions/ep03-harga-histori.html renders/ep03-harga-histori.mp4 ;;
+            ep04) render_one compositions/ep04-keluar-rekap.html renders/ep04-keluar-rekap.mp4 ;;
+            ep05) render_one compositions/ep05-crud-diskon-hutang.html renders/ep05-crud-diskon-hutang.mp4 ;;
+            *) echo "Unknown episode: $EPISODE" >&2; exit 1 ;;
+          esac
+          ls -lh renders/
+
+      - name: Publish MP4 assets to GitHub Release (videos-latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="videos-latest"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "Tutorial Videos (Latest)" \
+              --notes "Auto-rendered HyperFrames tutorial videos (EP 01 - EP 05) for Aplikasi Apotek."
+          fi
+          gh release upload "$TAG" apps/video/renders/*.mp4 --clobber
+          echo "Published assets:"
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) -> \(.url)"'

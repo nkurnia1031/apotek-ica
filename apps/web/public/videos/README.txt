@@ -1,4 +1,6 @@
-File MP4 hasil render tidak disertakan di arsip ZIP ini agar ukuran repo tetap ringan.
-Untuk merender ulang semua 5 episode video tutorial (EP 01 - EP 05) dari apps/video:
-  npm run video:render:all
-Lalu salin file .mp4 hasil render ke folder ini (apps/web/public/videos/).
+File MP4 hasil render tidak disimpan di dalam git agar ukuran repo & bundle deploy web tetap ringan.
+
+Seluruh 5 episode video tutorial (EP 01 - EP 05) dirender otomatis oleh GitHub Actions workflow `.github/workflows/render-videos.yml` dan dipublikasikan ke GitHub Release `videos-latest`:
+  https://github.com/nkurnia1031/apotek-ica/releases/tag/videos-latest
+
+Aplikasi web (`TutorialView.vue`) memuat video langsung dari URL GitHub Release tersebut (bisa di-override lewat `VITE_VIDEO_BASE_URL` untuk preview lokal).
