@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { useApotekStore } from '@/stores/apotek'
 import { formatRp, formatDateTime, ledgerLabel } from '@/utils/format'
+import ReverseModal from '@/components/ReverseModal.vue'
 
 const store = useApotekStore()
 const search = ref('')
@@ -13,16 +14,15 @@ const newProdModal = ref(null)
 const drawerProd = ref(null)
 const drawerTab = ref('ledger')
 const revLedgerEntry = ref(null)
-const revReason = ref('')
 
 const filteredRows = computed(() => {
-  const q = search.value.trim().toLowerCase()
+  const query = search.value.trim().toLowerCase()
   return store.stockRows.filter(r => {
-    const mq = !q || r.product.nama.toLowerCase().includes(q) || r.product.kode.toLowerCase().includes(q)
-    const mf = filter.value === 'all' ||
+    const matchesQuery = !query || r.product.nama.toLowerCase().includes(query) || r.product.kode.toLowerCase().includes(query)
+    const matchesFilter = filter.value === 'all' ||
       (filter.value === 'low' && r.stokAkhir > 0 && r.stokAkhir <= r.product.stokMin) ||
       (filter.value === 'empty' && r.stokAkhir <= 0)
-    return mq && mf
+    return matchesQuery && matchesFilter
   })
 })
 
@@ -56,11 +56,10 @@ function saveNewProd() {
   newProdModal.value = null
 }
 
-function confirmLedgerReverse() {
-  if (!revReason.value.trim()) return store.notify('Isi alasan reverse', 'error')
-  store.reverseLedgerEntry(revLedgerEntry.value.id, revReason.value.trim())
+function confirmLedgerReverse(reason) {
+  if (!reason) return store.notify('Isi alasan reverse', 'error')
+  store.reverseLedgerEntry(revLedgerEntry.value.id, reason)
   revLedgerEntry.value = null
-  revReason.value = ''
 }
 </script>
 
@@ -203,7 +202,7 @@ function confirmLedgerReverse() {
                 </div>
                 <div class="text-xs font-medium mt-0.5">{{ e.labelSumber }}</div>
                 <div v-if="e.catatan" class="text-[11px] text-muted">{{ e.catatan }}</div>
-                <div class="font-mono text-[10px] text-muted mt-0.5">{{ formatDateTime(e.dibuatPada) }} · {{ e.dibuatOleh }}</div>
+                <div class="font-mono text-[10px] text-muted mt-0.5">{{ formatDateTime(e.dibuatPada) }} · {{ store.getActorName(e.dibuatOleh) }}</div>
               </div>
               <div class="text-right shrink-0">
                 <div class="font-mono text-sm font-bold tabular-nums" :class="e.qtyDelta >= 0 ? 'text-apotek' : 'text-danger'">{{ e.qtyDelta >= 0 ? '+' : '' }}{{ e.qtyDelta }}</div>
@@ -218,23 +217,19 @@ function confirmLedgerReverse() {
                 <span class="text-muted line-through">{{ formatRp(ph.hargaLama) }}</span> → <span class="text-apotek">{{ formatRp(ph.hargaBaru) }}</span>
               </div>
               <div v-if="ph.catatan" class="text-xs text-muted">{{ ph.catatan }}</div>
-              <div class="font-mono text-[10px] text-muted">{{ ph.diubahOleh }} · {{ formatDateTime(ph.diubahPada) }}</div>
+              <div class="font-mono text-[10px] text-muted">{{ store.getActorName(ph.diubahOleh) }} · {{ formatDateTime(ph.diubahPada) }}</div>
             </div>
           </template>
         </div>
       </div>
     </div>
 
-    <!-- Reverse Ledger Entry Modal -->
-    <div v-if="revLedgerEntry" class="fixed inset-0 z-[60] bg-ink/40 flex items-center justify-center p-4" @click.self="revLedgerEntry = null">
-      <div class="panel max-w-sm w-full p-4 space-y-3">
-        <h3 class="text-sm font-bold">Reverse mutasi {{ revLedgerEntry.qtyDelta >= 0 ? '+' : '' }}{{ revLedgerEntry.qtyDelta }}</h3>
-        <div><label class="label">Alasan (Wajib)</label><textarea v-model="revReason" rows="2" class="field text-xs"></textarea></div>
-        <div class="flex justify-end gap-2">
-          <button @click="revLedgerEntry = null" class="btn-ghost">Batal</button>
-          <button @click="confirmLedgerReverse" class="btn-danger-solid">Konfirmasi</button>
-        </div>
-      </div>
-    </div>
+    <ReverseModal
+      :open="Boolean(revLedgerEntry)"
+      :title="revLedgerEntry ? `Reverse mutasi ${revLedgerEntry.qtyDelta >= 0 ? '+' : ''}${revLedgerEntry.qtyDelta}` : ''"
+      placeholder="Salah input stok / koreksi..."
+      @close="revLedgerEntry = null"
+      @confirm="confirmLedgerReverse"
+    />
   </div>
 </template>

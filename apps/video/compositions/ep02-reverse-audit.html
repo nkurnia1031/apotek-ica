@@ -10,7 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 </head>
 <body>
-  <div id="root" class="stage" data-composition-id="ep02-reverse-audit" data-start="0" data-width="1080" data-height="1920" data-duration="22.5">
+  <div id="root" data-composition-id="ep02-reverse-audit" data-start="0" data-width="1080" data-height="1920" data-duration="22.5">
     <audio id="vo-ep02" src="../assets/vo/ep02_reverse_audit.wav" data-start="0" data-track-index="10"></audio>
 
     <div class="progress-rail"><div id="prog" class="progress-fill"></div></div>
@@ -88,14 +88,14 @@
             </div>
             <span class="badge badge-red">-5</span>
           </div>
-          <div id="rev-row-1" class="row-ledger" style="opacity:0;transform:translateY(12px);">
+          <div id="rev-row-1" class="row-ledger" style="opacity:0;">
             <div>
               <div class="mono" style="font-size:16px;font-weight:700;color:var(--apotek);">11:06 · reversal_racikan</div>
               <div style="font-size:19px;color:var(--ink);">GRATHEOS · Balik dari TRX-005</div>
             </div>
             <span class="badge badge-green">+5</span>
           </div>
-          <div id="rev-row-2" class="row-ledger" style="opacity:0;transform:translateY(12px);">
+          <div id="rev-row-2" class="row-ledger" style="opacity:0;">
             <div>
               <div class="mono" style="font-size:16px;font-weight:700;color:var(--apotek);">11:06 · reversal_racikan</div>
               <div style="font-size:19px;color:var(--ink);">DEXTEEM PLUS · Balik dari TRX-005</div>
@@ -154,7 +154,7 @@
     </svg>
 
     <div id="tap-rev" class="tap-dot" style="left:892px;top:610px;"></div>
-    <div id="stamp-rev" class="stamp stamp-green" style="right:88px;top:680px;">LOG PERMANEN</div>
+    <div id="stamp-rev" class="stamp stamp-green" style="right:195px;top:632px;">LOG PERMANEN</div>
 
     <div class="capcut-zone">
       <div id="capcut-box" class="capcut-box"></div>
@@ -192,8 +192,8 @@
 
     tl.to("#arr-rev", { opacity: 0, duration: 0.2 }, 12.1);
     tl.to("#dash-trx5", { opacity: 0, duration: 0.2 }, 12.1);
-    tl.to("#rev-row-1", { opacity: 1, y: 0, duration: 0.32, ease: "back.out(1.6)" }, 12.5);
-    tl.to("#rev-row-2", { opacity: 1, y: 0, duration: 0.32, ease: "back.out(1.6)" }, 12.75);
+    tl.fromTo("#rev-row-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: "back.out(1.6)" }, 12.5);
+    tl.fromTo("#rev-row-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: "back.out(1.6)" }, 12.75);
     tl.to("#dash-ledger", { opacity: 1, duration: 0.25 }, 13.0);
     tl.set("#stock-p9", { textContent: "47", color: "#14533C" }, 13.1);
     tl.set("#stock-p10", { textContent: "90", color: "#14533C" }, 13.25);

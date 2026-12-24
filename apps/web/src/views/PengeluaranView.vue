@@ -2,32 +2,50 @@
 import { ref, computed, watch } from 'vue'
 import { useApotekStore } from '@/stores/apotek'
 import { formatRp, catLabel } from '@/utils/format'
+import { EXPENSE_CATEGORIES, RECORD_STATUS } from '@/constants/domain'
+import ReverseModal from '@/components/ReverseModal.vue'
 
 const store = useApotekStore()
 const form = ref({ tanggal: store.activeDate, keterangan: '', nominal: '', kategori: 'belanja_sales' })
+const listDate = ref(store.activeDate)
 const catFilter = ref('all')
 const revTarget = ref(null)
-const revReason = ref('')
 
-watch(() => store.activeDate, (d) => { form.value.tanggal = d })
+watch(() => store.activeDate, (d) => {
+  form.value.tanggal = d
+  listDate.value = d
+})
+
+const dateExpenses = computed(() =>
+  store.expenses
+    .filter(e => !listDate.value || e.tanggal === listDate.value)
+    .slice()
+    .sort((a, b) => new Date(b.dibuatPada) - new Date(a.dibuatPada))
+)
 
 const filtered = computed(() =>
-  store.dailyExpenses.filter(e => catFilter.value === 'all' || e.kategori === catFilter.value)
+  dateExpenses.value.filter(e => catFilter.value === 'all' || e.kategori === catFilter.value)
+)
+
+const filteredActiveTotal = computed(() =>
+  filtered.value
+    .filter(e => e.status === RECORD_STATUS.ACTIVE)
+    .reduce((sum, e) => sum + e.nominal, 0)
 )
 
 function submit() {
   if (!form.value.keterangan.trim()) return store.notify('Isi keterangan', 'error')
   if (!form.value.nominal || Number(form.value.nominal) <= 0) return store.notify('Nominal > 0', 'error')
   store.addExpense(form.value)
+  listDate.value = form.value.tanggal
   form.value.keterangan = ''
   form.value.nominal = ''
 }
 
-function confirmReverse() {
-  if (!revReason.value.trim()) return store.notify('Isi alasan batal', 'error')
-  store.reverseExpense(revTarget.value.id, revReason.value.trim())
+function confirmReverse(reason) {
+  if (!reason) return store.notify('Isi alasan batal', 'error')
+  store.reverseExpense(revTarget.value.id, reason)
   revTarget.value = null
-  revReason.value = ''
 }
 </script>
 
@@ -41,11 +59,7 @@ function confirmReverse() {
       <div>
         <label class="label">Kategori</label>
         <select v-model="form.kategori" class="field text-xs">
-          <option value="belanja_sales">Belanja / Sales</option>
-          <option value="operasional">Operasional</option>
-          <option value="makan">Makan</option>
-          <option value="modal_investor">Investor / Modal</option>
-          <option value="lainnya">Lainnya</option>
+          <option v-for="cat in EXPENSE_CATEGORIES" :key="cat.value" :value="cat.value">{{ cat.label }}</option>
         </select>
       </div>
       <button @click="submit" class="btn-primary w-full py-2">Simpan</button>
@@ -54,17 +68,16 @@ function confirmReverse() {
     <div class="lg:col-span-8 panel overflow-hidden">
       <div class="px-3 py-2.5 border-b border-line bg-paper/50 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider">Daftar {{ store.activeDate }}</span>
-          <span class="ml-2 font-mono text-xs text-danger font-semibold">{{ formatRp(store.dailySummary.totalPengeluaran) }}</span>
+          <span class="text-xs font-bold uppercase tracking-wider">Daftar {{ listDate || 'Semua' }}</span>
+          <span class="ml-2 font-mono text-xs text-danger font-semibold">{{ formatRp(filteredActiveTotal) }}</span>
         </div>
-        <select v-model="catFilter" class="field w-auto py-1 text-xs">
-          <option value="all">Semua</option>
-          <option value="belanja_sales">Belanja / Sales</option>
-          <option value="operasional">Operasional</option>
-          <option value="makan">Makan</option>
-          <option value="modal_investor">Investor / Modal</option>
-          <option value="lainnya">Lainnya</option>
-        </select>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <input v-model="listDate" type="date" class="field w-auto py-1 text-xs font-mono" aria-label="Filter Tanggal Pengeluaran" />
+          <select v-model="catFilter" class="field w-auto py-1 text-xs">
+            <option value="all">Semua</option>
+            <option v-for="cat in EXPENSE_CATEGORIES" :key="cat.value" :value="cat.value">{{ cat.label }}</option>
+          </select>
+        </div>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
@@ -82,7 +95,7 @@ function confirmReverse() {
             <tr v-for="e in filtered" :key="e.id" :class="e.status === 'reversed' ? 'bg-danger-soft/50 text-muted' : 'hover:bg-paper/40'">
               <td class="td">
                 <div class="text-sm font-medium" :class="e.status === 'reversed' ? 'line-through' : ''">{{ e.keterangan }}</div>
-                <div class="font-mono text-[10px] text-muted">{{ e.dibuatOleh }}<span v-if="e.reversalReason"> · Batal: {{ e.reversalReason }}</span></div>
+                <div class="font-mono text-[10px] text-muted">{{ store.getActorName(e.dibuatOleh) }}<span v-if="e.reversalReason"> · Batal: {{ e.reversalReason }}</span></div>
               </td>
               <td class="td text-xs text-muted">{{ catLabel(e.kategori) }}</td>
               <td class="td text-right font-mono text-xs font-semibold tabular-nums" :class="e.status === 'reversed' ? 'line-through' : ''">{{ formatRp(e.nominal) }}</td>
@@ -99,15 +112,12 @@ function confirmReverse() {
       </div>
     </div>
 
-    <div v-if="revTarget" class="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4" @click.self="revTarget = null">
-      <div class="panel max-w-sm w-full p-4 space-y-3">
-        <h3 class="text-sm font-bold">Reverse "{{ revTarget.keterangan }}"</h3>
-        <div><label class="label">Alasan (Wajib)</label><textarea v-model="revReason" rows="2" class="field text-xs"></textarea></div>
-        <div class="flex justify-end gap-2">
-          <button @click="revTarget = null" class="btn-ghost">Batal</button>
-          <button @click="confirmReverse" class="btn-danger-solid">Konfirmasi</button>
-        </div>
-      </div>
-    </div>
+    <ReverseModal
+      :open="Boolean(revTarget)"
+      :title="revTarget ? `Reverse &quot;${revTarget.keterangan}&quot;` : ''"
+      placeholder="Salah nominal / batal pengeluaran..."
+      @close="revTarget = null"
+      @confirm="confirmReverse"
+    />
   </div>
 </template>

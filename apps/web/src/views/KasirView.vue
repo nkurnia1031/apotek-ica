@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { useApotekStore } from '@/stores/apotek'
 import { formatRp, formatDateTime, uid } from '@/utils/format'
+import ReverseModal from '@/components/ReverseModal.vue'
 
 const store = useApotekStore()
 const mode = ref('produk')
@@ -12,7 +13,7 @@ const paymentMethod = ref('cash')
 const racikan = ref({ templateId: '', nama: '', hargaSatuan: 35000, qty: 1, komponen: [] })
 const detailSale = ref(null)
 const reverseTarget = ref(null)
-const reverseReason = ref('')
+const showLowStockConfirm = ref(false)
 
 const filteredProducts = computed(() => {
   const q = search.value.trim().toLowerCase()
@@ -75,21 +76,32 @@ function stepQty(idx, delta) {
   if (cart.value[idx].qty <= 0) cart.value.splice(idx, 1)
 }
 
-function saveSale() {
-  if (!cart.value.length) return
+function commitSale() {
   store.createSale(cart.value, paymentMethod.value)
   cart.value = []
+  showLowStockConfirm.value = false
+}
+
+function saveSale() {
+  if (!cart.value.length) return
+  if (stockWarnings.value.length) {
+    if (store.blockOnLowStock) {
+      return store.notify('Diblokir: stok kurang. Matikan toggle blokir jika ingin lanjut.', 'error')
+    }
+    showLowStockConfirm.value = true
+    return
+  }
+  commitSale()
 }
 
 function openReverse(sale) {
   detailSale.value = null
   reverseTarget.value = sale
-  reverseReason.value = ''
 }
 
-function confirmReverse() {
-  if (!reverseReason.value.trim()) return store.notify('Isi alasan batal', 'error')
-  store.reverseSale(reverseTarget.value.id, reverseReason.value.trim())
+function confirmReverse(reason) {
+  if (!reason) return store.notify('Isi alasan batal', 'error')
+  store.reverseSale(reverseTarget.value.id, reason)
   reverseTarget.value = null
 }
 </script>
@@ -226,7 +238,7 @@ function confirmReverse() {
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <span class="font-mono text-[10px] font-semibold px-1 py-0.5 rounded-[2px]" :class="it.tipe === 'racikan' ? 'bg-racik-soft text-racik' : 'bg-paper text-muted'">{{ it.tipe === 'racikan' ? 'RCK' : 'SKU' }}</span>
+                  <span class="font-mono text-[10px] font-semibold px-1 py-0.5 rounded-[4px]" :class="it.tipe === 'racikan' ? 'bg-racik-soft text-racik' : 'bg-paper text-muted'">{{ it.tipe === 'racikan' ? 'RCK' : 'SKU' }}</span>
                   <span class="text-xs font-semibold truncate">{{ it.nama }}</span>
                 </div>
                 <div class="font-mono text-[11px] text-muted tabular-nums">{{ formatRp(it.hargaSatuan) }} × {{ it.qty }}</div>
@@ -257,6 +269,9 @@ function confirmReverse() {
             <button @click="paymentMethod = 'cash'" class="py-1.5 text-xs font-semibold" :class="paymentMethod === 'cash' ? 'bg-apotek text-white' : 'text-muted'">Cash</button>
             <button @click="paymentMethod = 'transfer'" class="py-1.5 text-xs font-semibold border-l border-line" :class="paymentMethod === 'transfer' ? 'bg-transfer text-white' : 'text-muted'">Transfer</button>
           </div>
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-muted cursor-pointer">
+            <input v-model="store.blockOnLowStock" type="checkbox" /> Blokir simpan jika stok kurang
+          </label>
           <div class="flex items-center justify-between">
             <span class="label mb-0">Total</span>
             <span class="font-mono text-lg font-bold tabular-nums">{{ formatRp(cartTotal) }}</span>
@@ -298,7 +313,7 @@ function confirmReverse() {
                 </span>
               </td>
               <td class="td">
-                <span class="font-mono text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded-[3px] border" :class="s.metode === 'cash' ? 'bg-apotek-soft text-apotek border-apotek/25' : 'bg-transfer-soft text-transfer border-transfer/25'">{{ s.metode }}</span>
+                <span class="font-mono text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded-[4px] border" :class="s.metode === 'cash' ? 'bg-apotek-soft text-apotek border-apotek/25' : 'bg-transfer-soft text-transfer border-transfer/25'">{{ s.metode }}</span>
               </td>
               <td class="td text-right font-mono text-xs font-semibold tabular-nums" :class="s.status === 'reversed' ? 'line-through' : ''">{{ formatRp(s.total) }}</td>
               <td class="td font-mono text-[10px] font-semibold uppercase">
@@ -321,20 +336,20 @@ function confirmReverse() {
         <div class="px-4 py-3 border-b border-line flex items-center justify-between bg-paper/50">
           <div>
             <div class="font-mono text-xs font-bold">{{ detailSale.id }}</div>
-            <div class="text-[11px] text-muted">{{ detailSale.tanggal }} {{ detailSale.waktu }} · {{ detailSale.dibuatOleh }}</div>
+            <div class="text-[11px] text-muted">{{ detailSale.tanggal }} {{ detailSale.waktu }} · {{ store.getActorName(detailSale.dibuatOleh) }}</div>
           </div>
           <button @click="detailSale = null" class="btn-ghost px-2 py-0.5">×</button>
         </div>
         <div class="p-4 overflow-y-auto space-y-2.5">
           <div v-if="detailSale.status === 'reversed'" class="p-2.5 rounded-[4px] bg-danger-soft border border-danger/30 text-xs text-danger">
-            <strong>Dibatalkan</strong> oleh {{ detailSale.reversedBy }} ({{ formatDateTime(detailSale.reversedAt) }}). Alasan: {{ detailSale.reversalReason }}
+            <strong>Dibatalkan</strong> oleh {{ store.getActorName(detailSale.reversedBy) }} ({{ formatDateTime(detailSale.reversedAt) }}). Alasan: {{ detailSale.reversalReason }}
           </div>
           <div v-for="it in detailSale.items" :key="it.id" class="border border-line rounded-[4px] p-3 space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
               <span>{{ it.nama }} ×{{ it.qty }}</span>
               <span class="font-mono tabular-nums">{{ formatRp(it.subtotal) }}</span>
             </div>
-            <div class="bg-paper px-2.5 py-2 rounded-[3px] font-mono text-[11px] space-y-0.5">
+            <div class="bg-paper px-2.5 py-2 rounded-[4px] font-mono text-[11px] space-y-0.5">
               <div class="text-muted text-[10px] uppercase">Potong Stok:</div>
               <div v-for="c in it.komponen" :key="c.productId" class="flex justify-between">
                 <span>{{ c.kodeProduk }} {{ c.namaProduk }}</span>
@@ -350,20 +365,28 @@ function confirmReverse() {
       </div>
     </div>
 
-    <!-- Reverse Modal -->
-    <div v-if="reverseTarget" class="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4" @click.self="reverseTarget = null">
+    <!-- Low Stock Confirm Modal -->
+    <div v-if="showLowStockConfirm" class="fixed inset-0 z-[60] bg-ink/40 flex items-center justify-center p-4" @click.self="showLowStockConfirm = false">
       <div class="panel max-w-md w-full p-4 space-y-3">
-        <h3 class="text-sm font-bold">Reverse {{ reverseTarget.id }}</h3>
-        <p class="text-xs text-muted">Log lama tetap tersimpan. Stok kembali atas nama <strong>{{ store.currentActor.nama }}</strong>.</p>
-        <div>
-          <label class="label">Alasan (Wajib)</label>
-          <textarea v-model="reverseReason" rows="3" class="field text-xs" placeholder="Salah input / batal beli..."></textarea>
+        <h3 class="text-sm font-bold">Stok tidak mencukupi</h3>
+        <p class="text-xs text-muted">Transaksi tetap bisa disimpan dan akan mencatat stok minus pada ledger:</p>
+        <div class="p-2.5 rounded-[4px] bg-warn-soft border border-warn/30 font-mono text-xs text-warn space-y-1">
+          <div v-for="w in stockWarnings" :key="w.nama">• {{ w.nama }}: butuh {{ w.butuh }}, sisa {{ w.sisa }}</div>
         </div>
         <div class="flex justify-end gap-2">
-          <button @click="reverseTarget = null" class="btn-ghost">Batal</button>
-          <button @click="confirmReverse" class="btn-danger-solid">Konfirmasi</button>
+          <button @click="showLowStockConfirm = false" class="btn-ghost">Batal</button>
+          <button @click="commitSale" class="btn-primary">Tetap Simpan</button>
         </div>
       </div>
     </div>
+
+    <ReverseModal
+      :open="Boolean(reverseTarget)"
+      :title="reverseTarget ? `Reverse ${reverseTarget.id}` : ''"
+      :description="`Log lama tetap tersimpan. Stok kembali atas nama ${store.currentActor.nama}.`"
+      placeholder="Salah input / batal beli..."
+      @close="reverseTarget = null"
+      @confirm="confirmReverse"
+    />
   </div>
 </template>

@@ -14,7 +14,8 @@ const nav = [
   { to: '/stok', id: 'stok', label: 'Stok', short: 'Stok' },
   { to: '/pengeluaran', id: 'pengeluaran', label: 'Keluar', short: 'Keluar' },
   { to: '/laporan', id: 'laporan', label: 'Rekap', short: 'Rekap' },
-  { to: '/audit', id: 'audit', label: 'Audit', short: 'Audit' }
+  { to: '/audit', id: 'audit', label: 'Audit', short: 'Audit' },
+  { to: '/tutorial', id: 'tutorial', label: 'Tutorial', short: 'Video' }
 ]
 
 function doReset() {
@@ -51,7 +52,7 @@ function doReset() {
           </span>
           <span
             v-if="item.id === 'stok' && store.lowStockCount > 0"
-            class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-[3px] bg-warn-soft text-warn border border-warn/30"
+            class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-[4px] bg-warn-soft text-warn border border-warn/30"
           >{{ store.lowStockCount }}</span>
         </router-link>
       </nav>
@@ -74,7 +75,7 @@ function doReset() {
 
     <!-- Main Area -->
     <div class="flex-1 md:pl-56 flex flex-col min-h-screen min-w-0">
-      <header class="sticky top-0 z-20 h-14 bg-surface border-b border-line px-4 md:px-6 flex items-center justify-between gap-3">
+      <header class="sticky top-0 z-20 bg-surface border-b border-line px-3 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="md:hidden w-6 h-6 rounded-[4px] bg-apotek text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">+</span>
           <h1 class="text-sm md:text-base font-bold tracking-tight truncate">{{ route.meta.title }}</h1>
@@ -83,16 +84,16 @@ function doReset() {
           </span>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <input type="date" v-model="store.activeDate" class="hidden sm:block field w-auto py-1 text-xs font-mono" />
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <input type="date" v-model="store.activeDate" class="field w-auto py-1 px-2 text-[11px] sm:text-xs font-mono" aria-label="Tanggal Aktif" />
           <router-link
             to="/laporan"
-            class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-apotek/30 bg-apotek-soft text-apotek text-xs font-mono font-semibold"
+            class="inline-flex items-center gap-1 px-2 py-1 rounded-[4px] border border-apotek/30 bg-apotek-soft text-apotek text-[11px] sm:text-xs font-mono font-semibold"
           >
-            <span>MASUK</span>
+            <span class="hidden sm:inline">MASUK</span>
             <span class="tabular-nums">{{ formatRp(store.dailySummary.totalPemasukan) }}</span>
           </router-link>
-          <select v-model="store.currentActorId" class="md:hidden field w-auto py-1 text-xs font-medium">
+          <select v-model="store.currentActorId" class="md:hidden field w-auto py-1 px-1.5 text-[11px] font-medium" aria-label="Pengguna Aktif">
             <option v-for="a in store.actors" :key="a.id" :value="a.id">{{ a.nama }}</option>
           </select>
           <button @click="showResetConfirm = true" class="md:hidden btn-ghost px-2 py-1" title="Reset Demo">
@@ -107,7 +108,7 @@ function doReset() {
     </div>
 
     <!-- Mobile Bottom Bar -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-surface border-t border-line grid grid-cols-5 z-30">
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-surface border-t border-line grid grid-cols-6 z-30">
       <router-link
         v-for="item in nav"
         :key="item.to"

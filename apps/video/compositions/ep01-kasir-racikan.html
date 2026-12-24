@@ -10,7 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 </head>
 <body>
-  <div id="root" class="stage" data-composition-id="ep01-kasir-racikan" data-start="0" data-width="1080" data-height="1920" data-duration="24.0">
+  <div id="root" data-composition-id="ep01-kasir-racikan" data-start="0" data-width="1080" data-height="1920" data-duration="24.0">
     <!-- Voiceover audio (23.37s) -->
     <audio id="vo-ep01" src="../assets/vo/ep01_kasir_racikan.wav" data-start="0" data-track-index="10"></audio>
 
@@ -120,7 +120,7 @@
               <div class="mono" style="font-size:15px;color:var(--muted);">A0009 · STRIP</div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;">
-              <span id="delta-p9" class="badge badge-verm" style="opacity:0;transform:scale(0.6);">-5</span>
+              <span id="delta-p9" class="badge badge-verm" style="opacity:0;">-5</span>
               <span id="stok-p9" class="mono" style="font-size:28px;font-weight:700;">47</span>
             </div>
           </div>
@@ -130,7 +130,7 @@
               <div class="mono" style="font-size:15px;color:var(--muted);">A0010 · STRIP</div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;">
-              <span id="delta-p10" class="badge badge-verm" style="opacity:0;transform:scale(0.6);">-5</span>
+              <span id="delta-p10" class="badge badge-verm" style="opacity:0;">-5</span>
               <span id="stok-p10" class="mono" style="font-size:28px;font-weight:700;">90</span>
             </div>
           </div>
@@ -176,9 +176,9 @@
       <!-- Curved arrow to Simpan button -->
       <path id="arr-simpan" d="M 880 865 Q 860 960 760 990" fill="none" stroke="#D9480F" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-v)" stroke-dasharray="260" stroke-dashoffset="260" />
       <!-- Dashed focus box on Stock Panel -->
-      <rect id="dash-stock" x="78" y="1090" width="924" height="236" rx="6" fill="none" stroke="#D9480F" stroke-width="6" stroke-dasharray="14 10" opacity="0" />
+      <rect id="dash-stock" x="78" y="1028" width="924" height="232" rx="6" fill="none" stroke="#D9480F" stroke-width="6" stroke-dasharray="14 10" opacity="0" />
       <!-- Curved arrow connecting Simpan -> Stock deduction -->
-      <path id="arr-deduct" d="M 240 1030 Q 190 1068 235 1098" fill="none" stroke="#D9480F" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-v)" stroke-dasharray="160" stroke-dashoffset="160" />
+      <path id="arr-deduct" d="M 480 976 Q 445 1002 445 1024" fill="none" stroke="#D9480F" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-v)" stroke-dasharray="160" stroke-dashoffset="160" />
     </svg>
 
     <!-- Tactile tap dot -->
@@ -244,10 +244,10 @@
     tl.set("#trx-badge", { textContent: "TRX-005 OK" }, 12.5);
     tl.set("#stok-p9", { textContent: "42", color: "#D9480F" }, 12.8);
     tl.set("#stok-p10", { textContent: "85", color: "#D9480F" }, 12.95);
-    tl.to("#delta-p9", { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)" }, 12.8);
-    tl.to("#delta-p10", { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)" }, 12.95);
+    tl.fromTo("#delta-p9", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)" }, 12.8);
+    tl.fromTo("#delta-p10", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)" }, 12.95);
     tl.to("#stamp-potong", { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)" }, 13.15);
-    tl.to("#mvp-frame", { scale: 1.03, y: -22, duration: 0.4, ease: "power2.out" }, 13.2);
+    tl.to("#mvp-frame", { scale: 1.01, y: -10, duration: 0.4, ease: "power2.out" }, 13.2);
     tl.to("#mvp-frame", { scale: 1, y: 0, duration: 0.4, ease: "power2.inOut" }, 19.6);
 
     // CapCut-style deterministic word-by-word captions

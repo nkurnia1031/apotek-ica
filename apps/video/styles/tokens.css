@@ -16,7 +16,7 @@
   --amber: #B45309;
   --amber-soft: #FEF3C7;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --radius-sm: 4px;
   --radius-md: 6px;
 }
@@ -37,7 +37,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-.stage {
+#root {
   position: relative;
   width: 1080px;
   height: 1920px;
@@ -126,7 +126,7 @@ html, body {
 /* Title banner for hook & beats */
 .beat-banner {
   position: absolute;
-  top: 132px;
+  top: 142px;
   left: 56px;
   right: 56px;
   z-index: 65;

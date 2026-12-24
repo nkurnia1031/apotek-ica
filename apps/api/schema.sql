@@ -15,7 +15,9 @@ CREATE TABLE products (
   sediaan TEXT NOT NULL,
   satuan TEXT NOT NULL,
   harga_jual INTEGER NOT NULL CHECK (harga_jual >= 0),
+  harga_beli INTEGER CHECK (harga_beli >= 0),
   stok_min INTEGER NOT NULL DEFAULT 0,
+  aktif BOOLEAN NOT NULL DEFAULT TRUE,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_by TEXT NOT NULL REFERENCES actors(id)
 );
@@ -42,6 +44,8 @@ CREATE TABLE sales (
   status TEXT NOT NULL CHECK (status IN ('active', 'reversed')) DEFAULT 'active',
   reversed_at TIMESTAMPTZ,
   reversed_by TEXT REFERENCES actors(id),
+  reversal_reason TEXT,
+  reversal_ref_id TEXT,
   dibuat_oleh TEXT NOT NULL REFERENCES actors(id),
   dibuat_pada TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -60,11 +64,17 @@ CREATE TABLE sale_items (
 CREATE TABLE stock_ledger (
   id TEXT PRIMARY KEY,
   product_id TEXT NOT NULL REFERENCES products(id),
-  tipe TEXT NOT NULL CHECK (tipe IN ('stok_awal', 'masuk', 'keluar_produk', 'keluar_racikan', 'reversal_produk', 'reversal_racikan')),
+  tipe TEXT NOT NULL CHECK (tipe IN (
+    'stok_awal', 'masuk', 'keluar_produk', 'keluar_racikan',
+    'opname_plus', 'opname_minus',
+    'reversal_produk', 'reversal_racikan', 'reversal_masuk', 'reversal_keluar'
+  )),
   qty_delta INTEGER NOT NULL,
   referensi_tipe TEXT NOT NULL,
   referensi_id TEXT NOT NULL,
   label_sumber TEXT NOT NULL,
+  catatan TEXT,
+  reverses_entry_id TEXT REFERENCES stock_ledger(id),
   dibuat_oleh TEXT NOT NULL REFERENCES actors(id),
   dibuat_pada TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -74,8 +84,11 @@ CREATE TABLE expenses (
   tanggal DATE NOT NULL,
   keterangan TEXT NOT NULL,
   nominal INTEGER NOT NULL CHECK (nominal >= 0),
-  kategori TEXT NOT NULL CHECK (kategori IN ('modal_investor', 'belanja_sales', 'operasional', 'makan')),
+  kategori TEXT NOT NULL CHECK (kategori IN ('modal_investor', 'belanja_sales', 'operasional', 'makan', 'lainnya')),
   status TEXT NOT NULL CHECK (status IN ('active', 'reversed')) DEFAULT 'active',
+  reversed_at TIMESTAMPTZ,
+  reversed_by TEXT REFERENCES actors(id),
+  reversal_reason TEXT,
   dibuat_oleh TEXT NOT NULL REFERENCES actors(id),
   dibuat_pada TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

@@ -17,26 +17,26 @@ export function formatDateTime(iso) {
   return d.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
 }
 
+import { EXPENSE_CATEGORIES, LEDGER_TYPES } from '@/constants/domain'
+
+const CATEGORY_MAP = Object.fromEntries(EXPENSE_CATEGORIES.map((c) => [c.value, c.label]))
+
 export function catLabel(c) {
-  return {
-    belanja_sales: 'Belanja / Sales',
-    operasional: 'Operasional',
-    makan: 'Makan',
-    modal_investor: 'Investor / Modal',
-    lainnya: 'Lainnya'
-  }[c] || c
+  return CATEGORY_MAP[c] || c
 }
 
 export function ledgerLabel(t) {
   return {
-    stok_awal: 'Stok Awal',
-    masuk: 'Restock',
-    keluar_produk: 'Jual Satuan',
-    keluar_racikan: 'Racikan',
-    opname_plus: 'Opname +',
-    opname_minus: 'Opname -',
-    reversal_masuk: 'Rev. Masuk',
-    reversal_keluar: 'Rev. Keluar'
+    [LEDGER_TYPES.STOK_AWAL]: 'Stok Awal',
+    [LEDGER_TYPES.MASUK]: 'Restock',
+    [LEDGER_TYPES.KELUAR_PRODUK]: 'Jual Satuan',
+    [LEDGER_TYPES.KELUAR_RACIKAN]: 'Racikan',
+    [LEDGER_TYPES.OPNAME_PLUS]: 'Opname +',
+    [LEDGER_TYPES.OPNAME_MINUS]: 'Opname -',
+    [LEDGER_TYPES.REVERSAL_PRODUK]: 'Rev. Produk',
+    [LEDGER_TYPES.REVERSAL_RACIKAN]: 'Rev. Racikan',
+    [LEDGER_TYPES.REVERSAL_MASUK]: 'Rev. Masuk',
+    [LEDGER_TYPES.REVERSAL_KELUAR]: 'Rev. Keluar'
   }[t] || t
 }
 

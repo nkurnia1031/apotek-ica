@@ -6,7 +6,7 @@ import IconSvg from '@/components/IconSvg.vue'
 
 const store = useApotekStore()
 const period = ref('harian')
-const showReversed = ref(true)
+const showReversed = ref(false)
 
 const baseSales = computed(() =>
   store.sales.filter(s => period.value === 'harian' ? s.tanggal === store.activeDate : s.tanggal.startsWith(store.activeMonth))
@@ -21,8 +21,8 @@ const sum = computed(() => store.summarize(baseSales.value, baseExpenses.value))
 function exportCsv() {
   const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
   const rows = [['Tipe', 'Tanggal', 'ID', 'Keterangan / Racikan', 'Metode / Kategori', 'Nominal (Rp)', 'Status', 'Oleh']]
-  repSales.value.forEach(s => rows.push(['PEMASUKAN', s.tanggal, s.id, s.items.map(i => i.qty > 1 ? `${i.nama} (${i.qty})` : i.nama).join(' + '), s.metode.toUpperCase(), s.total, s.status, s.dibuatOleh]))
-  repExpenses.value.forEach(e => rows.push(['PENGELUARAN', e.tanggal, e.id, e.keterangan, catLabel(e.kategori), e.nominal, e.status, e.dibuatOleh]))
+  repSales.value.forEach(s => rows.push(['PEMASUKAN', s.tanggal, s.id, s.items.map(i => i.qty > 1 ? `${i.nama} (${i.qty})` : i.nama).join(' + '), s.metode.toUpperCase(), s.total, s.status, store.getActorName(s.dibuatOleh)]))
+  repExpenses.value.forEach(e => rows.push(['PENGELUARAN', e.tanggal, e.id, e.keterangan, catLabel(e.kategori), e.nominal, e.status, store.getActorName(e.dibuatOleh)]))
   rows.push([], ['RINGKASAN', period.value === 'harian' ? store.activeDate : store.activeMonth, '', 'Total Cash', '', sum.value.totalCash, '', ''])
   rows.push(['RINGKASAN', '', '', 'Total Transfer', '', sum.value.totalTransfer, '', ''])
   rows.push(['RINGKASAN', '', '', 'Total Pemasukan', '', sum.value.totalPemasukan, '', ''])

@@ -3,6 +3,7 @@ dist/
 out/
 renders/
 *.mp4
+!apps/web/public/videos/*.mp4
 *.mov
 .env
 .env.local

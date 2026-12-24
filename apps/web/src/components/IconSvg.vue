@@ -44,5 +44,9 @@ defineProps({
       <path d="M4 12a8 8 0 1 0 3-6.2L4 8" />
       <path d="M4 4v4h4" />
     </template>
+    <template v-else-if="name === 'tutorial'">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <polygon points="10 9 15 12 10 15 10 9" />
+    </template>
   </svg>
 </template>
