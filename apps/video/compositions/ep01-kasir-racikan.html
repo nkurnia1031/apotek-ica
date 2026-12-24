@@ -11,190 +11,253 @@
 </head>
 <body>
   <div id="root" data-composition-id="ep01-kasir-racikan" data-start="0" data-width="1080" data-height="1920" data-duration="24.0">
-    <!-- Voiceover audio (23.37s) -->
     <audio id="vo-ep01" src="../assets/vo/ep01_kasir_racikan.wav" data-start="0" data-track-index="10"></audio>
 
-    <!-- Retention progress bar -->
     <div class="progress-rail"><div id="prog" class="progress-fill"></div></div>
 
-    <!-- Header pill -->
     <div class="ep-header">
       <div class="ep-pill"><span class="ep-dot"></span><span>EP 01 / 04</span></div>
       <div class="ep-tag">KASIR &amp; RACIKAN</div>
     </div>
 
-    <!-- Beat Banner (swaps across timeline) -->
     <div id="banner-1" class="beat-banner clip" data-start="0" data-duration="5.8" data-track-index="1">
       <h1 class="beat-headline">MASIH EXCEL <span class="hl-verm">MANUAL?</span></h1>
       <p class="beat-sub">Input racikan bikin stok obat nyelip &amp; pusing hitung ulang.</p>
     </div>
 
     <div id="banner-2" class="beat-banner clip" data-start="5.8" data-duration="6.6" data-track-index="1" style="opacity:0;">
-      <h1 class="beat-headline">KLIK <span class="hl-green">R DEMAM (5)</span></h1>
-      <p class="beat-sub">Rp245.000 · Cash · Simpan dalam 2 detik.</p>
+      <h1 class="beat-headline">TAB KASIR: <span class="hl-green">R DEMAM (5)</span></h1>
+      <p class="beat-sub">Rp 245.000 · Cash · Simpan &amp; potong stok otomatis.</p>
     </div>
 
-    <div id="banner-3" class="beat-banner clip" data-start="12.4" data-duration="7.8" data-track-index="1" style="opacity:0;">
+    <div id="banner-3" class="beat-banner clip" data-start="12.4" data-duration="8.0" data-track-index="1" style="opacity:0;">
       <h1 class="beat-headline">STOK <span class="hl-verm">AUTO-POTONG</span></h1>
-      <p class="beat-sub">Setiap komponen langsung tercatat ke ledger real-time.</p>
+      <p class="beat-sub">Komponen langsung tercatat ke ledger real-time.</p>
     </div>
 
-    <div id="banner-4" class="beat-banner clip" data-start="20.2" data-duration="3.8" data-track-index="1" style="opacity:0;">
+    <div id="banner-4" class="beat-banner clip" data-start="20.4" data-duration="3.6" data-track-index="1" style="opacity:0;">
       <h1 class="beat-headline">SALAH <span class="hl-verm">INPUT?</span></h1>
-      <p class="beat-sub">Tenang — lanjut EP 02 buat fitur Reverse + Audit Log.</p>
+      <p class="beat-sub">Lanjut EP 02 buat fitur Hapus / Edit (konsep reverse).</p>
     </div>
 
-    <!-- Exact MVP Device Frame -->
+    <!-- Exact AppShell.vue + KasirView.vue Frame -->
     <div id="mvp-frame" class="mvp-frame">
       <div class="mvp-topbar">
         <div class="mvp-brand">
           <div class="mvp-plus">+</div>
           <div>
-            <div class="mvp-brand-title">Apotek Ica</div>
-            <div class="mvp-brand-sub">Kas &amp; Stok · 22 Des 2026</div>
+            <div class="mvp-brand-title">Kasir</div>
+            <div class="mvp-brand-sub">Aplikasi Apotek · 22 Des 2026</div>
           </div>
         </div>
-        <div class="mvp-actor">Kasir: Ica</div>
+        <div class="mvp-topbar-right">
+          <span class="mvp-pill-date">2026-12-22</span>
+          <span id="topbar-masuk" class="mvp-pill-masuk">MASUK Rp 163.000</span>
+          <span class="mvp-actor">Ica</span>
+        </div>
       </div>
 
       <div class="mvp-body">
-        <!-- Mode toggle -->
-        <div style="display:flex;gap:10px;margin-bottom:18px;">
-          <div class="badge badge-ink" style="padding:10px 18px;font-size:18px;background:var(--surface);">Obat Satuan</div>
-          <div class="badge badge-green" style="padding:10px 18px;font-size:18px;">Racikan Cepat</div>
-        </div>
+        <div id="mvp-scroll" class="mvp-scroll" style="transform-origin:top center;">
+          <!-- 4-col KPI Ledger Strip matching KasirView.vue -->
+          <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr);">
+            <div class="kpi-cell">
+              <div class="kpi-label">Masuk Hari Ini</div>
+              <div id="kpi-masuk" class="kpi-val">Rp 163.000</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Cash</div>
+              <div id="kpi-cash" class="kpi-val" style="color:var(--apotek);">Rp 55.000</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Transfer</div>
+              <div class="kpi-val" style="color:#1D4ED8;">Rp 108.000</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Nota Aktif</div>
+              <div id="kpi-count" class="kpi-val">4</div>
+            </div>
+          </div>
 
-        <!-- Racikan Grid -->
-        <div class="section-label">Template Racikan</div>
-        <div class="chip-grid" style="margin-bottom:20px;">
-          <div id="card-rdemam" class="item-btn">
-            <div class="item-title">R Demam</div>
-            <div class="item-meta">Rp49.000 / bks</div>
-            <div class="mono" style="font-size:14px;color:var(--muted);margin-top:6px;">GRATHEOS · DEXTEEM+</div>
-          </div>
-          <div class="item-btn">
-            <div class="item-title">R Pegal</div>
-            <div class="item-meta">Rp55.000 / bks</div>
-            <div class="mono" style="font-size:14px;color:var(--muted);margin-top:6px;">WIROS · GRATHEOS</div>
-          </div>
-          <div class="item-btn">
-            <div class="item-title">R AU</div>
-            <div class="item-meta">Rp55.000 / bks</div>
-            <div class="mono" style="font-size:14px;color:var(--muted);margin-top:6px;">ALLOFAR · DEXTEEM+</div>
-          </div>
-          <div class="item-btn">
-            <div class="item-title">R. Gatal</div>
-            <div class="item-meta">Rp50.000 / bks</div>
-            <div class="mono" style="font-size:14px;color:var(--muted);margin-top:6px;">CETIRIZINE · DEXTEEM+</div>
-          </div>
-        </div>
-
-        <!-- Cart / Transaksi Panel -->
-        <div id="cart-panel" class="panel-strong" style="margin-bottom:18px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <span class="section-label" style="margin:0;">Keranjang Aktif</span>
-            <span class="badge badge-ink">CASH</span>
-          </div>
-          <div id="cart-empty" class="mono" style="font-size:19px;color:var(--muted);padding:10px 0;">Pilih racikan untuk mulai...</div>
-          <div id="cart-filled" style="display:none;">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1.5px dashed var(--line);">
-              <div>
-                <div style="font-size:23px;font-weight:700;">R Demam <span class="mono" style="color:var(--apotek);">× 5</span></div>
-                <div class="mono" style="font-size:16px;color:var(--muted);">5 × Rp49.000</div>
+          <!-- Barang | Racikan toggle matching KasirView.vue -->
+          <div class="panel" style="padding:0;margin-bottom:16px;overflow:visible;">
+            <div style="padding:12px 16px;border-bottom:1.5px solid var(--line);background:rgba(246,244,239,0.6);display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:inline-flex;border:1.5px solid var(--line);border-radius:4px;overflow:hidden;background:#FFFFFF;">
+                <span style="padding:7px 16px;font-size:16px;font-weight:600;color:var(--muted);">Barang</span>
+                <span style="padding:7px 16px;font-size:16px;font-weight:700;background:#6D28D9;color:#FFFFFF;border-left:1.5px solid var(--line);">Racikan</span>
               </div>
-              <div class="mono" style="font-size:28px;font-weight:700;">Rp245.000</div>
+              <span class="mono" style="font-size:14px;color:var(--muted);">8 Preset Seed</span>
             </div>
-            <div id="btn-simpan" class="btn-primary" style="margin-top:14px;">Simpan Transaksi</div>
-          </div>
-        </div>
 
-        <!-- Live Stock Deduction Panel -->
-        <div id="stock-panel" class="panel" style="border-color:var(--ink);">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="section-label" style="margin:0;">Stok Komponen Terkait</span>
-            <span id="trx-badge" class="badge badge-ink" style="opacity:0.4;">MENUNGGU</span>
+            <div style="padding:16px;">
+              <div class="section-label" style="font-size:14px;margin-bottom:10px;">Preset Racikan</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                <div id="card-rdemam" class="item-btn" style="padding:12px;position:relative;">
+                  <div class="item-title" style="font-size:19px;">R Demam</div>
+                  <div class="item-meta" style="font-size:14px;">Rp 49.000 · 2 bahan</div>
+                  <div id="dash-rdemam" class="dash-ring"></div>
+                  <div id="tap-rdemam" class="tap-dot" style="left:50%;top:50%;"></div>
+                  <svg style="position:absolute;left:220px;top:-48px;width:130px;height:66px;overflow:visible;pointer-events:none;z-index:45;" viewBox="0 0 130 66">
+                    <defs>
+                      <marker id="arrow-v1a" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+                        <path d="M0 1 L11 6 L0 11 z" fill="#D9480F" />
+                      </marker>
+                    </defs>
+                    <path id="arr-rdemam" opacity="0" d="M 118 8 Q 62 12 20 48" fill="none" stroke="#D9480F" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow-v1a)" stroke-dasharray="140" stroke-dashoffset="140" />
+                  </svg>
+                </div>
+                <div class="item-btn" style="padding:12px;">
+                  <div class="item-title" style="font-size:19px;">1/2 R Demam</div>
+                  <div class="item-meta" style="font-size:14px;">Rp 35.000 · 1 bahan</div>
+                </div>
+                <div class="item-btn" style="padding:12px;">
+                  <div class="item-title" style="font-size:19px;">R Pegal</div>
+                  <div class="item-meta" style="font-size:14px;">Rp 55.000 · 2 bahan</div>
+                </div>
+                <div class="item-btn" style="padding:12px;">
+                  <div class="item-title" style="font-size:19px;">1/2 R Pegal</div>
+                  <div class="item-meta" style="font-size:14px;">Rp 35.000 · 1 bahan</div>
+                </div>
+                <div class="item-btn" style="padding:12px;">
+                  <div class="item-title" style="font-size:19px;">R AU</div>
+                  <div class="item-meta" style="font-size:14px;">Rp 55.000 · 2 bahan</div>
+                </div>
+                <div class="item-btn" style="padding:12px;">
+                  <div class="item-title" style="font-size:19px;">R. Gatal</div>
+                  <div class="item-meta" style="font-size:14px;">Rp 50.000 · 2 bahan</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="row-ledger">
-            <div>
-              <div class="item-title" style="font-size:21px;">GRATHEOS</div>
-              <div class="mono" style="font-size:15px;color:var(--muted);">A0009 · STRIP</div>
+
+          <!-- Keranjang Panel matching KasirView.vue -->
+          <div id="cart-panel" class="panel-strong" style="margin-bottom:16px;padding:18px;position:relative;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="section-label" style="margin:0;">Keranjang</span>
+              <div style="display:inline-flex;border:1.5px solid var(--line);border-radius:4px;overflow:hidden;">
+                <span style="padding:5px 14px;font-size:14px;font-weight:700;background:var(--apotek);color:#FFFFFF;">Cash</span>
+                <span style="padding:5px 14px;font-size:14px;font-weight:600;color:var(--muted);background:#FFFFFF;border-left:1.5px solid var(--line);">Transfer</span>
+              </div>
             </div>
-            <div style="display:flex;align-items:center;gap:12px;">
-              <span id="delta-p9" class="badge badge-verm" style="opacity:0;">-5</span>
-              <span id="stok-p9" class="mono" style="font-size:28px;font-weight:700;">47</span>
+            <div id="cart-empty" class="mono" style="font-size:17px;color:var(--muted);padding:12px 0;">Kosong. Pilih barang atau racikan.</div>
+            <div id="cart-filled" style="display:none;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:10px;border-bottom:1.5px dashed var(--line);">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="mono" style="font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;background:#F3E8FF;color:#6D28D9;">RCK</span>
+                    <span style="font-size:21px;font-weight:700;">R Demam</span>
+                  </div>
+                  <div class="mono" style="font-size:15px;color:var(--muted);margin-top:4px;">Rp 49.000 × 5</div>
+                  <div class="mono" style="font-size:14px;color:var(--muted);margin-top:6px;padding-left:10px;border-left:3px solid rgba(109,40,217,0.4);">
+                    <div>−5 GRATHEOS (A0009)</div>
+                    <div>−5 DEXTEEM PLUS (A0010)</div>
+                  </div>
+                </div>
+                <div class="mono" style="font-size:26px;font-weight:700;">Rp 245.000</div>
+              </div>
+              <div id="btn-simpan" class="btn-primary" style="margin-top:14px;font-size:21px;padding:15px 20px;position:relative;">
+                Simpan &amp; Potong Stok
+                <div id="tap-simpan" class="tap-dot" style="left:50%;top:50%;"></div>
+                <svg style="position:absolute;right:40px;top:-58px;width:120px;height:66px;overflow:visible;pointer-events:none;z-index:45;" viewBox="0 0 120 66">
+                  <defs>
+                    <marker id="arrow-v1b" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+                      <path d="M0 1 L11 6 L0 11 z" fill="#D9480F" />
+                    </marker>
+                  </defs>
+                  <path id="arr-simpan" opacity="0" d="M 105 4 Q 95 44 26 56" fill="none" stroke="#D9480F" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow-v1b)" stroke-dasharray="140" stroke-dashoffset="140" />
+                </svg>
+              </div>
             </div>
           </div>
-          <div class="row-ledger">
-            <div>
-              <div class="item-title" style="font-size:21px;">DEXTEEM PLUS</div>
-              <div class="mono" style="font-size:15px;color:var(--muted);">A0010 · STRIP</div>
+
+          <!-- Nota 2026-12-22 + Live Component Stock (seed.js exact values) -->
+          <div id="nota-panel" class="panel" style="margin-bottom:16px;padding:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="section-label" style="margin:0;">Nota 2026-12-22</span>
+              <span id="trx-badge" class="badge badge-ink" style="opacity:0.5;">4 BARIS</span>
             </div>
-            <div style="display:flex;align-items:center;gap:12px;">
-              <span id="delta-p10" class="badge badge-verm" style="opacity:0;">-5</span>
-              <span id="stok-p10" class="mono" style="font-size:28px;font-weight:700;">90</span>
+            <div id="nota-new" class="row-ledger" style="opacity:0;">
+              <div>
+                <div class="mono" style="font-size:15px;font-weight:700;color:var(--apotek);">TRX-20261222-005 · 11:02</div>
+                <div style="font-size:19px;font-weight:700;">R Demam (5) · CASH</div>
+              </div>
+              <div class="mono" style="font-size:22px;font-weight:700;">Rp 245.000</div>
+            </div>
+            <div class="row-ledger">
+              <div>
+                <div class="mono" style="font-size:14px;color:var(--muted);">TRX-20261222-004 · 10:42</div>
+                <div style="font-size:17px;">MINYAK KAPAK BESAR · TRANSFER</div>
+              </div>
+              <div class="mono" style="font-size:18px;font-weight:600;">Rp 45.000</div>
+            </div>
+          </div>
+
+          <div id="stock-panel" class="panel-strong" style="padding:18px;margin-bottom:24px;position:relative;">
+            <div id="dash-stock" class="dash-ring"></div>
+            <div id="stamp-potong" class="stamp" style="right:16px;top:-22px;font-size:22px;">TERPOTONG −5</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="section-label" style="margin:0;">Stok Komponen (Ledger Real-Time)</span>
+              <span id="stock-status" class="badge badge-ink">SEED 22 DES</span>
+            </div>
+            <div class="row-ledger">
+              <div>
+                <div class="item-title" style="font-size:20px;">GRATHEOS</div>
+                <div class="mono" style="font-size:14px;color:var(--muted);">A0009 · STRIP/BOX · Awal 47 (−1 TRX-003)</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span id="delta-p9" class="badge badge-verm" style="opacity:0;">−5</span>
+                <span id="stok-p9" class="mono" style="font-size:28px;font-weight:700;">46</span>
+              </div>
+            </div>
+            <div class="row-ledger">
+              <div>
+                <div class="item-title" style="font-size:20px;">DEXTEEM PLUS</div>
+                <div class="mono" style="font-size:14px;color:var(--muted);">A0010 · STRIP/BOX · Awal 90 (−1 TRX-001)</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span id="delta-p10" class="badge badge-verm" style="opacity:0;">−5</span>
+                <span id="stok-p10" class="mono" style="font-size:28px;font-weight:700;">89</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Nav matching AppShell.vue -->
+      <!-- Exact 6-Tab Bottom Nav matching AppShell.vue + IconSvg.vue -->
       <div class="mvp-bottomnav">
         <div class="mvp-navitem active">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 7l2-3h14l2 3"/><path d="M8 12h4"/><path d="M16 12h.01"/><path d="M8 16h8"/></svg>
           <span>Kasir</span>
         </div>
         <div class="mvp-navitem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4V7Z"/><path d="M12 11l8-4"/><path d="M12 11v10"/><path d="M12 11L4 7"/></svg>
           <span>Stok</span>
         </div>
         <div class="mvp-navitem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M15 14h2"/></svg>
           <span>Keluar</span>
         </div>
         <div class="mvp-navitem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15V9M12 15V5M17 15v-4"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-3"/></svg>
           <span>Rekap</span>
         </div>
         <div class="mvp-navitem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <span>Audit</span>
+        </div>
+        <div class="mvp-navitem">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+          <span>Video</span>
         </div>
       </div>
     </div>
 
-    <!-- SVG Vermilion Arrows & Dashed Callouts -->
-    <svg class="annot-layer" viewBox="0 0 1080 1920">
-      <defs>
-        <marker id="arrow-v" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
-          <path d="M0 1 L11 6 L0 11 z" fill="#D9480F" />
-        </marker>
-      </defs>
-      <!-- Dashed focus box on R Demam card -->
-      <rect id="dash-rdemam" x="78" y="514" width="452" height="148" rx="6" fill="none" stroke="#D9480F" stroke-width="6" stroke-dasharray="14 10" opacity="0" />
-      <!-- Curved arrow from headline to R Demam -->
-      <path id="arr-rdemam" d="M 650 400 Q 520 430 430 505" fill="none" stroke="#D9480F" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-v)" stroke-dasharray="320" stroke-dashoffset="320" />
-      <!-- Curved arrow to Simpan button -->
-      <path id="arr-simpan" d="M 880 865 Q 860 960 760 990" fill="none" stroke="#D9480F" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-v)" stroke-dasharray="260" stroke-dashoffset="260" />
-      <!-- Dashed focus box on Stock Panel -->
-      <rect id="dash-stock" x="78" y="1028" width="924" height="232" rx="6" fill="none" stroke="#D9480F" stroke-width="6" stroke-dasharray="14 10" opacity="0" />
-      <!-- Curved arrow connecting Simpan -> Stock deduction -->
-      <path id="arr-deduct" d="M 480 976 Q 445 1002 445 1024" fill="none" stroke="#D9480F" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-v)" stroke-dasharray="160" stroke-dashoffset="160" />
-    </svg>
-
-    <!-- Tactile tap dot -->
-    <div id="tap-rdemam" class="tap-dot" style="left:300px;top:588px;"></div>
-    <div id="tap-simpan" class="tap-dot" style="left:540px;top:995px;"></div>
-
-    <!-- Stamp reveal -->
-    <div id="stamp-potong" class="stamp" style="right:88px;top:1035px;">TERPOTONG -5</div>
-
-    <!-- CapCut-style baked kinetic captions -->
     <div id="capcut-zone" class="capcut-zone">
       <div id="capcut-box" class="capcut-box"></div>
     </div>
 
     <div class="ep-footer">
-      <span>APOTEK ICA · VUE 3 MVP</span>
+      <span>APLIKASI APOTEK · VUE 3 MVP</span>
       <span>PART 1/4 · NEXT: REVERSE AUDIT</span>
     </div>
   </div>
@@ -203,65 +266,81 @@
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
 
-    // Progress bar across full 24.0s
     tl.to("#prog", { scaleX: 1, duration: 24.0, ease: "none" }, 0);
+    tl.fromTo("#mvp-frame", { scale: 0.97, y: 14 }, { scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
 
-    // Subtle punch-in hook at t=0 (already visible, zero blank frame)
-    tl.fromTo("#mvp-frame", { scale: 0.96, y: 18 }, { scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
-
-    // Banner swaps
+    // Banner swaps strictly synced to ep01.srt
     tl.to("#banner-1", { opacity: 0, y: -16, duration: 0.25 }, 5.55);
     tl.fromTo("#banner-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 5.8);
     tl.to("#banner-2", { opacity: 0, y: -16, duration: 0.25 }, 12.15);
     tl.fromTo("#banner-3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 12.4);
-    tl.to("#banner-3", { opacity: 0, y: -16, duration: 0.25 }, 19.95);
-    tl.fromTo("#banner-4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 20.2);
+    tl.to("#banner-3", { opacity: 0, y: -16, duration: 0.25 }, 20.15);
+    tl.fromTo("#banner-4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 20.4);
 
-    // Beat 2: Highlight R Demam card + arrow draw + tap ripple
-    tl.to("#dash-rdemam", { opacity: 1, duration: 0.2 }, 6.0);
-    tl.to("#arr-rdemam", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 6.1);
-    tl.to("#tap-rdemam", { scale: 1.4, opacity: 1, duration: 0.22, ease: "power2.out" }, 6.5);
-    tl.to("#tap-rdemam", { scale: 2.0, opacity: 0, duration: 0.25 }, 6.72);
-    tl.to("#card-rdemam", { borderColor: "#14533C", backgroundColor: "#E5F0EB", duration: 0.2 }, 6.6);
-    tl.set("#cart-empty", { display: "none" }, 6.7);
-    tl.set("#cart-filled", { display: "block" }, 6.7);
-    tl.fromTo("#cart-filled", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 6.7);
+    // 5.8s-8.8s: "tinggal masuk tab Kasir" -> gentle inner zoom-in, ZERO arrows yet!
+    tl.to("#mvp-scroll", { scale: 1.03, y: -12, duration: 0.5, ease: "power2.out" }, 6.0);
 
-    // Arrow to Simpan + tap
-    tl.to("#arr-rdemam", { opacity: 0, duration: 0.2 }, 9.2);
-    tl.to("#dash-rdemam", { opacity: 0, duration: 0.2 }, 9.2);
-    tl.to("#arr-simpan", { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 9.4);
-    tl.to("#tap-simpan", { scale: 1.4, opacity: 1, duration: 0.22, ease: "power2.out" }, 11.0);
-    tl.to("#tap-simpan", { scale: 2.0, opacity: 0, duration: 0.25 }, 11.22);
-    tl.to("#btn-simpan", { scale: 0.96, duration: 0.1 }, 11.05);
-    tl.to("#btn-simpan", { scale: 1, backgroundColor: "#17211C", duration: 0.18 }, 11.15);
+    // 8.8s-12.4s: "Klik R Demam 5 bungkus, Rp245.000, Cash, simpan."
+    // Arrow & dash appear ONLY at 8.85s right on VO cue!
+    tl.to("#mvp-scroll", { scale: 1.09, x: 34, y: -36, duration: 0.4, ease: "power2.out" }, 8.75);
+    tl.to("#dash-rdemam", { opacity: 1, duration: 0.16 }, 8.85);
+    tl.to("#arr-rdemam", { opacity: 1, strokeDashoffset: 0, duration: 0.32, ease: "power2.out" }, 8.88);
+    tl.to("#tap-rdemam", { scale: 1.4, opacity: 1, duration: 0.18, ease: "power2.out" }, 9.25);
+    tl.to("#tap-rdemam", { scale: 2.0, opacity: 0, duration: 0.22 }, 9.43);
+    tl.to("#card-rdemam", { borderColor: "#6D28D9", backgroundColor: "#F3E8FF", duration: 0.18 }, 9.35);
+    tl.set("#cart-empty", { display: "none" }, 9.45);
+    tl.set("#cart-filled", { display: "block" }, 9.45);
+    tl.fromTo("#cart-filled", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(1.5)" }, 9.45);
 
-    // Beat 3: Deduct stock real-time + stamp + zoom emphasis
-    tl.to("#arr-simpan", { opacity: 0, duration: 0.2 }, 12.1);
-    tl.to("#arr-deduct", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 12.3);
-    tl.to("#dash-stock", { opacity: 1, duration: 0.25 }, 12.4);
-    tl.to("#trx-badge", { opacity: 1, color: "#14533C", backgroundColor: "#E5F0EB", borderColor: "#14533C", duration: 0.2 }, 12.5);
-    tl.set("#trx-badge", { textContent: "TRX-005 OK" }, 12.5);
-    tl.set("#stok-p9", { textContent: "42", color: "#D9480F" }, 12.8);
-    tl.set("#stok-p10", { textContent: "85", color: "#D9480F" }, 12.95);
-    tl.fromTo("#delta-p9", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)" }, 12.8);
-    tl.fromTo("#delta-p10", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)" }, 12.95);
-    tl.to("#stamp-potong", { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)" }, 13.15);
-    tl.to("#mvp-frame", { scale: 1.01, y: -10, duration: 0.4, ease: "power2.out" }, 13.2);
-    tl.to("#mvp-frame", { scale: 1, y: 0, duration: 0.4, ease: "power2.inOut" }, 19.6);
+    // 10.2s: Pan & scroll smoothly down to Keranjang + Simpan button
+    tl.to("#arr-rdemam", { opacity: 0, duration: 0.18 }, 10.1);
+    tl.to("#dash-rdemam", { opacity: 0, duration: 0.18 }, 10.1);
+    tl.to("#mvp-scroll", { scale: 1.05, x: 0, y: -215, duration: 0.55, ease: "power2.inOut" }, 10.2);
 
-    // CapCut-style deterministic word-by-word captions
+    // 11.4s: "Cash, simpan." -> Arrow appears ONLY right on cue!
+    tl.to("#arr-simpan", { opacity: 1, strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 11.4);
+    tl.to("#tap-simpan", { scale: 1.4, opacity: 1, duration: 0.18 }, 11.8);
+    tl.to("#tap-simpan", { scale: 2.0, opacity: 0, duration: 0.22 }, 11.98);
+    tl.to("#btn-simpan", { scale: 0.96, duration: 0.1 }, 11.85);
+    tl.to("#btn-simpan", { scale: 1, backgroundColor: "#17211C", duration: 0.16 }, 11.95);
+    tl.to("#arr-simpan", { opacity: 0, duration: 0.18 }, 12.2);
+
+    // 12.4s-16.8s: "Transaksi tercatat, stok komponen otomatis kepotong real-time."
+    // Scroll smoothly down to Nota + Stock Ledger & zoom in
+    tl.to("#mvp-scroll", { scale: 1.04, x: 0, y: -515, duration: 0.65, ease: "power2.inOut" }, 12.4);
+    tl.set("#topbar-masuk", { textContent: "MASUK Rp 408.000" }, 12.6);
+    tl.set("#kpi-masuk", { textContent: "Rp 408.000" }, 12.6);
+    tl.set("#kpi-cash", { textContent: "Rp 300.000" }, 12.6);
+    tl.set("#kpi-count", { textContent: "5" }, 12.6);
+    tl.set("#trx-badge", { textContent: "5 BARIS · OK" }, 12.7);
+    tl.to("#trx-badge", { opacity: 1, color: "#14533C", backgroundColor: "#E5F0EB", borderColor: "#14533C", duration: 0.2 }, 12.7);
+    tl.fromTo("#nota-new", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 12.75);
+
+    // 13.4s: Stock auto-deduction (46 -> 41, 89 -> 84) with pixel-perfect .dash-ring
+    tl.to("#dash-stock", { opacity: 1, duration: 0.22 }, 13.35);
+    tl.set("#stock-status", { textContent: "AUTO-POTONG" }, 13.4);
+    tl.to("#stock-status", { color: "#14533C", backgroundColor: "#E5F0EB", borderColor: "#14533C", duration: 0.2 }, 13.4);
+    tl.set("#stok-p9", { textContent: "41", color: "#D9480F" }, 13.6);
+    tl.set("#stok-p10", { textContent: "84", color: "#D9480F" }, 13.8);
+    tl.fromTo("#delta-p9", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 13.6);
+    tl.fromTo("#delta-p10", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 13.8);
+    tl.to("#stamp-potong", { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)" }, 14.0);
+
+    // 16.8s-20.4s: Smooth zoom out to clean full view
+    tl.to("#mvp-scroll", { scale: 1, x: 0, y: -440, duration: 0.55, ease: "power2.inOut" }, 16.8);
+
+    // CapCut captions synced to ep01.srt
     const phrases = [
-      { start: 0.0, end: 3.3, words: ["Masih", "nyatet", "racikan", "pakai", "Excel?"] },
-      { start: 3.3, end: 5.7, words: ["Stop,", "bikin", "pusing", "sendiri."] },
-      { start: 5.7, end: 8.7, words: ["Masuk", "tab", "Kasir", "Apotek", "Ica."] },
-      { start: 8.7, end: 12.3, words: ["R Demam", "5 bks,", "Rp245.000,", "Simpan!"] },
-      { start: 12.3, end: 16.7, words: ["Stok", "komponen", "langsung", "kepotong."] },
-      { start: 16.7, end: 20.1, words: ["Nggak", "ada", "stok", "nyelip."] },
-      { start: 20.1, end: 23.6, words: ["Salah", "input?", "Lanjut", "PART 2 →"] }
+      { start: 0.0, end: 3.4, words: ["Masih", "nyatet", "racikan", "pakai", "Excel?"] },
+      { start: 3.4, end: 5.8, words: ["Stop,", "bikin", "pusing", "sendiri."] },
+      { start: 5.8, end: 8.8, words: ["Masuk", "tab", "Kasir", "sekarang."] },
+      { start: 8.8, end: 12.4, words: ["Klik", "R Demam", "(5)", "Cash,", "simpan."] },
+      { start: 12.4, end: 16.8, words: ["Stok", "komponen", "otomatis", "kepotong."] },
+      { start: 16.8, end: 20.4, words: ["Nggak", "hitung", "ulang,", "nggak", "nyelip."] },
+      { start: 20.4, end: 23.6, words: ["Salah", "input?", "Lanjut", "PART 2 →"] }
     ];
     const box = document.getElementById("capcut-box");
-    phrases.forEach((p, pi) => {
+    phrases.forEach((p) => {
       const group = document.createElement("div");
       group.style.cssText = "display:none;flex-wrap:wrap;justify-content:center;gap:10px 12px;";
       const spans = p.words.map((w) => {

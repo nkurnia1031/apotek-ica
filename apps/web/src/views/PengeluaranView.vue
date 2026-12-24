@@ -10,6 +10,7 @@ const form = ref({ tanggal: store.activeDate, keterangan: '', nominal: '', kateg
 const listDate = ref(store.activeDate)
 const catFilter = ref('all')
 const revTarget = ref(null)
+const editTarget = ref(null)
 
 watch(() => store.activeDate, (d) => {
   form.value.tanggal = d
@@ -33,9 +34,28 @@ const filteredActiveTotal = computed(() =>
     .reduce((sum, e) => sum + e.nominal, 0)
 )
 
+function startEdit(exp) {
+  editTarget.value = exp
+  form.value = {
+    tanggal: exp.tanggal,
+    keterangan: exp.keterangan,
+    nominal: exp.nominal,
+    kategori: exp.kategori
+  }
+}
+
+function cancelEdit() {
+  editTarget.value = null
+  form.value = { tanggal: store.activeDate, keterangan: '', nominal: '', kategori: 'belanja_sales' }
+}
+
 function submit() {
   if (!form.value.keterangan.trim()) return store.notify('Isi keterangan', 'error')
   if (!form.value.nominal || Number(form.value.nominal) <= 0) return store.notify('Nominal > 0', 'error')
+  if (editTarget.value) {
+    store.reverseExpense(editTarget.value.id, `Diubah menjadi "${form.value.keterangan.trim()}"`)
+    editTarget.value = null
+  }
   store.addExpense(form.value)
   listDate.value = form.value.tanggal
   form.value.keterangan = ''
@@ -43,7 +63,7 @@ function submit() {
 }
 
 function confirmReverse(reason) {
-  if (!reason) return store.notify('Isi alasan batal', 'error')
+  if (!reason) return store.notify('Isi alasan hapus', 'error')
   store.reverseExpense(revTarget.value.id, reason)
   revTarget.value = null
 }
@@ -52,7 +72,13 @@ function confirmReverse(reason) {
 <template>
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
     <div class="lg:col-span-4 panel p-4 space-y-3">
-      <h2 class="text-xs font-bold uppercase tracking-wider">Input Pengeluaran</h2>
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider">{{ editTarget ? 'Edit Pengeluaran' : 'Input Pengeluaran' }}</h2>
+        <button v-if="editTarget" @click="cancelEdit" class="text-[11px] font-semibold text-muted hover:text-ink">Batal</button>
+      </div>
+      <div v-if="editTarget" class="p-2 rounded-[4px] bg-paper border border-line text-[11px] text-muted">
+        Konsep reverse: entri lama dicatat batal otomatis saat perubahan disimpan.
+      </div>
       <div><label class="label">Tanggal</label><input v-model="form.tanggal" type="date" class="field font-mono text-xs" /></div>
       <div><label class="label">Keterangan</label><input v-model="form.keterangan" class="field text-xs" placeholder="Sales Madu Enak, Bensin..." /></div>
       <div><label class="label">Nominal (Rp)</label><input v-model="form.nominal" type="number" min="0" step="500" class="field font-mono text-xs" /></div>
@@ -62,7 +88,7 @@ function confirmReverse(reason) {
           <option v-for="cat in EXPENSE_CATEGORIES" :key="cat.value" :value="cat.value">{{ cat.label }}</option>
         </select>
       </div>
-      <button @click="submit" class="btn-primary w-full py-2">Simpan</button>
+      <button @click="submit" class="btn-primary w-full py-2">{{ editTarget ? 'Simpan Perubahan' : 'Simpan' }}</button>
     </div>
 
     <div class="lg:col-span-8 panel overflow-hidden">
@@ -95,7 +121,7 @@ function confirmReverse(reason) {
             <tr v-for="e in filtered" :key="e.id" :class="e.status === 'reversed' ? 'bg-danger-soft/50 text-muted' : 'hover:bg-paper/40'">
               <td class="td">
                 <div class="text-sm font-medium" :class="e.status === 'reversed' ? 'line-through' : ''">{{ e.keterangan }}</div>
-                <div class="font-mono text-[10px] text-muted">{{ store.getActorName(e.dibuatOleh) }}<span v-if="e.reversalReason"> · Batal: {{ e.reversalReason }}</span></div>
+                <div class="font-mono text-[10px] text-muted">{{ store.getActorName(e.dibuatOleh) }}<span v-if="e.reversalReason"> · Hapus/Edit: {{ e.reversalReason }}</span></div>
               </td>
               <td class="td text-xs text-muted">{{ catLabel(e.kategori) }}</td>
               <td class="td text-right font-mono text-xs font-semibold tabular-nums" :class="e.status === 'reversed' ? 'line-through' : ''">{{ formatRp(e.nominal) }}</td>
@@ -103,8 +129,9 @@ function confirmReverse(reason) {
                 <span v-if="e.status === 'active'" class="text-apotek">AKTIF</span>
                 <span v-else class="text-danger">BATAL</span>
               </td>
-              <td class="td text-right">
-                <button v-if="e.status === 'active'" @click="revTarget = e" class="btn-danger py-0.5 px-2 text-[11px]">Reverse</button>
+              <td class="td text-right whitespace-nowrap space-x-1">
+                <button v-if="e.status === 'active'" @click="startEdit(e)" class="btn-ghost py-0.5 px-2 text-[11px]">Edit</button>
+                <button v-if="e.status === 'active'" @click="revTarget = e" class="btn-danger py-0.5 px-2 text-[11px]">Hapus</button>
               </td>
             </tr>
           </tbody>
@@ -114,7 +141,8 @@ function confirmReverse(reason) {
 
     <ReverseModal
       :open="Boolean(revTarget)"
-      :title="revTarget ? `Reverse &quot;${revTarget.keterangan}&quot;` : ''"
+      :title="revTarget ? `Hapus &quot;${revTarget.keterangan}&quot;?` : ''"
+      description="Konsep reverse: data lama tetap tercatat di audit log, status diubah menjadi batal."
       placeholder="Salah nominal / batal pengeluaran..."
       @close="revTarget = null"
       @confirm="confirmReverse"

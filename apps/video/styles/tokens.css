@@ -182,30 +182,31 @@ html, body {
 }
 
 .mvp-topbar {
-  height: 82px;
+  height: 78px;
   background: var(--surface);
   border-bottom: 2px solid var(--line);
-  padding: 0 28px;
+  padding: 0 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   flex-shrink: 0;
 }
 
 .mvp-brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .mvp-plus {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-sm);
   background: var(--apotek);
   color: #FFFFFF;
   font-family: var(--font-mono);
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -213,43 +214,111 @@ html, body {
 }
 
 .mvp-brand-title {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .mvp-brand-sub {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13px;
   text-transform: uppercase;
   color: var(--muted);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
+}
+
+.mvp-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mvp-pill-date {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.mvp-pill-masuk {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--apotek);
+  background: var(--apotek-soft);
+  border: 1.5px solid rgba(20, 83, 60, 0.35);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
 }
 
 .mvp-actor {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--apotek);
-  background: var(--apotek-soft);
-  border: 1.5px solid var(--apotek);
-  padding: 6px 14px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  padding: 5px 10px;
   border-radius: var(--radius-sm);
 }
 
 .mvp-body {
   flex: 1;
-  padding: 24px 28px;
+  padding: 20px 24px;
   overflow: hidden;
   position: relative;
 }
 
+.mvp-scroll {
+  position: relative;
+  will-change: transform;
+}
+
+.kpi-strip {
+  display: grid;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.kpi-cell {
+  padding: 12px 14px;
+  border-right: 1.5px solid var(--line);
+}
+
+.kpi-cell:last-child {
+  border-right: none;
+}
+
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .mvp-bottomnav {
-  height: 88px;
+  height: 84px;
   background: var(--surface);
   border-top: 2px solid var(--line);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   flex-shrink: 0;
 }
 
@@ -259,8 +328,8 @@ html, body {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font-family: var(--font-mono);
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   border-top: 3px solid transparent;
@@ -268,8 +337,40 @@ html, body {
 
 .mvp-navitem.active {
   color: var(--apotek);
-  background: var(--apotek-soft);
+  background: rgba(229, 240, 235, 0.55);
   border-top-color: var(--apotek);
+}
+
+.frame-annot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+  overflow: visible;
+}
+
+.frame-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 33, 28, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frame-modal {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 680px;
+  padding: 24px;
 }
 
 /* Flat anti-slop ledger cards & rows */
@@ -436,6 +537,20 @@ html, body {
   border-color: var(--apotek);
   color: var(--apotek);
   background: var(--apotek-soft);
+}
+
+.dash-ring {
+  position: absolute;
+  inset: -5px;
+  border: 5px dashed var(--vermilion);
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 40;
+}
+
+.dash-ring-green {
+  border-color: var(--apotek);
 }
 
 /* CapCut-style kinetic caption bar inside 9:16 safe zone */

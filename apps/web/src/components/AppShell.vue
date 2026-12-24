@@ -31,7 +31,7 @@ function doReset() {
       <div class="h-14 px-4 flex items-center gap-2.5 border-b border-line">
         <span class="w-7 h-7 rounded-[4px] bg-apotek text-white font-mono font-bold text-sm flex items-center justify-center">+</span>
         <div class="leading-tight">
-          <div class="font-bold text-sm tracking-tight">Apotek Ica</div>
+          <div class="font-bold text-sm tracking-tight">Aplikasi Apotek</div>
           <div class="font-mono text-[10px] text-muted uppercase">Kas & Stok</div>
         </div>
       </div>

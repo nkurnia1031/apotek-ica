@@ -206,7 +206,7 @@ function confirmLedgerReverse(reason) {
               </div>
               <div class="text-right shrink-0">
                 <div class="font-mono text-sm font-bold tabular-nums" :class="e.qtyDelta >= 0 ? 'text-apotek' : 'text-danger'">{{ e.qtyDelta >= 0 ? '+' : '' }}{{ e.qtyDelta }}</div>
-                <button v-if="['masuk','opname_plus','opname_minus'].includes(e.tipe) && !store.isEntryReversed(e.id)" @click="revLedgerEntry = e" class="text-[10px] font-semibold text-danger hover:underline">Reverse</button>
+                <button v-if="['masuk','opname_plus','opname_minus'].includes(e.tipe) && !store.isEntryReversed(e.id)" @click="revLedgerEntry = e" class="text-[10px] font-semibold text-danger hover:underline">Hapus</button>
               </div>
             </div>
           </template>
@@ -226,7 +226,8 @@ function confirmLedgerReverse(reason) {
 
     <ReverseModal
       :open="Boolean(revLedgerEntry)"
-      :title="revLedgerEntry ? `Reverse mutasi ${revLedgerEntry.qtyDelta >= 0 ? '+' : ''}${revLedgerEntry.qtyDelta}` : ''"
+      :title="revLedgerEntry ? `Hapus mutasi ${revLedgerEntry.qtyDelta >= 0 ? '+' : ''}${revLedgerEntry.qtyDelta}?` : ''"
+      description="Konsep reverse: entri lama tetap tercatat, sistem membuat mutasi balik otomatis."
       placeholder="Salah input stok / koreksi..."
       @close="revLedgerEntry = null"
       @confirm="confirmLedgerReverse"

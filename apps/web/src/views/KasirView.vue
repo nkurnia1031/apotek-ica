@@ -322,7 +322,7 @@ function confirmReverse(reason) {
               </td>
               <td class="td text-right whitespace-nowrap space-x-1">
                 <button @click="detailSale = s" class="btn-ghost py-0.5 px-2 text-[11px]">Detail</button>
-                <button v-if="s.status === 'active'" @click="openReverse(s)" class="btn-danger py-0.5 px-2 text-[11px]">Reverse</button>
+                <button v-if="s.status === 'active'" @click="openReverse(s)" class="btn-danger py-0.5 px-2 text-[11px]">Hapus</button>
               </td>
             </tr>
           </tbody>
@@ -342,7 +342,7 @@ function confirmReverse(reason) {
         </div>
         <div class="p-4 overflow-y-auto space-y-2.5">
           <div v-if="detailSale.status === 'reversed'" class="p-2.5 rounded-[4px] bg-danger-soft border border-danger/30 text-xs text-danger">
-            <strong>Dibatalkan</strong> oleh {{ store.getActorName(detailSale.reversedBy) }} ({{ formatDateTime(detailSale.reversedAt) }}). Alasan: {{ detailSale.reversalReason }}
+            <strong>Dihapus (Reverse)</strong> oleh {{ store.getActorName(detailSale.reversedBy) }} ({{ formatDateTime(detailSale.reversedAt) }}). Alasan: {{ detailSale.reversalReason }}
           </div>
           <div v-for="it in detailSale.items" :key="it.id" class="border border-line rounded-[4px] p-3 space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
@@ -359,7 +359,7 @@ function confirmReverse(reason) {
           </div>
         </div>
         <div class="px-4 py-2.5 border-t border-line bg-paper/50 flex justify-end gap-2">
-          <button v-if="detailSale.status === 'active'" @click="openReverse(detailSale)" class="btn-danger-solid">Reverse</button>
+          <button v-if="detailSale.status === 'active'" @click="openReverse(detailSale)" class="btn-danger-solid">Hapus Nota</button>
           <button @click="detailSale = null" class="btn-ghost">Tutup</button>
         </div>
       </div>
@@ -382,8 +382,8 @@ function confirmReverse(reason) {
 
     <ReverseModal
       :open="Boolean(reverseTarget)"
-      :title="reverseTarget ? `Reverse ${reverseTarget.id}` : ''"
-      :description="`Log lama tetap tersimpan. Stok kembali atas nama ${store.currentActor.nama}.`"
+      :title="reverseTarget ? `Hapus Nota ${reverseTarget.id}?` : ''"
+      :description="`Konsep reverse: log lama tetap tersimpan, stok kembali otomatis atas nama ${store.currentActor.nama}.`"
       placeholder="Salah input / batal beli..."
       @close="reverseTarget = null"
       @confirm="confirmReverse"

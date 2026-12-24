@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8" />
-  <title>EP 03 — Ubah Harga Tetap &amp; Histori</title>
+  <title>EP 03 — Ubah Harga Tetap &amp; Histori Snapshot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -21,136 +21,192 @@
     </div>
 
     <div id="banner-1" class="beat-banner clip" data-start="0" data-duration="5.8" data-track-index="1">
-      <h1 class="beat-headline">HARGA OBAT <span class="hl-verm">NAIK?</span></h1>
-      <p class="beat-sub">Ubah harga tanpa merusak nota transaksi lama.</p>
+      <h1 class="beat-headline">HARGA NAIK, <span class="hl-verm">NOTA LAMA?</span></h1>
+      <p class="beat-sub">Tenang. Snapshot transaksi lama nggak ikut berubah.</p>
     </div>
 
-    <div id="banner-2" class="beat-banner clip" data-start="5.8" data-duration="6.2" data-track-index="1" style="opacity:0;">
-      <h1 class="beat-headline">EDIT <span class="hl-green">AMLO 10 HJ</span></h1>
-      <p class="beat-sub">Rp8.000 → Rp9.500 · Pilih aktor &amp; simpan.</p>
+    <div id="banner-2" class="beat-banner clip" data-start="5.8" data-duration="4.4" data-track-index="1" style="opacity:0;">
+      <h1 class="beat-headline">UBAH <span class="hl-green">AMLO 10 HJ</span></h1>
+      <p class="beat-sub">Tab Stok → Edit Harga Rp 8.000 → Rp 9.500.</p>
     </div>
 
-    <div id="banner-3" class="beat-banner clip" data-start="12.0" data-duration="8.6" data-track-index="1" style="opacity:0;">
+    <div id="banner-3" class="beat-banner clip" data-start="10.2" data-duration="8.6" data-track-index="1" style="opacity:0;">
       <h1 class="beat-headline">HISTORI <span class="hl-verm">TERCATAT</span></h1>
-      <p class="beat-sub">Siapa, kapan, lama→baru. Nota lama tetap terkunci.</p>
+      <p class="beat-sub">Siapa, kapan, lama → baru. Nota lama tetap terkunci.</p>
     </div>
 
-    <div id="banner-4" class="beat-banner clip" data-start="20.6" data-duration="3.6" data-track-index="1" style="opacity:0;">
-      <h1 class="beat-headline">PART 4: <span class="hl-green">TUTUP KAS</span></h1>
-      <p class="beat-sub">Investor, belanja, sales &amp; pendapatan bersih otomatis.</p>
+    <div id="banner-4" class="beat-banner clip" data-start="18.8" data-duration="5.4" data-track-index="1" style="opacity:0;">
+      <h1 class="beat-headline">NEXT: <span class="hl-green">TUTUP KAS</span></h1>
+      <p class="beat-sub">Lanjut EP 04 untuk pengeluaran &amp; rekap kas harian.</p>
     </div>
 
+    <!-- Exact AppShell.vue + StokView.vue Frame -->
     <div id="mvp-frame" class="mvp-frame">
       <div class="mvp-topbar">
         <div class="mvp-brand">
           <div class="mvp-plus">+</div>
           <div>
-            <div class="mvp-brand-title">Apotek Ica</div>
-            <div class="mvp-brand-sub">Master Stok &amp; Harga</div>
+            <div class="mvp-brand-title">Stok Barang</div>
+            <div class="mvp-brand-sub">Aplikasi Apotek · 22 Des 2026</div>
           </div>
         </div>
-        <div class="mvp-actor">Owner / Abi</div>
+        <div class="mvp-topbar-right">
+          <span class="mvp-pill-date">2026-12-22</span>
+          <span class="mvp-pill-masuk">MASUK Rp 408.000</span>
+          <span class="mvp-actor">Owner / Abi</span>
+        </div>
       </div>
 
       <div class="mvp-body">
-        <div class="section-label">Master Produk (StokView)</div>
-
-        <div id="card-amlo" class="panel-strong" style="margin-bottom:18px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div>
-              <div class="mono" style="font-size:16px;color:var(--muted);">A0002 · STRIP · BOX</div>
-              <div style="font-size:26px;font-weight:700;margin-top:4px;">AMLODIPINE 10MG HJ</div>
+        <div id="mvp-scroll" class="mvp-scroll" style="transform-origin:top center;">
+          <!-- Filter bar matching StokView.vue -->
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="display:inline-flex;border:1.5px solid var(--line);border-radius:4px;overflow:hidden;background:#FFFFFF;">
+              <span style="padding:7px 14px;font-size:15px;font-weight:700;background:var(--ink);color:var(--paper);">Semua</span>
+              <span style="padding:7px 14px;font-size:15px;font-weight:600;color:var(--muted);border-left:1.5px solid var(--line);">Menipis</span>
+              <span style="padding:7px 14px;font-size:15px;font-weight:600;color:var(--muted);border-left:1.5px solid var(--line);">Habis</span>
             </div>
-            <div style="text-align:right;">
-              <div class="mono" style="font-size:15px;color:var(--muted);">HARGA TETAP</div>
-              <div id="harga-amlo" class="mono" style="font-size:32px;font-weight:700;color:var(--apotek);">Rp8.000</div>
+            <span class="badge badge-green" style="padding:8px 14px;font-size:14px;">+ Barang Baru</span>
+          </div>
+
+          <!-- Master Stock Table matching StokView.vue & seed.js -->
+          <div class="panel" style="padding:0;margin-bottom:16px;overflow:visible;">
+            <div style="padding:10px 16px;background:rgba(246,244,239,0.7);border-bottom:1.5px solid var(--line);display:grid;grid-template-columns:80px 1fr 125px 70px 110px;font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;">
+              <span>Kode</span><span>Nama Barang</span><span style="text-align:right;">Harga</span><span style="text-align:right;">Akhir</span><span style="text-align:right;">Aksi</span>
+            </div>
+            <div style="padding:13px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:80px 1fr 125px 70px 110px;align-items:center;">
+              <span class="mono" style="font-size:15px;color:var(--muted);">A0001</span>
+              <span style="font-size:17px;font-weight:600;">AMLODIPINE 5MG</span>
+              <span class="mono" style="font-size:16px;text-align:right;">Rp 8.000</span>
+              <span class="mono" style="font-size:16px;font-weight:700;text-align:right;">87</span>
+              <span style="text-align:right;"><span class="badge badge-ink" style="font-size:13px;">Harga</span></span>
+            </div>
+            <div id="row-amlo" style="padding:14px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:80px 1fr 125px 70px 110px;align-items:center;background:#FFFFFF;position:relative;">
+              <div id="dash-amlo" class="dash-ring"></div>
+              <span class="mono" style="font-size:15px;color:var(--muted);">A0002</span>
+              <div>
+                <div style="font-size:18px;font-weight:700;">AMLODIPINE 10MG HJ</div>
+                <div class="mono" style="font-size:13px;color:var(--muted);">STRIP/BOX · AMAN</div>
+              </div>
+              <span id="harga-amlo" class="mono" style="font-size:18px;font-weight:700;text-align:right;">Rp 8.000</span>
+              <span class="mono" style="font-size:16px;font-weight:700;text-align:right;">98</span>
+              <span style="text-align:right;position:relative;">
+                <span id="btn-harga-amlo" class="badge badge-ink" style="font-size:13px;position:relative;">
+                  Harga
+                  <div id="tap-harga" class="tap-dot" style="left:50%;top:50%;"></div>
+                </span>
+                <svg style="position:absolute;left:-76px;top:-42px;width:96px;height:56px;overflow:visible;pointer-events:none;z-index:45;" viewBox="0 0 96 56">
+                  <defs>
+                    <marker id="arrow-v3" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+                      <path d="M0 1 L11 6 L0 11 z" fill="#D9480F" />
+                    </marker>
+                  </defs>
+                  <path id="arr-harga" opacity="0" d="M 8 6 Q 58 8 82 40" fill="none" stroke="#D9480F" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow-v3)" stroke-dasharray="140" stroke-dashoffset="140" />
+                </svg>
+              </span>
+            </div>
+            <div style="padding:13px 16px;display:grid;grid-template-columns:80px 1fr 125px 70px 110px;align-items:center;">
+              <span class="mono" style="font-size:15px;color:var(--muted);">A0013</span>
+              <span style="font-size:17px;font-weight:600;">MINYAK KAPAK BESAR</span>
+              <span class="mono" style="font-size:16px;text-align:right;">Rp 45.000</span>
+              <span class="mono" style="font-size:16px;font-weight:700;text-align:right;">11</span>
+              <span style="text-align:right;"><span class="badge badge-ink" style="font-size:13px;">Harga</span></span>
             </div>
           </div>
 
-          <div style="margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--line);display:flex;gap:12px;align-items:center;">
-            <div id="input-harga" class="mono" style="flex:1;border:2px solid var(--ink);background:var(--paper);padding:14px 16px;border-radius:4px;font-size:24px;font-weight:700;">Rp9.500</div>
-            <div id="btn-simpan-harga" class="btn-primary" style="padding:14px 22px;font-size:21px;">Simpan Harga</div>
+          <!-- Riwayat Perubahan Harga Panel matching StokView drawer -->
+          <div id="panel-history" class="panel-strong" style="margin-bottom:16px;padding:18px;position:relative;">
+            <div id="stamp-hist" class="stamp" style="right:16px;top:-20px;font-size:21px;">HISTORI TERCATAT</div>
+            <div class="section-label" style="font-size:14px;margin-bottom:8px;">Riwayat Perubahan Harga</div>
+            <div id="hist-new" class="row-ledger" style="opacity:0;">
+              <div>
+                <div class="mono" style="font-size:15px;font-weight:700;color:var(--vermilion);">22 Des · 14:05 · Owner / Abi</div>
+                <div style="font-size:19px;font-weight:700;">AMLODIPINE 10MG HJ</div>
+                <div style="font-size:15px;color:var(--muted);">Penyesuaian harga distributor</div>
+              </div>
+              <span class="badge badge-verm" style="font-size:16px;">8.000 → 9.500</span>
+            </div>
+            <div class="row-ledger">
+              <div>
+                <div class="mono" style="font-size:15px;font-weight:700;color:var(--muted);">20 Des · 14:20 · Owner / Abi</div>
+                <div style="font-size:18px;">MINYAK KAPAK BESAR</div>
+                <div style="font-size:15px;color:var(--muted);">Penyesuaian harga distributor</div>
+              </div>
+              <span class="badge badge-ink" style="font-size:15px;">42.000 → 45.000</span>
+            </div>
+          </div>
+
+          <!-- Locked Old Transaction Snapshot (seed.js TRX-20261222-002) -->
+          <div id="panel-oldtrx" class="panel" style="background:var(--surface-alt);padding:18px;margin-bottom:24px;position:relative;">
+            <div id="dash-old" class="dash-ring dash-ring-green"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="section-label" style="margin:0;font-size:14px;">Snapshot Transaksi Lama (Kasir)</span>
+              <span class="badge badge-green">TERKUNCI</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="mono" style="font-size:15px;font-weight:700;">TRX-20261222-002 · 09:10 · TRANSFER</div>
+                <div style="font-size:20px;font-weight:700;margin-top:4px;">AMLODIPINE 10MG HJ (1)</div>
+                <div class="mono" style="font-size:14px;color:var(--muted);margin-top:2px;">Harga satuan terkunci saat transaksi disimpan</div>
+              </div>
+              <div class="mono" style="font-size:28px;font-weight:700;color:var(--apotek);">Rp 8.000</div>
+            </div>
           </div>
         </div>
 
-        <!-- Price Change History Log -->
-        <div id="panel-history" class="panel" style="margin-bottom:18px;">
-          <div class="section-label">Riwayat Perubahan Harga</div>
-          <div id="hist-new" class="row-ledger" style="opacity:0;">
-            <div>
-              <div class="mono" style="font-size:16px;font-weight:700;color:var(--vermilion);">22 Des · 14:05 · Owner / Abi</div>
-              <div style="font-size:20px;font-weight:600;">AMLODIPINE 10MG HJ</div>
+        <!-- Edit Harga Modal matching StokView.vue -->
+        <div id="price-modal" class="frame-modal-backdrop">
+          <div class="frame-modal">
+            <div style="font-size:22px;font-weight:700;">Edit Harga Jual</div>
+            <div class="mono" style="font-size:15px;color:var(--muted);margin-top:4px;margin-bottom:14px;">A0002 AMLODIPINE 10MG HJ · Sekarang Rp 8.000</div>
+            <div class="section-label" style="font-size:13px;margin-bottom:6px;">Harga Baru (Rp)</div>
+            <div id="input-harga" class="mono" style="border:2px solid var(--vermilion);background:var(--vermilion-soft);border-radius:4px;padding:12px 14px;font-size:24px;font-weight:700;margin-bottom:12px;">Rp 9.500</div>
+            <div class="section-label" style="font-size:13px;margin-bottom:6px;">Catatan</div>
+            <div style="border:1.5px solid var(--line);background:var(--paper);border-radius:4px;padding:10px 14px;font-size:16px;margin-bottom:12px;">Penyesuaian harga distributor</div>
+            <div style="font-size:15px;color:var(--muted);margin-bottom:16px;">Dicatat oleh <strong>Owner / Abi</strong>. Nota lama tidak berubah.</div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;">
+              <span class="badge badge-ink" style="padding:10px 18px;font-size:16px;">Batal</span>
+              <span id="btn-simpan-harga" class="badge" style="background:var(--apotek);color:#FFFFFF;border:2px solid var(--apotek);padding:10px 22px;font-size:16px;">Simpan</span>
             </div>
-            <span class="badge badge-verm">8.000 → 9.500</span>
-          </div>
-          <div class="row-ledger">
-            <div>
-              <div class="mono" style="font-size:16px;font-weight:700;color:var(--muted);">20 Des · 14:20 · Owner / Abi</div>
-              <div style="font-size:20px;">MINYAK KAPAK BESAR</div>
-            </div>
-            <span class="badge badge-ink">42.000 → 45.000</span>
-          </div>
-        </div>
-
-        <!-- Locked Old Transaction Snapshot -->
-        <div id="panel-oldtrx" class="panel" style="background:var(--surface-alt);">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="section-label" style="margin:0;">Snapshot Transaksi Lama</span>
-            <span class="badge badge-green">TERKUNCI</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div>
-              <div class="mono" style="font-size:16px;font-weight:700;">TRX-20261222-002 · 09:10</div>
-              <div style="font-size:21px;">AMLODIPINE 10MG HJ (1)</div>
-            </div>
-            <div class="mono" style="font-size:28px;font-weight:700;color:var(--apotek);">Rp8.000</div>
           </div>
         </div>
       </div>
 
+      <!-- Exact 6-Tab Bottom Nav matching AppShell.vue -->
       <div class="mvp-bottomnav">
         <div class="mvp-navitem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 7l2-3h14l2 3"/><path d="M8 12h4"/><path d="M16 12h.01"/><path d="M8 16h8"/></svg>
           <span>Kasir</span>
         </div>
         <div class="mvp-navitem active">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4V7Z"/><path d="M12 11l8-4"/><path d="M12 11v10"/><path d="M12 11L4 7"/></svg>
           <span>Stok</span>
         </div>
         <div class="mvp-navitem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M15 14h2"/></svg>
           <span>Keluar</span>
         </div>
         <div class="mvp-navitem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15V9M12 15V5M17 15v-4"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-3"/></svg>
           <span>Rekap</span>
         </div>
         <div class="mvp-navitem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <span>Audit</span>
+        </div>
+        <div class="mvp-navitem">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+          <span>Video</span>
         </div>
       </div>
     </div>
-
-    <svg class="annot-layer" viewBox="0 0 1080 1920">
-      <defs>
-        <marker id="arrow-v3" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
-          <path d="M0 1 L11 6 L0 11 z" fill="#D9480F" />
-        </marker>
-      </defs>
-      <path id="arr-save" d="M 880 430 Q 900 520 845 585" fill="none" stroke="#D9480F" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-v3)" stroke-dasharray="220" stroke-dashoffset="220" />
-      <rect id="dash-old" x="78" y="968" width="924" height="148" rx="6" fill="none" stroke="#14533C" stroke-width="6" stroke-dasharray="14 10" opacity="0" />
-    </svg>
-
-    <div id="tap-save" class="tap-dot" style="left:820px;top:605px;"></div>
-    <div id="stamp-hist" class="stamp" style="right:88px;top:665px;">HISTORI TERCATAT</div>
 
     <div class="capcut-zone">
       <div id="capcut-box" class="capcut-box"></div>
     </div>
 
     <div class="ep-footer">
-      <span>APOTEK ICA · VUE 3 MVP</span>
+      <span>APLIKASI APOTEK · VUE 3 MVP</span>
       <span>PART 3/4 · NEXT: TUTUP KAS</span>
     </div>
   </div>
@@ -160,38 +216,54 @@
     const tl = gsap.timeline({ paused: true });
 
     tl.to("#prog", { scaleX: 1, duration: 24.2, ease: "none" }, 0);
-    tl.fromTo("#mvp-frame", { scale: 0.96, y: 18 }, { scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
+    tl.fromTo("#mvp-frame", { scale: 0.97, y: 14 }, { scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
 
+    // Banner swaps strictly synced to ep03.srt
     tl.to("#banner-1", { opacity: 0, y: -16, duration: 0.25 }, 5.55);
     tl.fromTo("#banner-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 5.8);
-    tl.to("#banner-2", { opacity: 0, y: -16, duration: 0.25 }, 11.75);
-    tl.fromTo("#banner-3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 12.0);
-    tl.to("#banner-3", { opacity: 0, y: -16, duration: 0.25 }, 20.35);
-    tl.fromTo("#banner-4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 20.6);
+    tl.to("#banner-2", { opacity: 0, y: -16, duration: 0.25 }, 9.95);
+    tl.fromTo("#banner-3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 10.2);
+    tl.to("#banner-3", { opacity: 0, y: -16, duration: 0.25 }, 18.55);
+    tl.fromTo("#banner-4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 18.8);
 
-    tl.to("#input-harga", { borderColor: "#D9480F", backgroundColor: "#FFF0E8", duration: 0.2 }, 7.0);
-    tl.to("#arr-save", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 9.2);
-    tl.to("#tap-save", { scale: 1.4, opacity: 1, duration: 0.22 }, 10.6);
-    tl.to("#tap-save", { scale: 2.0, opacity: 0, duration: 0.25 }, 10.82);
-    tl.to("#btn-simpan-harga", { scale: 0.95, duration: 0.1 }, 10.65);
-    tl.to("#btn-simpan-harga", { scale: 1, backgroundColor: "#17211C", duration: 0.18 }, 10.75);
-    tl.set("#harga-amlo", { textContent: "Rp9.500", color: "#D9480F" }, 10.9);
-    tl.to("#arr-save", { opacity: 0, duration: 0.2 }, 11.6);
+    // 5.8s-10.2s: "Masuk tab Stok, pilih Amlo 10 HJ, ubah harga tetapnya."
+    // Arrow ONLY appears at 7.0s right on cue!
+    tl.to("#mvp-scroll", { scale: 1.07, x: -24, y: -22, duration: 0.45, ease: "power2.out" }, 6.7);
+    tl.to("#dash-amlo", { opacity: 1, duration: 0.2 }, 6.8);
+    tl.to("#arr-harga", { opacity: 1, strokeDashoffset: 0, duration: 0.32, ease: "power2.out" }, 7.0);
+    tl.to("#tap-harga", { scale: 1.4, opacity: 1, duration: 0.18 }, 7.45);
+    tl.to("#tap-harga", { scale: 2.0, opacity: 0, duration: 0.22 }, 7.63);
+    tl.to("#arr-harga", { opacity: 0, duration: 0.15 }, 7.75);
+    tl.to("#dash-amlo", { opacity: 0, duration: 0.15 }, 7.75);
 
-    tl.fromTo("#hist-new", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 12.2);
-    tl.to("#stamp-hist", { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)" }, 12.5);
-    tl.to("#dash-old", { opacity: 1, duration: 0.25 }, 15.8);
-    tl.to("#mvp-frame", { scale: 1.025, y: -16, duration: 0.4, ease: "power2.out" }, 16.0);
-    tl.to("#mvp-frame", { scale: 1, y: 0, duration: 0.35, ease: "power2.inOut" }, 20.2);
+    // Edit Harga modal (7.8s - 9.9s)
+    tl.to("#mvp-scroll", { scale: 1, x: 0, y: 0, duration: 0.3, ease: "power2.out" }, 7.8);
+    tl.to("#price-modal", { opacity: 1, duration: 0.2 }, 7.85);
+    tl.to("#btn-simpan-harga", { scale: 0.94, duration: 0.1 }, 9.45);
+    tl.to("#btn-simpan-harga", { scale: 1, backgroundColor: "#17211C", duration: 0.14 }, 9.55);
+    tl.to("#price-modal", { opacity: 0, duration: 0.2 }, 9.8);
+    tl.set("#harga-amlo", { textContent: "Rp 9.500", color: "#D9480F" }, 9.9);
+
+    // 10.2s-14.8s: "Histori mencatat siapa, kapan, dan harga lama ke baru."
+    tl.to("#mvp-scroll", { scale: 1.04, x: 0, y: -145, duration: 0.55, ease: "power2.inOut" }, 10.2);
+    tl.fromTo("#hist-new", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 10.65);
+    tl.to("#stamp-hist", { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)" }, 11.1);
+
+    // 14.8s-18.8s: "Nota transaksi sebelumnya tetap ngunci harga lama."
+    tl.to("#mvp-scroll", { scale: 1.05, x: 0, y: -240, duration: 0.55, ease: "power2.inOut" }, 14.8);
+    tl.to("#dash-old", { opacity: 1, duration: 0.22 }, 15.2);
+
+    // 18.8s: Zoom out to clean full view
+    tl.to("#mvp-scroll", { scale: 1, x: 0, y: -140, duration: 0.55, ease: "power2.inOut" }, 18.8);
 
     const phrases = [
       { start: 0.0, end: 3.8, words: ["Harga", "naik,", "nota", "lama", "aman?"] },
       { start: 3.8, end: 5.8, words: ["Aman", "banget!"] },
-      { start: 5.8, end: 10.2, words: ["Tab", "Stok:", "Amlo", "10 HJ", "→ Rp9.500"] },
-      { start: 10.2, end: 14.8, words: ["Tercatat:", "siapa,", "kapan,", "lama→baru."] },
-      { start: 14.8, end: 18.8, words: ["Nota", "lama", "tetap", "Rp8.000!"] },
-      { start: 18.8, end: 21.0, words: ["Rapi", "buat", "owner", "& kasir."] },
-      { start: 21.0, end: 23.8, words: ["Lanjut", "PART 4:", "tutup", "kas →"] }
+      { start: 5.8, end: 10.2, words: ["Tab", "Stok:", "Amlo", "10 HJ", "→ Rp 9.500"] },
+      { start: 10.2, end: 14.8, words: ["Tercatat:", "siapa,", "kapan,", "lama → baru."] },
+      { start: 14.8, end: 18.8, words: ["Nota", "lama", "tetap", "Rp 8.000!"] },
+      { start: 18.8, end: 21.2, words: ["Rapi", "buat", "owner", "& kasir."] },
+      { start: 21.2, end: 23.8, words: ["Lanjut", "PART 4:", "tutup", "kas →"] }
     ];
     const box = document.getElementById("capcut-box");
     phrases.forEach((p) => {

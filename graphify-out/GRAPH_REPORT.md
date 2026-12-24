@@ -1,17 +1,17 @@
 # Graph Report - apotek-ica  (2026-12-24)
 
 ## Corpus Check
-- 226 files · ~153,462 words
+- 227 files · ~155,379 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 7, .srt 4, .example 1)
 
 ## Summary
-- 1903 nodes · 2325 edges · 190 communities (165 shown, 25 thin omitted)
+- 1942 nodes · 2367 edges · 190 communities (165 shown, 25 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 14 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `19c70dad`
+- Built from commit: `a20def22`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -45,7 +45,7 @@
 - mask_code_blocks
 - AuditView.vue
 - Rhythm & Structure
-- sys
+- doctor.py
 - Ask Matt
 - _compress_file_locked
 - 3. Arsitektur Data (Pinia + `localStorage`)
@@ -66,7 +66,7 @@
 - writing-for-agents/SKILL.md
 - scripts
 - Tracer-Bullet Tickets — MVP Frontend Demo Apotek Ica (Vue 3)
-- re
+- deploy
 - antislop
 - Layout & Components
 - Decorative Elements
@@ -117,7 +117,7 @@
 - Evaluate an optimization observation
 - caveman-stats
 - Observability platforms
-- json
+- TutorialView.vue
 - Spec: Seri Video Demo MVP Apotek Ica (HyperFrames 9:16)
 - Quick Start
 - AGENTS.md
@@ -215,8 +215,8 @@
   .agents/skills/antislop-human/SKILL.md → .agents/skills/antislop-human/contrast-mcp.py
 - `useApotekStore` --indirect_call--> `addProduct()`  [INFERRED]
   apps/web/src/stores/apotek.js → apps/web/src/views/KasirView.vue
-- `useApotekStore` --calls--> `catLabel()`  [EXTRACTED]
-  apps/web/src/stores/apotek.js → apps/web/src/utils/format.js
+- `addRacikan()` --calls--> `uid()`  [EXTRACTED]
+  apps/web/src/views/KasirView.vue → apps/web/src/utils/format.js
 
 ## Import Cycles
 - None detected.
@@ -233,7 +233,7 @@ Nodes (30): Before exploring, read these, Domain Docs, File structure, Flag ADR 
 
 ### Community 2 - "validate.py"
 Cohesion: 0.06
-Nodes (31): 1. Two Outputs × Three Input Modes, 2. Non-Negotiable Rules & Hygiene, 3. Workflows by Mode, 4. Definition of Done (Hard Gate), 5. Report and Handoff, antislop-pixel, Mode 1: Screenshot (Fast Human-First Single or Multi-Screenshot), Mode 2: Screen Recording (Per Page: Scroll + States + Animation) (+23 more)
+Nodes (35): 1. Two Outputs × Three Input Modes, 2. Non-Negotiable Rules & Hygiene, 3. Workflows by Mode, 4. Definition of Done (Hard Gate), 5. Report and Handoff, antislop-pixel, Mode 1: Screenshot (Fast Human-First Single or Multi-Screenshot), Mode 2: Screen Recording (Per Page: Scroll + States + Animation) (+27 more)
 
 ### Community 3 - "web/package.json"
 Cohesion: 0.08
@@ -285,7 +285,7 @@ Nodes (21): ADR Format, Numbering, Optional sections, Template, What qualifies, 
 
 ### Community 15 - "re"
 Cohesion: 0.18
-Nodes (10): detect_scrollbar_crop(), _find_edge_bar(), assess_preflight(), classify_pair(), _detect_sticky_top(), _grad_luma(), main(), parse_crop() (+2 more)
+Nodes (11): detect_machine_dsf(), assess_preflight(), classify_pair(), collect_inputs(), _detect_sticky_top(), _grad_luma(), main(), _natural_key() (+3 more)
 
 ### Community 16 - "Tone & Voice"
 Cohesion: 0.09
@@ -316,12 +316,12 @@ Cohesion: 0.10
 Nodes (18): Call-graph collapse, Candidate card, Cross-section (good for layered shallowness), Diagram patterns, Hand-built boxes-and-arrows (when Mermaid's layout fights you), Header, HTML Report Format, Mass diagram (good for "interface as wide as implementation") (+10 more)
 
 ### Community 23 - "pathlib"
-Cohesion: 0.40
-Nodes (6): check_target(), main(), _positive_num(), prepare_targets(), run_step(), sanitize_target_name()
+Cohesion: 0.16
+Nodes (13): body_text(), detect_machine_dsf(), main(), save(), check_target(), main(), _positive_num(), prepare_targets() (+5 more)
 
 ### Community 24 - "record.py"
-Cohesion: 0.22
-Nodes (9): analyze_timeline(), assess_preflight(), detect_machine_dsf(), _detect_sticky_top_arrs(), main(), _match_vertical_shift(), parse_crop(), probe_video() (+1 more)
+Cohesion: 0.19
+Nodes (10): analyze_timeline(), assess_preflight(), detect_scrollbar_crop(), _detect_sticky_top_arrs(), _find_edge_bar(), main(), _match_vertical_shift(), parse_crop() (+2 more)
 
 ### Community 25 - "StokView.vue"
 Cohesion: 0.11
@@ -335,9 +335,9 @@ Nodes (8): nav, route, showResetConfirm, store, EXPENSE_CATEGORIES, CATEGORY_MAP
 Cohesion: 0.12
 Nodes (16): Anaphora Stacks, Aphorism Formulas, Deferred Subject, Escalation Tails, False Ranges, Mic-Drop Closers, Negative Parallelism and Tailing Negations, Participial Tack-Ons (+8 more)
 
-### Community 29 - "sys"
-Cohesion: 0.21
-Nodes (7): chromium(), main(), module(), benchmark_pair(), count_tokens(), main(), print_table()
+### Community 29 - "doctor.py"
+Cohesion: 0.47
+Nodes (3): chromium(), main(), module()
 
 ### Community 30 - "Ask Matt"
 Cohesion: 0.12
@@ -419,9 +419,9 @@ Nodes (12): description, name, private, scripts, lint, preview, render:all, rend
 Cohesion: 0.15
 Nodes (12): Ringkasan Urutan Dependensi, T-01: Bootstrap Proyek Vue 3, Routing & Shell Responsif, T-02: Domain Stores, Append-Only Ledger Engine & Seed Data Nyata, T-03: Halaman Stok Barang (Master, Restock, Opname & Kartu Stok), T-04: Update Harga Jual & Riwayat Perubahan Harga (*Price History*), T-05: Halaman Kasir — Penjualan Barang Satuan & Pembayaran Cash/Transfer, T-06: Halaman Kasir — Input Racikan / Resep & Pemotongan Stok Komponen, T-07: Reversal Transaksi Penjualan & Penelusuran Balik (*Traceability*) (+4 more)
 
-### Community 50 - "re"
-Cohesion: 0.27
-Nodes (5): main(), resolve_html_uri(), warnings(), collect_inputs(), _natural_key()
+### Community 50 - "deploy"
+Cohesion: 0.06
+Nodes (35): concurrency, cancel-in-progress, group, environment, if, name, needs, runs-on (+27 more)
 
 ### Community 51 - "antislop"
 Cohesion: 0.17
@@ -448,8 +448,8 @@ Cohesion: 0.17
 Nodes (11): Chart the map, Fog of war, Invocation, Out of scope, Plan, don't do, Refer by name, The Map, The map body (+3 more)
 
 ### Community 57 - "vue"
-Cohesion: 0.12
-Nodes (13): dependencies, pinia@^2.3.0, vue@^3.5.13, vue-router@^4.5.0, app, routes, activeEpisode, episodes (+5 more)
+Cohesion: 0.20
+Nodes (7): dependencies, pinia@^2.3.0, vue@^3.5.13, store, app, pinia, vue
 
 ### Community 58 - "LaporanView.vue"
 Cohesion: 0.18
@@ -520,8 +520,8 @@ Cohesion: 0.20
 Nodes (9): `as Type` → `fromPartial()`, `as unknown as Type` → `fromAny()`, Install, Large objects with few needed properties, Migrate to Shoehorn, Migration patterns, When to use each, Why shoehorn? (+1 more)
 
 ### Community 75 - "apotek.js"
-Cohesion: 0.30
-Nodes (10): store, buildSaleLedgerEntries(), INIT_SEED_REF_ID, LEDGER_TYPES, RECORD_STATUS, createSeedState(), loadInitial(), useApotekStore (+2 more)
+Cohesion: 0.42
+Nodes (9): buildSaleLedgerEntries(), INIT_SEED_REF_ID, LEDGER_TYPES, RECORD_STATUS, createSeedState(), loadInitial(), useApotekStore, ledgerLabel() (+1 more)
 
 ### Community 76 - "Accessibility Code Patterns"
 Cohesion: 0.22
@@ -544,8 +544,8 @@ Cohesion: 0.22
 Nodes (8): Further Notes, Implementation Decisions, Out of Scope, Problem Statement, Process, Solution, Testing Decisions, User Stories
 
 ### Community 81 - "PengeluaranView.vue"
-Cohesion: 0.18
-Nodes (8): catFilter, dateExpenses, filtered, filteredActiveTotal, form, listDate, revTarget, store
+Cohesion: 0.14
+Nodes (9): catFilter, dateExpenses, editTarget, filtered, filteredActiveTotal, form, listDate, revTarget (+1 more)
 
 ### Community 82 - "Tickets: Seri Video Demo HyperFrames Apotek Ica"
 Cohesion: 0.22
@@ -604,8 +604,8 @@ Cohesion: 0.29
 Nodes (7): check_contrast(), Color & Contrast, Low-Contrast Text, Non-Text Contrast, Text Over a Photo or Gradient, The Contrast Checker, The Grey-on-Grey Hallucination
 
 ### Community 96 - "AuditView.vue"
-Cohesion: 0.22
-Nodes (8): formatDateTime(), actorFilter, dateFrom, dateTo, filtered, search, store, typeFilter
+Cohesion: 0.15
+Nodes (11): vue-router@^4.5.0, routes, formatDateTime(), actorFilter, dateFrom, dateTo, filtered, search (+3 more)
 
 ### Community 97 - "Web Baseline"
 Cohesion: 0.29
@@ -623,9 +623,9 @@ Nodes (5): caveman-stats, Example output, How to invoke, See also, What it does
 Cohesion: 0.29
 Nodes (7): How runners hook in, Observability platforms, Researching further, Type 1: None (the runner or orchestrator product shows enough), Type 2: LLM and agent tracing platform, Type 3: General APM and logging backend, Type 4: LLM gateway with request logging
 
-### Community 101 - "json"
-Cohesion: 0.43
-Nodes (4): body_text(), detect_machine_dsf(), main(), save()
+### Community 101 - "TutorialView.vue"
+Cohesion: 0.29
+Nodes (4): activeEpisode, episodes, selectedId, videoError
 
 ### Community 102 - "Spec: Seri Video Demo MVP Apotek Ica (HyperFrames 9:16)"
 Cohesion: 0.29
@@ -890,15 +890,15 @@ Nodes (4): emit, handleConfirm(), props, reason
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `check_contrast()` connect `Color & Contrast` to `contrast-mcp.py`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Should `freeze.py` be split into smaller, more focused modules?**
   _Cohesion score 0.06560283687943262 - nodes in this community are weakly interconnected._
 - **Why does `Color & Contrast` connect `Color & Contrast` to `antislop-human`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Should `Issue tracker: GitHub` be split into smaller, more focused modules?**
   _Cohesion score 0.05555555555555555 - nodes in this community are weakly interconnected._
 - **Should `validate.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.0647342995169082 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.057329462989840346 - nodes in this community are weakly interconnected._
 - **Should `web/package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.07954545454545454 - nodes in this community are weakly interconnected._
 - **Should `perfect-docs/SKILL.md` be split into smaller, more focused modules?**

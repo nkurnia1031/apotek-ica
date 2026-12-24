@@ -24,17 +24,17 @@ const episodes = [
     id: 'ep02',
     code: 'EP 02 / 04',
     duration: '22.5s',
-    title: 'Salah Input? Reverse + Log Permanen',
-    subtitle: 'Batalkan TRX-20261222-005 lewat reversal kompensasi tanpa hard-delete data.',
+    title: 'Salah Input? Hapus / Edit (Konsep Reverse)',
+    subtitle: 'Hapus nota TRX-20261222-005 secara aman — sistem otomatis membuat log reverse tanpa hard-delete.',
     videoSrc: '/videos/ep02-reverse-audit.mp4',
     fileName: 'ep02-reverse-audit.mp4',
     targetRoute: '/audit',
     targetLabel: 'Buka Audit Log',
     moduleLabel: 'AuditView',
     highlights: [
-      'Buka riwayat transaksi di Kasir (atau pantau jejaknya di tab Audit).',
-      'Tekan Reverse untuk membuat entri balik kompensasi secara append-only.',
-      'Stok GRATHEOS dan DEXTEEM PLUS kembali utuh sementara jejak transaksi tetap tersimpan.'
+      'Klik tombol Hapus pada nota/mutasi yang keliru (atau Edit pada pengeluaran).',
+      'Di balik layar sistem menjalankan konsep reverse append-only: data lama tidak hilang.',
+      'Stok GRATHEOS dan DEXTEEM PLUS kembali utuh sementara jejak audit tetap permanen.'
     ]
   },
   {
@@ -95,7 +95,7 @@ function selectEpisode(id) {
           Seri Demo HyperFrames · 9:16 (1080x1920 · 30fps)
         </div>
         <h2 class="text-base font-bold tracking-tight mt-0.5">
-          Panduan Video Operasional Apotek Ica
+          Panduan Video Operasional Aplikasi Apotek
         </h2>
         <p class="text-xs text-muted mt-0.5">
           4 video singkat untuk onboarding kasir dan owner — mencakup kasir racikan, reverse audit, riwayat harga, dan tutup kas.
