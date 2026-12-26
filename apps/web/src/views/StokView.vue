@@ -34,28 +34,12 @@ const revLedgerEntry = ref(null)
 const receiptForm = ref(createEmptyReceipt())
 const detailReceipt = ref(null)
 const revReceiptTarget = ref(null)
-const paySupTarget = ref(null)
-const paySupForm = ref({ nominal: 0, catatan: '' })
-
-function openPaySupplier(rc) {
-  paySupTarget.value = rc
-  paySupForm.value = { nominal: store.getRemainingSupplierDebt(rc), catatan: '' }
-}
-
-function confirmPaySupplier() {
-  if (!paySupForm.value.nominal || Number(paySupForm.value.nominal) <= 0) {
-    return store.notify('Nominal bayar harus > 0', 'error')
-  }
-  store.paySupplierDebt(paySupTarget.value.id, paySupForm.value)
-  paySupTarget.value = null
-}
 
 function createEmptyReceipt() {
   return {
     tanggal: store.activeDate,
     noNota: '',
     supplier: '',
-    statusBayar: 'lunas',
     catatan: '',
     items: [{ productId: '', qty: 10, expiredDate: '', hargaBeli: 0 }]
   }
@@ -104,11 +88,6 @@ const filteredRows = computed(() => {
 const filteredPresets = computed(() =>
   store.racikanTemplates.filter(t => showArchived.value || t.aktif !== false)
 )
-
-function getProdName(pid) {
-  const p = store.products.find(x => x.id === pid)
-  return p ? `${p.kode} ${p.nama}` : pid
-}
 
 function openMove(product, kind) {
   moveModal.value = {
@@ -162,21 +141,18 @@ function saveProd() {
 
 function openNewPreset() {
   presetModal.value = {
-    isEdit: false, id: null, nama: '', hargaDefault: 35000,
-    komponen: [{ productId: '', qty: 1 }]
+    isEdit: false, id: null, nama: '', hargaDefault: 35000
   }
 }
 function openEditPreset(t) {
   presetModal.value = {
-    isEdit: true, id: t.id, nama: t.nama, hargaDefault: t.hargaDefault,
-    komponen: t.komponen.map(k => ({ productId: k.productId, qty: k.qty }))
+    isEdit: true, id: t.id, nama: t.nama, hargaDefault: t.hargaDefault
   }
 }
 function savePreset() {
   const f = presetModal.value
-  if (!f.nama.trim()) return store.notify('Nama preset wajib', 'error')
-  const valid = f.komponen.filter(k => k.productId && Number(k.qty) >= 1)
-  if (!valid.length) return store.notify('Pilih minimal 1 bahan obat', 'error')
+  if (!f.nama.trim()) return store.notify('Nama resep wajib', 'error')
+  if (!f.hargaDefault || Number(f.hargaDefault) <= 0) return store.notify('Harga resep harus > 0', 'error')
   if (f.isEdit) store.updateRacikanTemplate(f.id, f)
   else store.addRacikanTemplate(f)
   presetModal.value = null
@@ -196,17 +172,17 @@ function confirmLedgerReverse(reason) {
       <div class="inline-flex flex-wrap border border-line rounded-[4px] overflow-hidden bg-white">
         <button @click="activeTab = 'obat'" class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold" :class="activeTab === 'obat' ? 'bg-ink text-paper' : 'text-muted hover:text-ink'">Daftar Obat</button>
         <button @click="activeTab = 'masuk'" class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold border-l border-line" :class="activeTab === 'masuk' ? 'bg-apotek text-white' : 'text-muted hover:text-ink'">Barang Masuk</button>
-        <button @click="activeTab = 'racikan'" class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold border-l border-line" :class="activeTab === 'racikan' ? 'bg-racik text-white' : 'text-muted hover:text-ink'">Preset Racikan ({{ store.activeRacikanTemplates.length }})</button>
+        <button @click="activeTab = 'racikan'" class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold border-l border-line" :class="activeTab === 'racikan' ? 'bg-racik text-white' : 'text-muted hover:text-ink'">Resep / Racikan ({{ store.activeRacikanTemplates.length }})</button>
         <button @click="activeTab = 'harga'" class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold border-l border-line" :class="activeTab === 'harga' ? 'bg-ink text-paper' : 'text-muted hover:text-ink'">Riwayat Harga</button>
       </div>
 
       <div class="flex items-center gap-2">
         <label v-if="activeTab === 'obat' || activeTab === 'racikan'" class="inline-flex items-center gap-1.5 text-xs text-muted cursor-pointer">
-          <input v-model="showArchived" type="checkbox" /> Tampilkan arsip
+          <input v-model="showArchived" type="checkbox" /> Tampilkan terhapus
         </label>
         <button v-if="activeTab === 'obat'" @click="activeTab = 'masuk'" class="btn-ghost py-1.5">+ Nota Supplier</button>
         <button v-if="activeTab === 'obat'" @click="openNewProd" class="btn-primary py-1.5">+ Barang Baru</button>
-        <button v-else-if="activeTab === 'racikan'" @click="openNewPreset" class="btn-primary py-1.5">+ Preset Racikan</button>
+        <button v-else-if="activeTab === 'racikan'" @click="openNewPreset" class="btn-primary py-1.5">+ Resep Baru</button>
       </div>
     </div>
 
@@ -251,7 +227,7 @@ function confirmLedgerReverse(reason) {
                 <td class="td font-mono text-xs text-muted whitespace-nowrap">{{ r.product.kode }}</td>
                 <td class="td text-sm font-medium">
                   <span :class="r.product.aktif === false ? 'line-through' : ''">{{ r.product.nama }}</span>
-                  <span v-if="r.product.aktif === false" class="ml-1.5 font-mono text-[10px] text-danger">[ARSIP]</span>
+                  <span v-if="r.product.aktif === false" class="ml-1.5 font-mono text-[10px] text-danger">[TERHAPUS]</span>
                 </td>
                 <td class="td font-mono text-[11px] text-muted whitespace-nowrap">{{ r.product.sediaan }}/{{ r.product.satuan }}</td>
                 <td class="td text-right font-mono text-xs tabular-nums whitespace-nowrap">{{ formatRp(r.product.hargaJual) }}</td>
@@ -273,7 +249,7 @@ function confirmLedgerReverse(reason) {
                 </td>
                 <td class="td text-right font-mono text-xs font-bold tabular-nums" :class="r.stokAkhir <= 0 ? 'text-danger' : r.stokAkhir <= r.product.stokMin ? 'text-warn' : ''">{{ r.stokAkhir }}</td>
                 <td class="td font-mono text-[10px] font-semibold uppercase whitespace-nowrap">
-                  <span v-if="r.product.aktif === false" class="text-muted">ARSIP</span>
+                  <span v-if="r.product.aktif === false" class="text-muted">TERHAPUS</span>
                   <span v-else-if="r.stokAkhir <= 0" class="text-danger">HABIS</span>
                   <span v-else-if="r.stokAkhir <= r.product.stokMin" class="text-warn">TIPIS</span>
                   <span v-else class="text-apotek">AMAN</span>
@@ -285,7 +261,7 @@ function confirmLedgerReverse(reason) {
                     <button @click="openPrice(r.product)" class="btn-ghost py-0.5 px-2 text-[11px]">Harga</button>
                     <button @click="openEditProd(r.product)" class="btn-ghost py-0.5 px-2 text-[11px]">Edit</button>
                     <button @click="drawerProd = r.product; drawerTab = 'ledger'" class="btn-primary py-0.5 px-2 text-[11px]">Jejak</button>
-                    <button @click="store.archiveProduct(r.product.id)" class="btn-danger py-0.5 px-2 text-[11px]">Arsip</button>
+                    <button @click="store.archiveProduct(r.product.id)" class="btn-danger py-0.5 px-2 text-[11px]">Hapus</button>
                   </template>
                   <template v-else>
                     <button @click="drawerProd = r.product; drawerTab = 'ledger'" class="btn-ghost py-0.5 px-2 text-[11px]">Jejak</button>
@@ -320,18 +296,9 @@ function confirmLedgerReverse(reason) {
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div>
-              <label class="label">Nama Supplier / PBF</label>
-              <input v-model="receiptForm.supplier" class="field text-xs" placeholder="mis. PBF Kimia Farma / Sales Dodo" />
-            </div>
-            <div>
-              <label class="label">Status Bayar Supplier</label>
-              <div class="grid grid-cols-2 border border-line rounded-[4px] overflow-hidden bg-white">
-                <button @click="receiptForm.statusBayar = 'lunas'" class="py-1.5 text-xs font-semibold" :class="receiptForm.statusBayar === 'lunas' ? 'bg-apotek text-white' : 'text-muted'">Lunas</button>
-                <button @click="receiptForm.statusBayar = 'hutang'" class="py-1.5 text-xs font-semibold border-l border-line" :class="receiptForm.statusBayar === 'hutang' ? 'bg-warn text-white' : 'text-muted'">Tempo</button>
-              </div>
-            </div>
+          <div>
+            <label class="label">Nama Supplier / PBF</label>
+            <input v-model="receiptForm.supplier" class="field text-xs" placeholder="mis. PBF Kimia Farma / Sales Dodo" />
           </div>
 
           <div>
@@ -414,14 +381,9 @@ function confirmLedgerReverse(reason) {
                   <td class="td text-right font-mono text-xs font-semibold tabular-nums whitespace-nowrap">{{ formatRp(rc.totalBeli) }}</td>
                   <td class="td font-mono text-[10px] font-semibold uppercase whitespace-nowrap">
                     <span v-if="rc.status === 'reversed'" class="text-danger">BATAL</span>
-                    <template v-else-if="rc.statusBayar === 'hutang' || rc.statusBayar === 'cicil'">
-                      <span class="text-warn">{{ rc.statusBayar === 'cicil' ? 'CICIL' : 'TEMPO' }}</span>
-                      <div class="text-[10px] text-danger font-normal normal-case tabular-nums">Sisa {{ formatRp(store.getRemainingSupplierDebt(rc)) }}</div>
-                    </template>
-                    <span v-else class="text-apotek">LUNAS</span>
+                    <span v-else class="text-apotek">TERCATAT</span>
                   </td>
                   <td class="td text-right whitespace-nowrap space-x-1">
-                    <button v-if="rc.status === 'active' && store.getRemainingSupplierDebt(rc) > 0" @click="openPaySupplier(rc)" class="btn-primary py-0.5 px-2 text-[11px]">Bayar</button>
                     <button @click="detailReceipt = rc" class="btn-ghost py-0.5 px-2 text-[11px]">Detail</button>
                     <button v-if="rc.status === 'active'" @click="revReceiptTarget = rc" class="btn-danger py-0.5 px-2 text-[11px]">Hapus</button>
                   </td>
@@ -433,7 +395,7 @@ function confirmLedgerReverse(reason) {
       </div>
     </template>
 
-    <!-- SUB-TAB 3: PRESET RACIKAN & KOMPONEN -->
+    <!-- SUB-TAB 3: RESEP / RACIKAN (NAMA & HARGA SAJA) -->
     <template v-else-if="activeTab === 'racikan'">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         <div v-for="t in filteredPresets" :key="t.id" class="panel p-3.5 flex flex-col justify-between gap-3" :class="t.aktif === false ? 'opacity-60 bg-paper' : ''">
@@ -444,23 +406,18 @@ function confirmLedgerReverse(reason) {
                 <div class="font-mono text-xs font-semibold text-apotek tabular-nums">{{ formatRp(t.hargaDefault) }} / paket</div>
               </div>
               <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-[4px] border shrink-0" :class="t.aktif === false ? 'bg-paper text-muted border-line' : 'bg-racik-soft text-racik border-racik/30'">
-                {{ t.aktif === false ? 'ARSIP' : `${t.komponen.length} BAHAN` }}
+                {{ t.aktif === false ? 'TERHAPUS' : 'RESEP' }}
               </span>
             </div>
-
-            <div class="bg-paper/70 border border-line rounded-[4px] p-2 space-y-1">
-              <div class="font-mono text-[10px] text-muted uppercase">Komponen Potong Stok:</div>
-              <div v-for="k in t.komponen" :key="k.productId" class="flex items-center justify-between text-xs font-mono">
-                <span class="truncate">{{ getProdName(k.productId) }}</span>
-                <span class="font-semibold text-danger shrink-0 ml-2">−{{ k.qty }}</span>
-              </div>
-            </div>
+            <p class="text-[11px] text-muted">
+              Hanya nama &amp; harga — tidak terkait stok daftar obat.
+            </p>
           </div>
 
           <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-line/70">
             <template v-if="t.aktif !== false">
               <button @click="openEditPreset(t)" class="btn-ghost py-1 px-2.5 text-[11px]">Edit</button>
-              <button @click="store.archiveRacikanTemplate(t.id)" class="btn-danger py-1 px-2.5 text-[11px]">Arsipkan</button>
+              <button @click="store.archiveRacikanTemplate(t.id)" class="btn-danger py-1 px-2.5 text-[11px]">Hapus</button>
             </template>
             <button v-else @click="store.restoreRacikanTemplate(t.id)" class="btn-primary py-1 px-2.5 text-[11px]">Pulihkan</button>
           </div>
@@ -606,13 +563,13 @@ function confirmLedgerReverse(reason) {
       </div>
     </div>
 
-    <!-- Add / Edit Racikan Preset Modal -->
+    <!-- Add / Edit Resep Modal -->
     <div v-if="presetModal" class="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4" @click.self="presetModal = null">
-      <div class="panel max-w-md w-full p-4 space-y-3 max-h-[85vh] overflow-y-auto">
-        <h3 class="text-sm font-bold">{{ presetModal.isEdit ? 'Edit Preset Racikan' : 'Tambah Preset Racikan Baru' }}</h3>
+      <div class="panel max-w-md w-full p-4 space-y-3">
+        <h3 class="text-sm font-bold">{{ presetModal.isEdit ? 'Edit Resep / Racikan' : 'Tambah Resep / Racikan Baru' }}</h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div class="sm:col-span-2">
-            <label class="label">Nama Preset</label>
+            <label class="label">Nama Resep</label>
             <input v-model="presetModal.nama" class="field text-xs" placeholder="mis. R Batuk Anak" />
           </div>
           <div>
@@ -620,25 +577,13 @@ function confirmLedgerReverse(reason) {
             <input v-model.number="presetModal.hargaDefault" type="number" min="0" step="500" class="field font-mono text-xs" />
           </div>
         </div>
-
-        <div class="border border-line rounded-[4px] bg-paper/60 p-2.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="label mb-0">Komponen Bahan Obat</span>
-            <button @click="presetModal.komponen.push({ productId: '', qty: 1 })" class="text-xs font-semibold text-apotek hover:underline">+ Bahan</button>
-          </div>
-          <div v-for="(k, idx) in presetModal.komponen" :key="idx" class="flex items-center gap-2">
-            <select v-model="k.productId" class="field flex-1 min-w-0 text-xs py-1.5">
-              <option value="" disabled>Pilih obat...</option>
-              <option v-for="p in store.activeProducts" :key="p.id" :value="p.id">{{ p.kode }} — {{ p.nama }}</option>
-            </select>
-            <input v-model.number="k.qty" type="number" min="1" class="field w-16 shrink-0 text-xs text-center font-mono py-1.5" />
-            <button @click="presetModal.komponen.splice(idx, 1)" class="btn-ghost px-2.5 py-1.5 text-xs shrink-0">×</button>
-          </div>
-        </div>
+        <p class="text-[11px] text-muted">
+          Resep hanya menyimpan nama &amp; harga dan tidak memotong stok daftar obat.
+        </p>
 
         <div class="flex justify-end gap-2">
           <button @click="presetModal = null" class="btn-ghost">Batal</button>
-          <button @click="savePreset" class="btn-primary">Simpan Preset</button>
+          <button @click="savePreset" class="btn-primary">Simpan Resep</button>
         </div>
       </div>
     </div>
@@ -726,22 +671,5 @@ function confirmLedgerReverse(reason) {
       @close="revReceiptTarget = null"
       @confirm="confirmReceiptReverse"
     />
-    <!-- Pay Supplier Debt Modal -->
-    <div v-if="paySupTarget" class="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4" @click.self="paySupTarget = null">
-      <div class="panel max-w-sm w-full p-4 space-y-3">
-        <div>
-          <h3 class="text-sm font-bold">Bayar / Lunasi Hutang Supplier</h3>
-          <div class="font-mono text-xs text-muted">{{ paySupTarget.noNota }} · {{ paySupTarget.supplier }}</div>
-          <div class="font-mono text-xs text-danger font-semibold mt-0.5">Sisa: {{ formatRp(store.getRemainingSupplierDebt(paySupTarget)) }}</div>
-        </div>
-        <div><label class="label">Nominal Bayar (Rp)</label><input v-model.number="paySupForm.nominal" type="number" min="1" :max="store.getRemainingSupplierDebt(paySupTarget)" step="1000" class="field font-mono" /></div>
-        <div><label class="label">Catatan</label><input v-model="paySupForm.catatan" class="field text-xs" placeholder="Pelunasan / cicilan..." /></div>
-        <p class="text-[11px] text-muted">Pembayaran otomatis tercatat sebagai Pengeluaran kategori Belanja Sales.</p>
-        <div class="flex justify-end gap-2">
-          <button @click="paySupTarget = null" class="btn-ghost">Batal</button>
-          <button @click="confirmPaySupplier" class="btn-primary">Simpan</button>
-        </div>
-      </div>
-    </div>
   </div>
 </template>

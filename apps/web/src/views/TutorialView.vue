@@ -87,17 +87,17 @@ const episodes = [
     code: 'EP 05 / 05',
     durationSec: 30.8,
     duration: '30.8s',
-    title: 'CRUD Obat, Preset Racikan, Diskon & Piutang',
-    subtitle: 'Kelola obat & preset racikan (edit/arsip), kasih diskon Rp/%, dan catat transaksi terhutang + pelunasan.',
+    title: 'CRUD Obat, Resep & Diskon',
+    subtitle: 'Kelola obat & resep (edit/hapus soft) dan kasih diskon Rp/% langsung di kasir.',
     videoSrc: videoUrl('ep05-crud-diskon-hutang.mp4'),
     fileName: 'ep05-crud-diskon-hutang.mp4',
     targetRoute: '/stok?tab=racikan',
-    targetLabel: 'Kelola Preset',
+    targetLabel: 'Kelola Resep',
     moduleLabel: 'StokView & KasirView',
     highlights: [
-      'Buka Stok → Preset Racikan untuk tambah/edit/arsip racikan beserta bahan potong stoknya.',
-      'Di Kasir, aktifkan Diskon (Rp / %) atau pilih metode Terhutang lengkap dengan nama pelanggan.',
-      'Catat cicilan atau pelunasan piutang — kas masuk otomatis bertambah dan tercatat di Audit Log.'
+      'Buka Stok → Resep / Racikan untuk tambah/edit/hapus (soft delete) resep (nama & harga saja).',
+      'Di Kasir, pilih resep 1 klik langsung masuk keranjang — tidak perlu ketik ulang.',
+      'Aktifkan Diskon (Rp / %) langsung di keranjang — harga master tetap terjaga.'
     ]
   }
 ]
@@ -129,7 +129,7 @@ function selectEpisode(id) {
           Panduan Video Operasional Aplikasi Apotek
         </h2>
         <p class="text-xs text-muted mt-0.5">
-          {{ episodes.length }} video singkat untuk onboarding kasir dan owner — mencakup kasir racikan, reverse audit, riwayat harga, tutup kas, serta CRUD preset, diskon &amp; piutang.
+          {{ episodes.length }} video singkat untuk onboarding kasir dan owner — mencakup kasir resep, reverse audit, riwayat harga, tutup kas, serta CRUD preset &amp; diskon.
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0">

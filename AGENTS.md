@@ -9,10 +9,10 @@ Single source of truth for agents working in the `apotek-ica` monorepo. Keep edi
 - `references/` — Original WhatsApp export, Excel workbooks, and screenshots (`22 Des 2026`). Never alter raw reference files.
 
 ## Domain Invariants (Hard Rules)
-- **Append-only ledger**: Sales & racikan deduct component stocks immediately via `stock_ledger`. Corrections or edits MUST create compensating reversal entries — never hard-delete sales, expenses, or ledger rows.
-- **Soft-delete master data**: Products, racikan presets, and actors use `aktif: false` (archive) instead of hard deletion so historical invoices and audit logs remain intact.
+- **Append-only ledger**: Product sales deduct stock immediately via `stock_ledger`. Resep / racikan items only store `nama` and `harga` and are decoupled from product inventory. Corrections or edits MUST create compensating reversal entries — never hard-delete sales, expenses, or ledger rows.
+- **Soft-delete master data**: Products, resep presets, and actors use `aktif: false` (presented as "Hapus" with "Pulihkan" in UI) instead of hard deletion so historical invoices and audit logs remain intact.
 - **Price & discount snapshots**: Editing master `harga_jual` writes to `price_history`. Past `sale_items` keep their original price snapshot; transaction discounts (`diskon_tipe`, `diskon_nilai`, `diskon_nominal`) live on `sales` without mutating master prices.
-- **Receivables (Piutang / Terhutang)**: `metode = 'hutang'` deducts stock immediately, tracks `pelanggan_nama`, `jatuh_tempo`, and append-only `sale_payments` installments; cash/transfer totals count actual received payments.
+- **Payment methods**: Sales support `cash` and `transfer` only (no piutang / kasbon or supplier debt tracking).
 - **Expense format**: Preserve familiar Excel categories (`Investor`, `Belanja Uang Icha`, `Sales ...`, `Bensin ...`, `Makan ...`).
 
 ## Design & Media Rules (`anti-slop`)
@@ -30,5 +30,5 @@ Single source of truth for agents working in the `apotek-ica` monorepo. Keep edi
 ## v3 Invariants — FEFO Expired Date & Supplier Receiving
 - **Single source of truth for batches**: Never introduce a separate mutable batch stock table. Always derive batch stock from `stockLedger` grouped by `(productId, expiredDate)`.
 - **Exact-batch reversal**: `reverseSale`, `reverseReceipt`, and `reverseLedgerEntry` must copy `orig.expiredDate` to the compensating ledger row so stock returns to the exact expired batch.
-- **No expired sales**: `KasirView` blocks saving if any cart item or racikan component selects an `expired` batch (`daysLeft <= 0` relative to `activeDate`).
-- **Simple supplier receiving**: Keep `receiveStock` minimal (`tanggal`, `noNota`, `supplier`, `statusBayar`, `catatan`, `items[{ productId, qty, expiredDate, hargaBeli }]`) — avoid BPOM/SIPNAP/quarantine bloat unless explicitly requested.
+- **No expired sales**: `KasirView` blocks saving if any product cart item selects an `expired` batch (`daysLeft <= 0` relative to `activeDate`).
+- **Simple supplier receiving**: Keep `receiveStock` minimal (`tanggal`, `noNota`, `supplier`, `catatan`, `items[{ productId, qty, expiredDate, hargaBeli }]`) — avoid BPOM/SIPNAP/quarantine/debt bloat unless explicitly requested.

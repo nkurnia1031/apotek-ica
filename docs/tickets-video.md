@@ -1,36 +1,35 @@
-# Tickets: Seri Video Demo HyperFrames Apotek Ica
+# Tickets: Seri Video Explainer Responsif v2 (Desktop 16:9 & Mobile 9:16)
 
-## VID-01 — Setup Repo, Tokens & `AGENTS.md`
-- **Status**: Done
-- **Cakupan**: Struktur repo HyperFrames, `styles/tokens.css` (1:1 palette Vue 3 MVP + aksen `#D9480F`), `package.json` scripts, `.gitignore`, `AGENTS.md`.
-- **Done criteria**: Semua komposisi mengimpor `styles/tokens.css` dan mematuhi kontrak `AGENTS.md`.
+> **Spec**: [docs/spec-video.md](./spec-video.md)  
+> **Local Per-Ticket Tracker**: `.scratch/video-v2-responsive/issues/`  
+> **Status Frontier Awal**: Tiket `01` dan `02` siap dikerjakan paralel (`Blocked by: None`).
 
-## VID-02 — Produksi Audio VO Bahasa Indonesia (4 WAV)
-- **Status**: Done
-- **Cakupan**: Generate 4 file WAV (`24 kHz` mono, `id-ID`, suara `Puck`, tempo cepat Gen Z/Alpha): `ep01_kasir_racikan.wav` (`23.37s`), `ep02_reverse_audit.wav` (`21.73s`), `ep03_harga_histori.wav` (`23.50s`), `ep04_keluar_rekap.wav` (`24.60s`).
-- **Done criteria**: Semua WAV tersimpan di `assets/vo/` dan terhubung via `<audio>` di masing-masing komposisi.
+## Dependency Graph
 
-## VID-03 — Komposisi Ep 01: Kasir & Racikan Auto-Potong Stok
-- **Status**: Done
-- **File**: `compositions/ep01-kasir-racikan.html` (`24.0s`)
-- **Scene Beats**: Hook Excel ribet → Tap `R Demam` (5 bungkus, Rp245.000 Cash) → Panah vermilion ke `Simpan` → Whip-zoom ke panel potongan stok `GRATHEOS (-5)` & `DEXTEEM PLUS (-5)` → CTA Part 2.
+```text
+[01 VO & Word Timings] ──┐
+                         ├──▶ [03 EP 01] ──┐
+                         ├──▶ [04 EP 02] ──┤
+[02 Design & Motion Kit] ┼──▶ [05 EP 03] ──┼──▶ [08 TutorialView Responsif] ──┐
+                         ├──▶ [06 EP 04] ──┤                                   ├──▶ [09 CI Render & Audit Final]
+                         └──▶ [07 EP 05] ──┴───────────────────────────────────┘
+```
 
-## VID-04 — Komposisi Ep 02: Salah Input? Reverse + Log Permanen
-- **Status**: Done
-- **File**: `compositions/ep02-reverse-audit.html` (`22.5s`)
-- **Scene Beats**: Hook panik salah klik → Buka tab `Audit` → Highlight dashed `TRX-20261222-005` → Tap `Reverse` → Stok `GRATHEOS`/`DEXTEEM PLUS` balik + badge `REVERSED` & log append-only terkunci → CTA Part 3.
+## Daftar Tiket
 
-## VID-05 — Komposisi Ep 03: Ubah Harga Tetap & Histori
-- **Status**: Done
-- **File**: `compositions/ep03-harga-histori.html` (`24.2s`)
-- **Scene Beats**: Hook harga distributor naik → Tab `Stok` pilih `AMLODIPINE 10MG HJ` (`A0002`) → Edit harga Rp8.000 → Rp9.500 → Histori mencatat aktor (`Owner / Abi`), waktu, lama→baru → Highlight nota lama tetap Rp8.000 → CTA Part 4.
+| # | Tiket | Blocked By | Status | File Lokal |
+| --- | --- | --- | --- | --- |
+| 01 | Produksi VO Bahasa Indonesia & Word-Level Timings (EP 01–05) | None | `ready-for-agent` | [01-vo-audio-and-word-timings.md](../.scratch/video-v2-responsive/issues/01-vo-audio-and-word-timings.md) |
+| 02 | Dual-Viewport Design System & CapCut Motion Kit (Mobile 9:16 + Desktop 16:9) | None | `ready-for-agent` | [02-responsive-design-system-and-motion-kit.md](../.scratch/video-v2-responsive/issues/02-responsive-design-system-and-motion-kit.md) |
+| 03 | EP 01 — Kasir Cepat: Barang & Resep 1-Klik (Mobile + Desktop) | 01, 02 | `ready-for-agent` | [03-ep01-kasir-resep-1klik.md](../.scratch/video-v2-responsive/issues/03-ep01-kasir-resep-1klik.md) |
+| 04 | EP 02 — Salah Input? Edit & Hapus Aman + Audit Log (Mobile + Desktop) | 01, 02 | `ready-for-agent` | [04-ep02-edit-hapus-audit.md](../.scratch/video-v2-responsive/issues/04-ep02-edit-hapus-audit.md) |
+| 05 | EP 03 — Stok, Expired Date (FEFO) & Barang Masuk Supplier (Mobile + Desktop) | 01, 02 | `ready-for-agent` | [05-ep03-stok-fefo-harga.md](../.scratch/video-v2-responsive/issues/05-ep03-stok-fefo-harga.md) |
+| 06 | EP 04 — Pengeluaran, Rekap & Export Excel Rapi (Mobile + Desktop) | 01, 02 | `ready-for-agent` | [06-ep04-keluar-rekap-excel.md](../.scratch/video-v2-responsive/issues/06-ep04-keluar-rekap-excel.md) |
+| 07 | EP 05 — Kelola Master Data & Hapus Aman Soft Delete (Mobile + Desktop) | 01, 02 | `ready-for-agent` | [07-ep05-master-soft-delete.md](../.scratch/video-v2-responsive/issues/07-ep05-master-soft-delete.md) |
+| 08 | Halaman Tutorial Responsif (Auto-Detect Desktop 16:9 & Mobile 9:16) | 03–07 | `ready-for-agent` | [08-tutorial-view-responsive-player.md](../.scratch/video-v2-responsive/issues/08-tutorial-view-responsive-player.md) |
+| 09 | Pipeline CI Render 10 MP4, Cleanup Aset Lama & Audit Visual Final | 03–08 | `ready-for-agent` | [09-ci-render-release-and-visual-audit.md](../.scratch/video-v2-responsive/issues/09-ci-render-release-and-visual-audit.md) |
 
-## VID-06 — Komposisi Ep 04: Pengeluaran, Investor & Rekap Harian
-- **Status**: Done
-- **File**: `compositions/ep04-keluar-rekap.html` (`25.3s`)
-- **Scene Beats**: Hook jam tutup apotek → Tab `Keluar` (`Investor`, `Belanja Uang Icha`, `Sales Dodo`, `Bensin Belanja`, `Makan Ber2`) → Tap tab `Rekap` → Highlight Pemasukan Cash Rp3.178.000, Total Keluar Rp2.828.500, Bersih Rp349.500.
+---
 
-## VID-07 — Captions SRT, SFX Cues & Hub Preview
-- **Status**: Done
-- **File**: `assets/captions/ep01..ep04.srt`, `assets/sfx/sfx-cues.json`, `index.html`.
-- **Catatan Lanjut Lokal**: Jalankan `npm run preview` dan `npm run render:all` di komputer lokal (render MP4 membutuhkan Chrome headless & CLI HyperFrames).
+### Arsip v1 (Selesai Sebelum Revisi)
+Seri v1 (4–5 episode mobile `9:16` awal) sudah terarsip di riwayat git sebelum revisi v2 (Resep 1-klik tanpa bahan, soft-delete `Hapus/Pulihkan`, hapus Piutang/Hutang, Export Excel `.xlsx`, dan dual-viewport Desktop + Mobile).

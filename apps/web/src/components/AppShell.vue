@@ -75,10 +75,6 @@ function saveActor() {
             v-if="item.id === 'stok' && store.lowStockCount > 0"
             class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-[4px] bg-warn-soft text-warn border border-warn/30"
           >{{ store.lowStockCount }}</span>
-          <span
-            v-else-if="item.id === 'laporan' && store.unpaidSales.length > 0"
-            class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-[4px] bg-danger-soft text-danger border border-danger/30"
-          >{{ store.unpaidSales.length }}</span>
         </router-link>
       </nav>
 
@@ -214,11 +210,11 @@ function saveActor() {
             <div v-for="a in store.actors" :key="a.id" class="px-3 py-2 flex items-center justify-between gap-2" :class="a.aktif === false ? 'bg-paper/80 opacity-60' : ''">
               <div class="min-w-0">
                 <div class="text-xs font-semibold truncate" :class="a.aktif === false ? 'line-through' : ''">{{ a.nama }}</div>
-                <div class="font-mono text-[10px] text-muted uppercase">{{ a.peran }} · {{ a.aktif === false ? 'ARSIP' : 'AKTIF' }}</div>
+                <div class="font-mono text-[10px] text-muted uppercase">{{ a.peran }} · {{ a.aktif === false ? 'TERHAPUS' : 'AKTIF' }}</div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button v-if="a.aktif !== false" @click="editActor(a)" class="btn-ghost py-0.5 px-2 text-[11px]">Edit</button>
-                <button v-if="a.aktif !== false" @click="store.archiveActor(a.id)" class="btn-danger py-0.5 px-2 text-[11px]">Arsip</button>
+                <button v-if="a.aktif !== false" @click="store.archiveActor(a.id)" class="btn-danger py-0.5 px-2 text-[11px]">Hapus</button>
                 <button v-else @click="store.restoreActor(a.id)" class="btn-primary py-0.5 px-2 text-[11px]">Pulihkan</button>
               </div>
             </div>

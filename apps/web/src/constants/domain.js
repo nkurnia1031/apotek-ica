@@ -40,7 +40,7 @@ export function getExpiryStatus(expiredDate, refDate = '2026-12-22') {
 export function buildSaleLedgerEntries(sale, makeId) {
   const entries = []
   for (const item of sale.items) {
-    const isRacikan = item.tipe === 'racikan'
+    if (item.tipe === 'racikan' || !Array.isArray(item.komponen) || !item.komponen.length) continue
     for (const comp of item.komponen) {
       entries.push({
         id: makeId(),
@@ -48,13 +48,11 @@ export function buildSaleLedgerEntries(sale, makeId) {
         kodeProduk: comp.kodeProduk,
         namaProduk: comp.namaProduk,
         expiredDate: comp.expiredDate || '',
-        tipe: isRacikan ? LEDGER_TYPES.KELUAR_RACIKAN : LEDGER_TYPES.KELUAR_PRODUK,
+        tipe: LEDGER_TYPES.KELUAR_PRODUK,
         qtyDelta: -(comp.qty * item.qty),
         referensiTipe: 'sale',
         referensiId: sale.id,
-        labelSumber: isRacikan
-          ? `Racikan: ${item.nama} (${sale.id})`
-          : `Jual: ${item.nama} (${sale.id})`,
+        labelSumber: `Jual: ${item.nama} (${sale.id})`,
         dibuatOleh: sale.dibuatOleh,
         dibuatPada: sale.dibuatPada
       })

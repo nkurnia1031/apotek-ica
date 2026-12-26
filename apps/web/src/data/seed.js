@@ -45,14 +45,14 @@ export function createSeedState() {
   }
 
   const racikanTemplates = [
-    { id: 'rt1', nama: 'R Demam', hargaDefault: 49000, aktif: true, komponen: [{ productId: 'p9', qty: 1 }, { productId: 'p10', qty: 1 }] },
-    { id: 'rt2', nama: '1/2 R Demam', hargaDefault: 35000, aktif: true, komponen: [{ productId: 'p9', qty: 1 }] },
-    { id: 'rt3', nama: 'R Pegal', hargaDefault: 55000, aktif: true, komponen: [{ productId: 'p8', qty: 1 }, { productId: 'p9', qty: 1 }] },
-    { id: 'rt8', nama: '1/2 R Pegal', hargaDefault: 35000, aktif: true, komponen: [{ productId: 'p8', qty: 1 }] },
-    { id: 'rt4', nama: 'R AU', hargaDefault: 55000, aktif: true, komponen: [{ productId: 'p3', qty: 1 }, { productId: 'p10', qty: 1 }] },
-    { id: 'rt5', nama: 'R. Gatal', hargaDefault: 50000, aktif: true, komponen: [{ productId: 'p6', qty: 1 }, { productId: 'p10', qty: 1 }] },
-    { id: 'rt6', nama: 'R. Gigi', hargaDefault: 55000, aktif: true, komponen: [{ productId: 'p7', qty: 1 }, { productId: 'p9', qty: 1 }] },
-    { id: 'rt7', nama: 'Salep Racik', hargaDefault: 20000, aktif: true, komponen: [{ productId: 'p11', qty: 1 }] }
+    { id: 'rt1', nama: 'R Demam', hargaDefault: 49000, aktif: true },
+    { id: 'rt2', nama: '1/2 R Demam', hargaDefault: 35000, aktif: true },
+    { id: 'rt3', nama: 'R Pegal', hargaDefault: 55000, aktif: true },
+    { id: 'rt8', nama: '1/2 R Pegal', hargaDefault: 35000, aktif: true },
+    { id: 'rt4', nama: 'R AU', hargaDefault: 55000, aktif: true },
+    { id: 'rt5', nama: 'R. Gatal', hargaDefault: 50000, aktif: true },
+    { id: 'rt6', nama: 'R. Gigi', hargaDefault: 55000, aktif: true },
+    { id: 'rt7', nama: 'Salep Racik', hargaDefault: 20000, aktif: true }
   ]
 
   const stockLedger = products.map((p, i) => ({
@@ -77,7 +77,6 @@ export function createSeedState() {
       tanggal: '2026-12-22',
       noNota: 'FAK-KF-1222',
       supplier: 'PBF Kimia Farma',
-      statusBayar: 'lunas',
       catatan: 'Restock obat racikan demam',
       totalBeli: 290000,
       status: RECORD_STATUS.ACTIVE,
@@ -116,10 +115,7 @@ export function createSeedState() {
       dibuatOleh: 'ica', dibuatPada: '2026-12-22T08:15:00+07:00',
       items: [{
         id: 'IT-1', tipe: 'racikan', nama: 'R AU', racikanTemplateId: 'rt4', qty: 1, hargaSatuan: 55000, subtotal: 55000,
-        komponen: [
-          { productId: 'p3', kodeProduk: 'A0003', namaProduk: 'ALLOFAR 100MG', qty: 1, expiredDate: '2027-07-31' },
-          { productId: 'p10', kodeProduk: 'A0010', namaProduk: 'DEXTEEM PLUS', qty: 1, expiredDate: '2027-03-10' }
-        ]
+        komponen: []
       }]
     },
     {
@@ -135,10 +131,7 @@ export function createSeedState() {
       dibuatOleh: 'ica', dibuatPada: '2026-12-22T10:05:00+07:00',
       items: [{
         id: 'IT-3', tipe: 'racikan', nama: 'R Pegal', racikanTemplateId: 'rt3', qty: 1, hargaSatuan: 55000, subtotal: 55000,
-        komponen: [
-          { productId: 'p8', kodeProduk: 'A0008', namaProduk: 'WIROS', qty: 1, expiredDate: '2027-08-15' },
-          { productId: 'p9', kodeProduk: 'A0009', namaProduk: 'GRATHEOS', qty: 1, expiredDate: '2027-02-15' }
-        ]
+        komponen: []
       }]
     },
     {
@@ -154,10 +147,7 @@ export function createSeedState() {
       dibuatOleh: 'ica', dibuatPada: '2026-12-22T11:02:00+07:00',
       items: [{
         id: 'IT-5', tipe: 'racikan', nama: 'R Demam', racikanTemplateId: 'rt1', qty: 5, hargaSatuan: 49000, subtotal: 245000,
-        komponen: [
-          { productId: 'p9', kodeProduk: 'A0009', namaProduk: 'GRATHEOS', qty: 1, expiredDate: '2027-02-15' },
-          { productId: 'p10', kodeProduk: 'A0010', namaProduk: 'DEXTEEM PLUS', qty: 1, expiredDate: '2027-03-10' }
-        ]
+        komponen: []
       }]
     }
   ]

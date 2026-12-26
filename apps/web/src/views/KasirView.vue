@@ -4,25 +4,25 @@ import { useApotekStore } from '@/stores/apotek'
 import { formatRp, formatDateTime, uid } from '@/utils/format'
 import { getExpiryStatus } from '@/constants/domain'
 import ReverseModal from '@/components/ReverseModal.vue'
+import IconSvg from '@/components/IconSvg.vue'
 
 const store = useApotekStore()
 const mode = ref('produk')
 const search = ref('')
+const resepSearch = ref('')
+const showCustomResep = ref(false)
+const showDiskon = ref(false)
+const exportingExcel = ref(false)
+
 const cart = ref([])
 const paymentMethod = ref('cash')
 const diskonTipe = ref('rp')
 const diskonNilai = ref(0)
-const pelangganNama = ref('')
-const jatuhTempo = ref('')
-const dpNominal = ref(0)
-const dpMetode = ref('cash')
 const editSaleId = ref(null)
 
-const racikan = ref({ templateId: '', nama: '', hargaSatuan: 35000, qty: 1, komponen: [] })
+const customResep = ref({ nama: '', hargaSatuan: 35000, qty: 1, simpanPreset: true })
 const detailSale = ref(null)
 const reverseTarget = ref(null)
-const payTarget = ref(null)
-const payForm = ref({ nominal: 0, metode: 'cash', catatan: '' })
 const showLowStockConfirm = ref(false)
 
 const filteredProducts = computed(() => {
@@ -30,6 +30,13 @@ const filteredProducts = computed(() => {
   return q
     ? store.activeProducts.filter(p => p.nama.toLowerCase().includes(q) || p.kode.toLowerCase().includes(q))
     : store.activeProducts
+})
+
+const filteredResep = computed(() => {
+  const q = resepSearch.value.trim().toLowerCase()
+  return q
+    ? store.activeRacikanTemplates.filter(t => t.nama.toLowerCase().includes(q))
+    : store.activeRacikanTemplates
 })
 
 const cartSubtotal = computed(() => cart.value.reduce((s, it) => s + it.hargaSatuan * it.qty, 0))
@@ -45,14 +52,16 @@ const cartTotal = computed(() => Math.max(0, cartSubtotal.value - diskonNominal.
 const stockWarnings = computed(() => {
   const need = {}
   for (const it of cart.value) {
-    for (const c of it.komponen) need[c.productId] = (need[c.productId] || 0) + c.qty * it.qty
+    if (it.tipe === 'racikan') continue
+    for (const c of (it.komponen || [])) need[c.productId] = (need[c.productId] || 0) + c.qty * it.qty
   }
   const returned = {}
   if (editSaleId.value) {
     const origSale = store.sales.find(s => s.id === editSaleId.value && s.status === 'active')
     if (origSale) {
       for (const it of origSale.items) {
-        for (const c of it.komponen) returned[c.productId] = (returned[c.productId] || 0) + c.qty * it.qty
+        if (it.tipe === 'racikan') continue
+        for (const c of (it.komponen || [])) returned[c.productId] = (returned[c.productId] || 0) + c.qty * it.qty
       }
     }
   }
@@ -68,7 +77,8 @@ const stockWarnings = computed(() => {
 const expiredWarnings = computed(() => {
   const list = []
   for (const it of cart.value) {
-    for (const c of it.komponen) {
+    if (it.tipe === 'racikan') continue
+    for (const c of (it.komponen || [])) {
       if (!c.expiredDate) continue
       const st = getExpiryStatus(c.expiredDate, store.activeDate)
       if (st.status === 'expired') {
@@ -87,47 +97,66 @@ function addProduct(p) {
     key: uid('C'), tipe: 'produk', productId: p.id, nama: p.nama, qty: 1, hargaSatuan: p.hargaJual,
     komponen: [{ productId: p.id, kodeProduk: p.kode, namaProduk: p.nama, qty: 1, expiredDate: defaultEd }]
   })
-  store.notify(`${p.kode} +1`)
+  store.notify(`${p.nama} +1`)
 }
 
-function applyTemplate(t) {
-  racikan.value = {
-    templateId: t.id, nama: t.nama, hargaSatuan: t.hargaDefault, qty: 1,
-    komponen: t.komponen.map(k => ({
-      productId: k.productId,
-      qty: k.qty,
-      expiredDate: store.getDefaultFefoDate(k.productId)
-    }))
+function addRacikanPreset(t) {
+  const ex = cart.value.find(c => c.tipe === 'racikan' && c.racikanTemplateId === t.id && c.hargaSatuan === t.hargaDefault)
+  if (ex) {
+    ex.qty += 1
+  } else {
+    cart.value.push({
+      key: uid('R'),
+      tipe: 'racikan',
+      racikanTemplateId: t.id,
+      nama: t.nama,
+      qty: 1,
+      hargaSatuan: t.hargaDefault,
+      komponen: []
+    })
   }
+  store.notify(`${t.nama} +1`)
 }
 
-function onRacikanCompChange(c) {
-  c.expiredDate = store.getDefaultFefoDate(c.productId)
-}
-
-function addRacikan() {
-  const r = racikan.value
-  if (!r.nama.trim()) return store.notify('Isi nama racikan', 'error')
+function addCustomResep() {
+  const r = customResep.value
+  const nama = r.nama.trim()
+  if (!nama) return store.notify('Isi nama resep / racikan', 'error')
   if (!r.hargaSatuan || r.hargaSatuan <= 0) return store.notify('Harga harus > 0', 'error')
-  const valid = r.komponen.filter(k => k.productId && k.qty >= 1)
-  if (!valid.length) return store.notify('Pilih min. 1 bahan', 'error')
+
+  let templateId
+  if (r.simpanPreset) {
+    const existing = store.racikanTemplates.find(t => t.aktif !== false && t.nama.toLowerCase() === nama.toLowerCase())
+    if (existing) {
+      templateId = existing.id
+    } else {
+      const created = store.addRacikanTemplate({ nama, hargaDefault: Number(r.hargaSatuan) })
+      templateId = created?.id
+    }
+  }
+
   cart.value.push({
-    key: uid('R'), tipe: 'racikan', racikanTemplateId: r.templateId || undefined,
-    nama: r.nama.trim(), qty: Math.max(1, Number(r.qty) || 1), hargaSatuan: Number(r.hargaSatuan),
-    komponen: valid.map(k => {
-      const p = store.products.find(x => x.id === k.productId)
-      if (!p) return null
-      return {
-        productId: p.id,
-        kodeProduk: p.kode,
-        namaProduk: p.nama,
-        qty: Number(k.qty),
-        expiredDate: k.expiredDate || store.getDefaultFefoDate(p.id) || ''
-      }
-    }).filter(Boolean)
+    key: uid('R'),
+    tipe: 'racikan',
+    racikanTemplateId: templateId,
+    nama,
+    qty: Math.max(1, Number(r.qty) || 1),
+    hargaSatuan: Number(r.hargaSatuan),
+    komponen: []
   })
-  store.notify(`Racikan ${r.nama.trim()} ditambah`)
-  racikan.value = { templateId: '', nama: '', hargaSatuan: 35000, qty: 1, komponen: [] }
+  store.notify(`Resep ${nama} masuk keranjang`)
+  customResep.value = { nama: '', hargaSatuan: 35000, qty: 1, simpanPreset: true }
+  showCustomResep.value = false
+}
+
+function needsBatchPicker(it) {
+  if (it.tipe !== 'produk') return false
+  const batches = store.getProductBatches(it.productId)
+  if (batches.length > 1) return true
+  const ed = it.komponen?.[0]?.expiredDate
+  if (!ed) return false
+  const st = getExpiryStatus(ed, store.activeDate)
+  return st.status === 'expired' || st.status === 'near'
 }
 
 function stepQty(idx, delta) {
@@ -140,11 +169,14 @@ function resetCart() {
   editSaleId.value = null
   diskonTipe.value = 'rp'
   diskonNilai.value = 0
+  showDiskon.value = false
   paymentMethod.value = 'cash'
-  pelangganNama.value = ''
-  jatuhTempo.value = ''
-  dpNominal.value = 0
-  dpMetode.value = 'cash'
+}
+
+function clearDiskon() {
+  diskonNilai.value = 0
+  diskonTipe.value = 'rp'
+  showDiskon.value = false
 }
 
 function startEditSale(sale) {
@@ -158,19 +190,13 @@ function startEditSale(sale) {
     nama: it.nama,
     qty: it.qty,
     hargaSatuan: it.hargaSatuan,
-    komponen: it.komponen.map(c => ({ ...c, expiredDate: c.expiredDate || '' }))
+    komponen: it.tipe === 'racikan' ? [] : (it.komponen || []).map(c => ({ ...c, expiredDate: c.expiredDate || '' }))
   }))
-  paymentMethod.value = sale.metode
+  paymentMethod.value = sale.metode === 'transfer' ? 'transfer' : 'cash'
   diskonTipe.value = sale.diskonTipe || 'rp'
   diskonNilai.value = sale.diskonNilai || 0
-  pelangganNama.value = sale.pelangganNama || ''
-  jatuhTempo.value = sale.jatuhTempo || ''
-  dpNominal.value = 0
-  if (sale.metode === 'hutang' && (sale.terbayar || 0) > 0) {
-    store.notify(`Perhatian: ${sale.id} sudah dibayar ${formatRp(sale.terbayar)}. Pembayaran lama akan dibatalkan — isi ulang DP bila perlu.`, 'error')
-  } else {
-    store.notify(`Mode edit ${sale.id}. Nota lama otomatis di-reverse saat simpan.`)
-  }
+  showDiskon.value = (sale.diskonNilai || 0) > 0
+  store.notify(`Mode edit ${sale.id}. Nota lama otomatis di-reverse saat simpan.`)
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
@@ -180,11 +206,7 @@ function commitSale() {
   }
   store.createSale(cart.value, paymentMethod.value, {
     diskonTipe: diskonTipe.value,
-    diskonNilai: diskonNilai.value,
-    pelangganNama: pelangganNama.value,
-    jatuhTempo: jatuhTempo.value,
-    dpNominal: dpNominal.value,
-    dpMetode: dpMetode.value
+    diskonNilai: diskonNilai.value
   })
   resetCart()
   showLowStockConfirm.value = false
@@ -192,15 +214,12 @@ function commitSale() {
 
 function saveSale() {
   if (!cart.value.length) return
-  if (paymentMethod.value === 'hutang' && !pelangganNama.value.trim()) {
-    return store.notify('Nama pelanggan wajib untuk transaksi terhutang', 'error')
-  }
   if (expiredWarnings.value.length) {
     return store.notify('Ada obat dengan batch EXPIRED. Pilih batch ED lain dulu.', 'error')
   }
   if (stockWarnings.value.length) {
     if (store.blockOnLowStock) {
-      return store.notify('Diblokir: stok kurang. Matikan toggle blokir jika ingin lanjut.', 'error')
+      return store.notify('Diblokir: stok kurang. Matikan opsi blokir jika ingin lanjut.', 'error')
     }
     showLowStockConfirm.value = true
     return
@@ -219,25 +238,30 @@ function confirmReverse(reason) {
   reverseTarget.value = null
 }
 
-function openPayModal(sale) {
-  detailSale.value = null
-  payTarget.value = sale
-  payForm.value = { nominal: store.getRemainingDebt(sale), metode: 'cash', catatan: '' }
-}
-
-function confirmPayDebt() {
-  if (!payForm.value.nominal || Number(payForm.value.nominal) <= 0) {
-    return store.notify('Nominal bayar harus > 0', 'error')
+async function handleExportSalesExcel() {
+  if (exportingExcel.value) return
+  exportingExcel.value = true
+  try {
+    const { exportSalesExcel } = await import('@/utils/exportExcel')
+    await exportSalesExcel({
+      date: store.activeDate,
+      sales: store.dailySales,
+      summary: store.dailySummary,
+      getActorName: store.getActorName
+    })
+    store.notify(`Excel penjualan ${store.activeDate} diunduh.`)
+  } catch (err) {
+    store.notify(`Gagal export Excel: ${err?.message || 'error'}`, 'error')
+  } finally {
+    exportingExcel.value = false
   }
-  store.payDebt(payTarget.value.id, payForm.value)
-  payTarget.value = null
 }
 </script>
 
 <template>
   <div class="space-y-4">
-    <!-- Flat Hairline Ledger Strip -->
-    <div class="panel grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 divide-x divide-line overflow-hidden">
+    <!-- Compact 3-Cell Daily Strip -->
+    <div class="panel grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-line overflow-hidden">
       <div class="p-3">
         <div class="label">Masuk Hari Ini</div>
         <div class="font-mono font-semibold text-sm sm:text-base tabular-nums">{{ formatRp(store.dailySummary.totalPemasukan) }}</div>
@@ -250,154 +274,163 @@ function confirmPayDebt() {
         <div class="label">Transfer</div>
         <div class="font-mono font-semibold text-sm sm:text-base tabular-nums text-transfer">{{ formatRp(store.dailySummary.totalTransfer) }}</div>
       </div>
-      <div class="p-3">
-        <div class="label">Piutang Aktif</div>
-        <div class="font-mono font-semibold text-sm sm:text-base tabular-nums text-warn">{{ formatRp(store.totalUnpaidAll) }}</div>
-      </div>
-      <div class="col-span-2 lg:col-span-1 p-3">
-        <div class="label">Nota Aktif · Diskon</div>
-        <div class="font-mono font-semibold text-sm sm:text-base tabular-nums">
-          {{ store.dailySummary.activeSalesCount }}
-          <span v-if="store.dailySummary.totalDiskon > 0" class="text-xs text-muted font-normal"> · −{{ formatRp(store.dailySummary.totalDiskon) }}</span>
-        </div>
-      </div>
     </div>
 
     <!-- Main POS Split -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <!-- Left: Catalog / Racikan -->
+      <!-- Left: Barang / Resep Picker -->
       <div class="lg:col-span-7 panel overflow-hidden">
         <div class="px-3 py-2.5 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-paper/50">
           <div class="inline-flex border border-line rounded-[4px] overflow-hidden bg-white self-start">
-            <button @click="mode = 'produk'" class="px-3 py-1.5 text-xs font-semibold" :class="mode === 'produk' ? 'bg-ink text-paper' : 'text-muted hover:text-ink'">Barang</button>
-            <button @click="mode = 'racikan'" class="px-3 py-1.5 text-xs font-semibold border-l border-line" :class="mode === 'racikan' ? 'bg-racik text-white' : 'text-muted hover:text-ink'">Racikan</button>
+            <button @click="mode = 'produk'" class="px-3.5 py-1.5 text-xs font-semibold" :class="mode === 'produk' ? 'bg-ink text-paper' : 'text-muted hover:text-ink'">Barang</button>
+            <button @click="mode = 'racikan'" class="px-3.5 py-1.5 text-xs font-semibold border-l border-line" :class="mode === 'racikan' ? 'bg-racik text-white' : 'text-muted hover:text-ink'">Resep / Racikan</button>
           </div>
-          <input v-if="mode === 'produk'" v-model="search" type="text" placeholder="Cari obat / kode..." class="field sm:w-56 py-1.5 text-xs" />
-          <router-link v-else to="/stok?tab=racikan" class="btn-ghost py-1 px-2.5 text-[11px] self-start sm:self-auto">+ Kelola Preset</router-link>
+          <input
+            v-if="mode === 'produk'"
+            v-model="search"
+            type="text"
+            placeholder="Cari obat / kode..."
+            class="field sm:w-56 py-1.5 text-xs"
+          />
+          <div v-else class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+            <input
+              v-model="resepSearch"
+              type="text"
+              placeholder="Cari resep..."
+              class="field flex-1 sm:w-44 py-1.5 text-xs"
+            />
+            <button
+              @click="showCustomResep = !showCustomResep"
+              class="btn-ghost py-1.5 px-2.5 text-xs shrink-0"
+              :class="showCustomResep ? 'border-racik text-racik bg-racik-soft/60' : ''"
+            >
+              {{ showCustomResep ? 'Tutup Form' : '+ Resep Lain' }}
+            </button>
+          </div>
         </div>
 
-        <div v-if="mode === 'produk'" class="max-h-[420px] overflow-y-auto divide-y divide-line/60">
-          <div v-if="!filteredProducts.length" class="py-8 text-center text-xs text-muted">Tidak ketemu.</div>
-          <div v-for="p in filteredProducts" :key="p.id" class="flex items-center justify-between gap-2 px-3 py-2.5 hover:bg-paper/60">
+        <!-- Barang List (1-click add) -->
+        <div v-if="mode === 'produk'" class="max-h-[430px] overflow-y-auto divide-y divide-line/60">
+          <div v-if="!filteredProducts.length" class="py-8 text-center text-xs text-muted">Obat tidak ditemukan.</div>
+          <div
+            v-for="p in filteredProducts"
+            :key="p.id"
+            @click="addProduct(p)"
+            class="flex items-center justify-between gap-2 px-3 py-2.5 hover:bg-paper/70 cursor-pointer transition-colors"
+          >
             <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="font-mono text-[11px] text-muted shrink-0">{{ p.kode }}</span>
-                <span class="text-sm font-medium truncate">{{ p.nama }}</span>
-              </div>
+              <div class="text-sm font-medium truncate">{{ p.nama }}</div>
               <div class="text-[11px] text-muted font-mono flex flex-wrap items-center gap-x-1.5">
-                <span>{{ p.sediaan }}/{{ p.satuan }}</span>
+                <span>{{ p.kode }}</span>
                 <span>·</span>
                 <span :class="store.getProductStock(p.id) <= 0 ? 'text-danger font-semibold' : store.getProductStock(p.id) <= p.stokMin ? 'text-warn font-semibold' : 'text-apotek'">
-                  STOK {{ store.getProductStock(p.id) }}
+                  Stok {{ store.getProductStock(p.id) }}
                 </span>
-                <template v-if="store.getNearestExpiry(p.id)">
+                <template v-if="store.getNearestExpiry(p.id) && store.getNearestExpiry(p.id).status !== 'ok'">
                   <span>·</span>
-                  <span
-                    :class="store.getNearestExpiry(p.id).status === 'expired' ? 'text-danger font-bold' : store.getNearestExpiry(p.id).status === 'near' ? 'text-warn font-semibold' : 'text-muted'"
-                  >ED {{ store.getNearestExpiry(p.id).expiredDate }}</span>
+                  <span :class="store.getNearestExpiry(p.id).status === 'expired' ? 'text-danger font-bold' : 'text-warn font-semibold'">
+                    ED {{ store.getNearestExpiry(p.id).expiredDate }}
+                  </span>
                 </template>
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span class="font-mono text-xs font-semibold tabular-nums">{{ formatRp(p.hargaJual) }}</span>
-              <button @click="addProduct(p)" class="btn-primary py-1.5 px-3">+</button>
+              <button type="button" @click.stop="addProduct(p)" class="btn-primary py-1.5 px-3">+</button>
             </div>
           </div>
         </div>
 
-        <!-- Racikan Form -->
-        <div v-else class="p-3 space-y-3">
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <div class="label mb-0">Preset Racikan</div>
-              <span class="font-mono text-[10px] text-muted">{{ store.activeRacikanTemplates.length }} aktif</span>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-              <button
-                v-for="t in store.activeRacikanTemplates"
-                :key="t.id"
-                @click="applyTemplate(t)"
-                class="text-left px-2.5 py-2 rounded-[4px] border text-xs transition-colors"
-                :class="racikan.templateId === t.id ? 'border-racik bg-racik-soft text-racik' : 'border-line bg-white hover:border-line-strong'"
-              >
-                <div class="font-semibold truncate">{{ t.nama }}</div>
-                <div class="font-mono text-[11px] tabular-nums">{{ formatRp(t.hargaDefault) }} · {{ t.komponen.length }} bahan</div>
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-line pt-3">
-            <div class="sm:col-span-2">
-              <label class="label">Nama Racikan</label>
-              <input v-model="racikan.nama" class="field text-xs" placeholder="mis. R Demam / 1/2 R Pegal" />
-            </div>
-            <div>
-              <label class="label">Harga / Paket</label>
-              <input v-model.number="racikan.hargaSatuan" type="number" min="0" step="500" class="field text-xs font-mono tabular-nums" />
-            </div>
-          </div>
-
-          <div class="flex items-end gap-3">
-            <div class="w-24">
-              <label class="label">Qty</label>
-              <input v-model.number="racikan.qty" type="number" min="1" class="field text-xs font-mono tabular-nums" />
-            </div>
-            <div class="text-xs font-mono pb-1.5">Subtotal: <strong>{{ formatRp((racikan.hargaSatuan || 0) * (racikan.qty || 0)) }}</strong></div>
-          </div>
-
-          <!-- Bahan Potong Stok + Batch ED (FEFO) -->
-          <div class="border border-line rounded-[4px] bg-paper/60 p-2.5 space-y-2">
+        <!-- Resep / Racikan List (1-click add — NO need to retype!) -->
+        <div v-else class="divide-y divide-line/60">
+          <!-- Collapsible Custom / New Resep Form -->
+          <div v-if="showCustomResep" class="p-3 bg-racik-soft/40 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="label mb-0">Bahan Potong Stok (FEFO)</span>
-              <button @click="racikan.komponen.push({ productId: '', qty: 1, expiredDate: '' })" class="text-xs font-semibold text-apotek hover:underline">+ Bahan</button>
+              <div class="text-xs font-bold text-racik">Tulis Resep Baru / Custom</div>
+              <router-link to="/stok?tab=racikan" class="text-[11px] text-muted hover:text-ink underline">Kelola semua resep</router-link>
             </div>
-            <div v-if="!racikan.komponen.length" class="text-xs text-muted">Pilih preset atau klik + Bahan.</div>
-            <div v-for="(c, i) in racikan.komponen" :key="i" class="border border-line/80 bg-white rounded-[4px] p-2 space-y-1.5">
-              <div class="flex items-center gap-2">
-                <select v-model="c.productId" @change="onRacikanCompChange(c)" class="field flex-1 min-w-0 text-xs py-1.5">
-                  <option value="" disabled>Pilih obat...</option>
-                  <option v-for="p in store.activeProducts" :key="p.id" :value="p.id">{{ p.kode }} — {{ p.nama }} (Stok {{ store.getProductStock(p.id) }})</option>
-                </select>
-                <input v-model.number="c.qty" type="number" min="1" class="field w-16 shrink-0 text-xs text-center font-mono py-1.5" aria-label="Qty bahan" />
-                <button @click="racikan.komponen.splice(i, 1)" class="btn-ghost px-2.5 py-1.5 text-xs shrink-0" aria-label="Hapus bahan">×</button>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <div class="sm:col-span-6">
+                <label class="label">Nama Resep</label>
+                <input v-model="customResep.nama" class="field text-xs" placeholder="mis. 1/2 Demam + Pegal" />
               </div>
-              <div v-if="c.productId" class="flex items-center gap-2">
-                <span class="font-mono text-[10px] text-muted uppercase shrink-0">Batch ED:</span>
-                <select v-model="c.expiredDate" class="field flex-1 min-w-0 text-[11px] font-mono py-1">
-                  <option v-for="b in store.getProductBatches(c.productId)" :key="b.expiredDate || 'none'" :value="b.expiredDate">
-                    {{ b.expiredDate || 'Tanpa ED' }} (sisa {{ b.qty }}){{ b.status === 'expired' ? ' [EXPIRED]' : b.status === 'near' ? ' [DEKAT ED]' : '' }}
-                  </option>
-                  <option v-if="!store.getProductBatches(c.productId).length" value="">Tanpa Batch ED</option>
-                </select>
+              <div class="sm:col-span-4">
+                <label class="label">Harga (Rp)</label>
+                <input v-model.number="customResep.hargaSatuan" type="number" min="0" step="500" class="field text-xs font-mono tabular-nums" />
               </div>
+              <div class="sm:col-span-2">
+                <label class="label">Qty</label>
+                <input v-model.number="customResep.qty" type="number" min="1" class="field text-xs font-mono tabular-nums" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-1.5 text-xs text-ink cursor-pointer">
+                <input v-model="customResep.simpanPreset" type="checkbox" />
+                Simpan ke daftar resep (biar nanti tinggal klik)
+              </label>
+              <button @click="addCustomResep" class="btn-primary py-1.5 px-3.5 text-xs">Tambah ke Keranjang</button>
             </div>
           </div>
 
-          <button @click="addRacikan" class="btn-primary w-full py-2.5">Tambah Racikan ke Keranjang</button>
+          <!-- Clear 1-line helper -->
+          <div class="px-3 py-2 bg-paper/40 flex items-center justify-between gap-2 text-[11px] text-muted">
+            <span>Klik resep di bawah untuk langsung masuk keranjang — tidak perlu ketik ulang.</span>
+            <router-link to="/stok?tab=racikan" class="font-semibold text-apotek hover:underline shrink-0">Kelola Daftar</router-link>
+          </div>
+
+          <!-- 1-click Resep Rows -->
+          <div class="max-h-[385px] overflow-y-auto divide-y divide-line/60">
+            <div v-if="!filteredResep.length" class="py-8 text-center text-xs text-muted">
+              Resep tidak ditemukan. Klik <strong>+ Resep Lain</strong> untuk membuat baru.
+            </div>
+            <div
+              v-for="t in filteredResep"
+              :key="t.id"
+              @click="addRacikanPreset(t)"
+              class="flex items-center justify-between gap-2 px-3 py-2.5 hover:bg-paper/70 cursor-pointer transition-colors"
+            >
+              <div class="min-w-0">
+                <div class="text-sm font-medium truncate">{{ t.nama }}</div>
+                <div class="text-[11px] text-muted font-mono">Resep siap pilih · tidak potong stok obat</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-mono text-xs font-semibold tabular-nums">{{ formatRp(t.hargaDefault) }}</span>
+                <button type="button" @click.stop="addRacikanPreset(t)" class="btn-primary py-1.5 px-3">+</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Right: Cart -->
+      <!-- Right: Clean Cart -->
       <div class="lg:col-span-5 panel overflow-hidden lg:sticky lg:top-[4.5rem]">
         <div class="px-3 py-2.5 border-b border-line flex items-center justify-between bg-paper/50">
-          <h2 class="text-xs font-bold uppercase tracking-wider">{{ editSaleId ? `Edit ${editSaleId}` : 'Keranjang' }}</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider">
+            {{ editSaleId ? `Edit ${editSaleId}` : 'Keranjang' }}
+            <span v-if="cart.length" class="font-mono text-muted font-normal">({{ cart.reduce((s, i) => s + i.qty, 0) }})</span>
+          </h2>
           <button v-if="cart.length || editSaleId" @click="resetCart" class="text-[11px] font-semibold text-danger hover:underline">{{ editSaleId ? 'Batal Edit' : 'Kosongkan' }}</button>
         </div>
 
         <div v-if="editSaleId" class="mx-3 mt-2.5 p-2 rounded-[4px] bg-warn-soft border border-warn/30 text-[11px] text-warn">
-          Mode edit: menyimpan akan otomatis menandai <strong>{{ editSaleId }}</strong> batal (reverse) dan membuat nota baru.
+          Mode edit: menyimpan akan otomatis membatalkan (reverse) <strong>{{ editSaleId }}</strong> dan membuat nota baru.
         </div>
 
-        <div v-if="!cart.length" class="p-6 text-center text-xs text-muted">Kosong. Pilih barang atau racikan.</div>
-        <div v-else class="divide-y divide-line/60 max-h-[280px] overflow-y-auto px-3">
+        <div v-if="!cart.length" class="p-8 text-center text-xs text-muted">
+          Belum ada item.<br />Klik <strong>Barang</strong> atau <strong>Resep</strong> di sebelah untuk menambahkan.
+        </div>
+        <div v-else class="divide-y divide-line/60 max-h-[290px] overflow-y-auto px-3">
           <div v-for="(it, idx) in cart" :key="it.key" class="py-2.5 space-y-1.5">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <span class="font-mono text-[10px] font-semibold px-1 py-0.5 rounded-[4px] shrink-0" :class="it.tipe === 'racikan' ? 'bg-racik-soft text-racik' : 'bg-paper text-muted'">{{ it.tipe === 'racikan' ? 'RCK' : 'SKU' }}</span>
+                  <span class="font-mono text-[10px] font-semibold px-1 py-0.5 rounded-[4px] shrink-0" :class="it.tipe === 'racikan' ? 'bg-racik-soft text-racik' : 'bg-paper text-muted'">{{ it.tipe === 'racikan' ? 'RSP' : 'SKU' }}</span>
                   <span class="text-xs font-semibold truncate">{{ it.nama }}</span>
                 </div>
-                <div class="font-mono text-[11px] text-muted tabular-nums">{{ formatRp(it.hargaSatuan) }} × {{ it.qty }}</div>
+                <div class="font-mono text-[11px] text-muted tabular-nums">
+                  {{ formatRp(it.hargaSatuan) }} × {{ it.qty }}
+                  <span v-if="it.tipe === 'produk' && it.komponen[0]?.expiredDate && !needsBatchPicker(it)" class="text-[10px] text-muted"> · ED {{ it.komponen[0].expiredDate }}</span>
+                </div>
               </div>
               <div class="text-right shrink-0">
                 <div class="font-mono text-xs font-bold tabular-nums">{{ formatRp(it.hargaSatuan * it.qty) }}</div>
@@ -405,23 +438,15 @@ function confirmPayDebt() {
               </div>
             </div>
 
-            <!-- Batch ED selector for SKU -->
-            <div v-if="it.tipe === 'produk'" class="flex items-center gap-1.5">
-              <span class="font-mono text-[10px] text-muted shrink-0">ED:</span>
+            <!-- Batch ED selector only shown when multiple batches or near/expired -->
+            <div v-if="needsBatchPicker(it)" class="flex items-center gap-1.5">
+              <span class="font-mono text-[10px] text-muted shrink-0">Batch ED:</span>
               <select v-model="it.komponen[0].expiredDate" class="field flex-1 min-w-0 py-0.5 px-1.5 text-[11px] font-mono">
                 <option v-for="b in store.getProductBatches(it.productId)" :key="b.expiredDate || 'none'" :value="b.expiredDate">
                   {{ b.expiredDate || 'Tanpa ED' }} (sisa {{ b.qty }}){{ b.status === 'expired' ? ' [EXPIRED]' : b.status === 'near' ? ' [DEKAT ED]' : '' }}
                 </option>
                 <option v-if="!store.getProductBatches(it.productId).length" value="">Tanpa Batch ED</option>
               </select>
-            </div>
-
-            <!-- Racikan components + ED -->
-            <div v-else class="pl-2 border-l-2 border-racik/40 text-[10px] font-mono text-muted space-y-0.5">
-              <div v-for="c in it.komponen" :key="c.productId + (c.expiredDate || '')">
-                −{{ c.qty * it.qty }} {{ c.namaProduk }}
-                <span v-if="c.expiredDate" class="text-ink">· ED {{ c.expiredDate }}</span>
-              </div>
             </div>
 
             <div class="flex items-center gap-1.5">
@@ -443,52 +468,28 @@ function confirmPayDebt() {
         </div>
 
         <div class="p-3 border-t border-line bg-paper/50 space-y-2.5 mt-2">
-          <!-- Diskon Controls -->
-          <div class="flex items-center gap-2">
+          <!-- 2-Way Payment Method (Cash / Transfer) -->
+          <div class="grid grid-cols-2 border border-line rounded-[4px] overflow-hidden bg-white">
+            <button @click="paymentMethod = 'cash'" class="py-2 text-xs font-semibold" :class="paymentMethod === 'cash' ? 'bg-apotek text-white' : 'text-muted'">Cash</button>
+            <button @click="paymentMethod = 'transfer'" class="py-2 text-xs font-semibold border-l border-line" :class="paymentMethod === 'transfer' ? 'bg-transfer text-white' : 'text-muted'">Transfer</button>
+          </div>
+
+          <!-- Collapsible Diskon -->
+          <div v-if="showDiskon" class="flex items-center gap-2">
             <span class="label mb-0 shrink-0">Diskon</span>
             <div class="inline-flex border border-line rounded-[4px] overflow-hidden bg-white shrink-0">
               <button @click="diskonTipe = 'rp'" class="px-2 py-1 text-[11px] font-mono font-semibold" :class="diskonTipe === 'rp' ? 'bg-ink text-paper' : 'text-muted'">Rp</button>
               <button @click="diskonTipe = 'pct'" class="px-2 py-1 text-[11px] font-mono font-semibold border-l border-line" :class="diskonTipe === 'pct' ? 'bg-ink text-paper' : 'text-muted'">%</button>
             </div>
             <input v-model.number="diskonNilai" type="number" min="0" :max="diskonTipe === 'pct' ? 100 : undefined" :step="diskonTipe === 'pct' ? 5 : 1000" class="field flex-1 min-w-0 py-1 text-xs font-mono text-right tabular-nums" placeholder="0" />
+            <button @click="clearDiskon" class="text-[11px] text-muted hover:text-danger px-1">×</button>
           </div>
-
-          <!-- 3-Way Payment Method -->
-          <div class="grid grid-cols-3 border border-line rounded-[4px] overflow-hidden bg-white">
-            <button @click="paymentMethod = 'cash'" class="py-1.5 text-xs font-semibold" :class="paymentMethod === 'cash' ? 'bg-apotek text-white' : 'text-muted'">Cash</button>
-            <button @click="paymentMethod = 'transfer'" class="py-1.5 text-xs font-semibold border-l border-line" :class="paymentMethod === 'transfer' ? 'bg-transfer text-white' : 'text-muted'">Transfer</button>
-            <button @click="paymentMethod = 'hutang'" class="py-1.5 text-xs font-semibold border-l border-line" :class="paymentMethod === 'hutang' ? 'bg-warn text-white' : 'text-muted'">Terhutang</button>
+          <div v-else class="flex justify-end">
+            <button @click="showDiskon = true" class="text-[11px] font-semibold text-muted hover:text-ink">+ Tambah Diskon</button>
           </div>
-
-          <!-- Hutang / Kasbon Fields -->
-          <div v-if="paymentMethod === 'hutang'" class="p-2.5 rounded-[4px] bg-warn-soft/70 border border-warn/30 space-y-2">
-            <div>
-              <label class="label text-warn">Nama Pelanggan (Wajib)</label>
-              <input v-model="pelangganNama" class="field text-xs py-1" placeholder="mis. Bu Siti / Pak RT" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="label text-warn">Jatuh Tempo</label>
-                <input v-model="jatuhTempo" type="date" class="field text-xs py-1 font-mono" />
-              </div>
-              <div>
-                <label class="label text-warn">DP Awal (Rp)</label>
-                <input v-model.number="dpNominal" type="number" min="0" step="1000" class="field text-xs py-1 font-mono" placeholder="0" />
-              </div>
-            </div>
-            <div v-if="dpNominal > 0" class="flex items-center gap-2 text-[11px]">
-              <span class="text-warn font-semibold">DP via:</span>
-              <button @click="dpMetode = 'cash'" class="px-2 py-0.5 rounded-[4px] border text-[11px]" :class="dpMetode === 'cash' ? 'bg-apotek text-white border-apotek' : 'bg-white border-line'">Cash</button>
-              <button @click="dpMetode = 'transfer'" class="px-2 py-0.5 rounded-[4px] border text-[11px]" :class="dpMetode === 'transfer' ? 'bg-transfer text-white border-transfer' : 'bg-white border-line'">Transfer</button>
-            </div>
-          </div>
-
-          <label class="inline-flex items-center gap-1.5 text-[11px] text-muted cursor-pointer">
-            <input v-model="store.blockOnLowStock" type="checkbox" /> Blokir simpan jika stok kurang
-          </label>
 
           <!-- Totals -->
-          <div class="space-y-1 pt-1 border-t border-line/70">
+          <div class="space-y-1 pt-1.5 border-t border-line/70">
             <div v-if="diskonNominal > 0" class="flex items-center justify-between text-xs font-mono text-muted">
               <span>Subtotal</span>
               <span class="tabular-nums">{{ formatRp(cartSubtotal) }}</span>
@@ -498,23 +499,33 @@ function confirmPayDebt() {
               <span class="tabular-nums">−{{ formatRp(diskonNominal) }}</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="label mb-0">{{ paymentMethod === 'hutang' ? 'Total Tagihan' : 'Total Bayar' }}</span>
+              <span class="label mb-0">Total Bayar</span>
               <span class="font-mono text-lg font-bold tabular-nums">{{ formatRp(cartTotal) }}</span>
             </div>
           </div>
 
           <button @click="saveSale" :disabled="!cart.length" class="btn-primary w-full py-2.5 text-xs">
-            {{ editSaleId ? 'Simpan Perubahan Nota' : paymentMethod === 'hutang' ? 'Simpan Piutang & Potong Stok' : 'Simpan & Potong Stok' }}
+            {{ editSaleId ? 'Simpan Perubahan Nota' : 'Simpan Transaksi' }}
           </button>
+
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-muted cursor-pointer">
+            <input v-model="store.blockOnLowStock" type="checkbox" /> Blokir simpan jika stok obat kurang
+          </label>
         </div>
       </div>
     </div>
 
     <!-- Daily Sales Table -->
     <div class="panel overflow-hidden">
-      <div class="px-3 py-2.5 border-b border-line bg-paper/50 flex items-center justify-between">
-        <h2 class="text-xs font-bold uppercase tracking-wider">Nota {{ store.activeDate }}</h2>
-        <span class="font-mono text-[11px] text-muted">{{ store.dailySales.length }} baris</span>
+      <div class="px-3 py-2.5 border-b border-line bg-paper/50 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider">Penjualan {{ store.activeDate }}</h2>
+          <span class="font-mono text-[11px] text-muted">({{ store.dailySales.length }} nota)</span>
+        </div>
+        <button @click="handleExportSalesExcel" :disabled="exportingExcel" class="btn-primary py-1.5 px-3 text-xs">
+          <IconSvg name="download" cls="w-3.5 h-3.5" />
+          {{ exportingExcel ? 'Menyiapkan...' : 'Export Excel (.xlsx)' }}
+        </button>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
@@ -522,7 +533,7 @@ function confirmPayDebt() {
             <tr>
               <th class="th">ID</th>
               <th class="th">Jam</th>
-              <th class="th">Item / Pelanggan</th>
+              <th class="th">Item / Resep</th>
               <th class="th">Bayar</th>
               <th class="th text-right">Total</th>
               <th class="th">Status</th>
@@ -531,7 +542,7 @@ function confirmPayDebt() {
           </thead>
           <tbody>
             <tr v-if="!store.dailySales.length">
-              <td colspan="7" class="td text-center text-muted text-xs py-6">Belum ada nota.</td>
+              <td colspan="7" class="td text-center text-muted text-xs py-6">Belum ada nota hari ini.</td>
             </tr>
             <tr v-for="s in store.dailySales" :key="s.id" :class="s.status === 'reversed' ? 'bg-danger-soft/50 text-muted' : 'hover:bg-paper/40'">
               <td class="td font-mono text-xs whitespace-nowrap">{{ s.id }}</td>
@@ -542,29 +553,24 @@ function confirmPayDebt() {
                     {{ it.nama }}<span v-if="it.qty > 1"> ({{ it.qty }})</span><span v-if="i < s.items.length - 1">, </span>
                   </span>
                 </div>
-                <div v-if="s.metode === 'hutang' || s.diskonNominal > 0" class="font-mono text-[10px] text-muted mt-0.5">
-                  <span v-if="s.pelangganNama" class="text-warn font-semibold">{{ s.pelangganNama }}</span>
-                  <span v-if="s.pelangganNama && s.diskonNominal > 0"> · </span>
-                  <span v-if="s.diskonNominal > 0">Disc −{{ formatRp(s.diskonNominal) }}</span>
+                <div v-if="s.diskonNominal > 0" class="font-mono text-[10px] text-muted mt-0.5">
+                  Disc −{{ formatRp(s.diskonNominal) }}
                 </div>
               </td>
               <td class="td whitespace-nowrap">
                 <span
                   class="font-mono text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded-[4px] border"
-                  :class="s.metode === 'cash' ? 'bg-apotek-soft text-apotek border-apotek/25' : s.metode === 'transfer' ? 'bg-transfer-soft text-transfer border-transfer/25' : 'bg-warn-soft text-warn border-warn/30'"
+                  :class="s.metode === 'cash' ? 'bg-apotek-soft text-apotek border-apotek/25' : 'bg-transfer-soft text-transfer border-transfer/25'"
                 >{{ s.metode }}</span>
               </td>
               <td class="td text-right font-mono text-xs font-semibold tabular-nums whitespace-nowrap" :class="s.status === 'reversed' ? 'line-through' : ''">
-                <div>{{ formatRp(s.total) }}</div>
-                <div v-if="s.metode === 'hutang' && s.status === 'active' && store.getRemainingDebt(s) > 0" class="text-[10px] text-warn">Sisa {{ formatRp(store.getRemainingDebt(s)) }}</div>
+                {{ formatRp(s.total) }}
               </td>
               <td class="td font-mono text-[10px] font-semibold uppercase whitespace-nowrap">
                 <span v-if="s.status === 'reversed'" class="text-danger">BATAL</span>
-                <span v-else-if="s.metode === 'hutang' && s.statusBayar !== 'lunas'" class="text-warn">{{ s.statusBayar === 'cicil' ? 'CICIL' : 'TERHUTANG' }}</span>
                 <span v-else class="text-apotek">LUNAS</span>
               </td>
               <td class="td text-right whitespace-nowrap space-x-1">
-                <button v-if="s.status === 'active' && s.metode === 'hutang' && store.getRemainingDebt(s) > 0" @click="openPayModal(s)" class="btn-primary py-0.5 px-2 text-[11px]">Bayar</button>
                 <button @click="detailSale = s" class="btn-ghost py-0.5 px-2 text-[11px]">Detail</button>
                 <button v-if="s.status === 'active'" @click="startEditSale(s)" class="btn-ghost py-0.5 px-2 text-[11px]">Edit</button>
                 <button v-if="s.status === 'active'" @click="openReverse(s)" class="btn-danger py-0.5 px-2 text-[11px]">Hapus</button>
@@ -589,27 +595,20 @@ function confirmPayDebt() {
           <div v-if="detailSale.status === 'reversed'" class="p-2.5 rounded-[4px] bg-danger-soft border border-danger/30 text-xs text-danger">
             <strong>Dihapus (Reverse)</strong> oleh {{ store.getActorName(detailSale.reversedBy) }} ({{ formatDateTime(detailSale.reversedAt) }}). Alasan: {{ detailSale.reversalReason }}
           </div>
-          <div v-if="detailSale.metode === 'hutang'" class="p-2.5 rounded-[4px] bg-warn-soft border border-warn/30 text-xs space-y-1">
-            <div class="font-semibold text-warn">Piutang: {{ detailSale.pelangganNama }} <span v-if="detailSale.jatuhTempo" class="font-mono font-normal">(Tempo {{ detailSale.jatuhTempo }})</span></div>
-            <div class="font-mono text-[11px]">Terbayar {{ formatRp(detailSale.terbayar) }} / {{ formatRp(detailSale.total) }} · Sisa <strong>{{ formatRp(store.getRemainingDebt(detailSale)) }}</strong></div>
-            <div v-if="detailSale.payments?.length" class="pt-1 border-t border-warn/20 space-y-0.5 font-mono text-[10px]">
-              <div v-for="pay in detailSale.payments" :key="pay.id" class="flex justify-between">
-                <span>{{ pay.tanggal }} · {{ pay.metode.toUpperCase() }} ({{ pay.catatan }})</span>
-                <span class="font-semibold text-apotek">+{{ formatRp(pay.nominal) }}</span>
-              </div>
-            </div>
-          </div>
           <div v-for="it in detailSale.items" :key="it.id" class="border border-line rounded-[4px] p-3 space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
               <span>{{ it.nama }} ×{{ it.qty }}</span>
               <span class="font-mono tabular-nums">{{ formatRp(it.subtotal) }}</span>
             </div>
-            <div class="bg-paper px-2.5 py-2 rounded-[4px] font-mono text-[11px] space-y-0.5">
+            <div v-if="it.komponen?.length" class="bg-paper px-2.5 py-2 rounded-[4px] font-mono text-[11px] space-y-0.5">
               <div class="text-muted text-[10px] uppercase">Potong Stok (FEFO):</div>
               <div v-for="c in it.komponen" :key="c.productId + (c.expiredDate || '')" class="flex justify-between gap-2">
                 <span class="truncate">{{ c.kodeProduk }} {{ c.namaProduk }} <span v-if="c.expiredDate" class="text-muted">(ED {{ c.expiredDate }})</span></span>
                 <span class="text-danger font-semibold shrink-0">−{{ c.qty * it.qty }}</span>
               </div>
+            </div>
+            <div v-else class="text-[11px] font-mono text-muted">
+              Resep / Racikan · tidak terkait stok obat
             </div>
           </div>
           <div v-if="detailSale.diskonNominal > 0" class="flex justify-between text-xs font-mono px-1">
@@ -622,40 +621,9 @@ function confirmPayDebt() {
           </div>
         </div>
         <div class="px-4 py-2.5 border-t border-line bg-paper/50 flex justify-end gap-2">
-          <button v-if="detailSale.status === 'active' && detailSale.metode === 'hutang' && store.getRemainingDebt(detailSale) > 0" @click="openPayModal(detailSale)" class="btn-primary">Bayar Hutang</button>
           <button v-if="detailSale.status === 'active'" @click="startEditSale(detailSale)" class="btn-ghost">Edit Nota</button>
           <button v-if="detailSale.status === 'active'" @click="openReverse(detailSale)" class="btn-danger-solid">Hapus Nota</button>
           <button @click="detailSale = null" class="btn-ghost">Tutup</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Pay Debt Modal -->
-    <div v-if="payTarget" class="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4" @click.self="payTarget = null">
-      <div class="panel max-w-sm w-full p-4 space-y-3">
-        <div>
-          <h3 class="text-sm font-bold">Catat Pembayaran Piutang</h3>
-          <div class="font-mono text-xs text-muted">{{ payTarget.id }} · {{ payTarget.pelangganNama }}</div>
-          <div class="font-mono text-xs text-warn font-semibold mt-0.5">Sisa tagihan: {{ formatRp(store.getRemainingDebt(payTarget)) }}</div>
-        </div>
-        <div>
-          <label class="label">Nominal Bayar (Rp)</label>
-          <input v-model.number="payForm.nominal" type="number" min="1" :max="store.getRemainingDebt(payTarget)" step="1000" class="field font-mono" />
-        </div>
-        <div>
-          <label class="label">Metode Terima</label>
-          <div class="grid grid-cols-2 border border-line rounded-[4px] overflow-hidden bg-white">
-            <button @click="payForm.metode = 'cash'" class="py-1.5 text-xs font-semibold" :class="payForm.metode === 'cash' ? 'bg-apotek text-white' : 'text-muted'">Cash</button>
-            <button @click="payForm.metode = 'transfer'" class="py-1.5 text-xs font-semibold border-l border-line" :class="payForm.metode === 'transfer' ? 'bg-transfer text-white' : 'text-muted'">Transfer</button>
-          </div>
-        </div>
-        <div>
-          <label class="label">Catatan</label>
-          <input v-model="payForm.catatan" class="field text-xs" placeholder="Cicilan / Pelunasan..." />
-        </div>
-        <div class="flex justify-end gap-2">
-          <button @click="payTarget = null" class="btn-ghost">Batal</button>
-          <button @click="confirmPayDebt" class="btn-primary">Simpan Bayar</button>
         </div>
       </div>
     </div>

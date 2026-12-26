@@ -4,66 +4,33 @@ import { createSeedState } from '@/data/seed'
 import { formatRp, uid, nowHHMM, catLabel, ledgerLabel } from '@/utils/format'
 import { INIT_SEED_REF_ID, LEDGER_TYPES, RECORD_STATUS, buildSaleLedgerEntries, getExpiryStatus } from '@/constants/domain'
 
-const STORAGE_KEY = 'apotek_ica_vue3_v4'
+const STORAGE_KEY = 'apotek_ica_vue3_v6'
 
 function normalizeState(raw) {
   const base = createSeedState()
   const actors = (raw.actors || base.actors).map(a => ({ aktif: true, ...a }))
   const products = (raw.products || base.products).map(p => ({ aktif: true, ...p }))
-  const racikanTemplates = (raw.racikanTemplates || base.racikanTemplates).map(t => ({ aktif: true, ...t }))
+  const racikanTemplates = (raw.racikanTemplates || base.racikanTemplates).map(t => ({
+    id: t.id,
+    nama: t.nama,
+    hargaDefault: Math.max(0, Number(t.hargaDefault) || 0),
+    aktif: t.aktif !== false
+  }))
   const rawReceipts = Array.isArray(raw.stockReceipts) ? raw.stockReceipts : base.stockReceipts
-  const stockReceipts = rawReceipts.map(r => {
-    const totalBeli = Number(r.totalBeli) || 0
-    const isHutang = r.statusBayar === 'hutang' || r.statusBayar === 'belum_lunas' || r.statusBayar === 'cicil'
-    const payments = Array.isArray(r.payments) ? r.payments : []
-    const terbayar = isHutang
-      ? payments.reduce((sum, p) => sum + (Number(p.nominal) || 0), 0)
-      : totalBeli
-    const statusBayar = !isHutang
-      ? 'lunas'
-      : terbayar >= totalBeli
-        ? 'lunas'
-        : terbayar > 0
-          ? 'cicil'
-          : 'hutang'
-    return {
-      payments,
-      terbayar,
-      statusBayar,
-      ...r,
-      payments,
-      terbayar,
-      statusBayar
-    }
-  })
+  const stockReceipts = rawReceipts.map(r => ({
+    ...r,
+    totalBeli: Number(r.totalBeli) || 0
+  }))
   const sales = (raw.sales || base.sales).map(s => {
     const subtotalKotor = s.subtotalKotor ?? s.total
     const diskonNominal = s.diskonNominal ?? 0
-    const isHutang = s.metode === 'hutang'
-    const payments = Array.isArray(s.payments) ? s.payments : []
-    const terbayar = isHutang
-      ? payments.reduce((sum, p) => sum + (Number(p.nominal) || 0), 0)
-      : s.total
-    const statusBayar = !isHutang
-      ? 'lunas'
-      : terbayar >= s.total
-        ? 'lunas'
-        : terbayar > 0
-          ? 'cicil'
-          : 'belum_lunas'
     return {
       subtotalKotor,
       diskonTipe: s.diskonTipe || 'rp',
       diskonNilai: s.diskonNilai || 0,
       diskonNominal,
-      pelangganNama: s.pelangganNama || '',
-      jatuhTempo: s.jatuhTempo || '',
-      payments,
-      terbayar,
-      statusBayar,
       ...s,
-      terbayar,
-      statusBayar
+      metode: s.metode === 'transfer' ? 'transfer' : 'cash'
     }
   })
 
@@ -209,16 +176,6 @@ export const useApotekStore = defineStore('apotek', () => {
     return stockLedger.value.some(e => e.reversesEntryId === entryId)
   }
 
-  function getRemainingDebt(sale) {
-    if (!sale || sale.status !== RECORD_STATUS.ACTIVE || sale.metode !== 'hutang') return 0
-    return Math.max(0, (sale.total || 0) - (sale.terbayar || 0))
-  }
-
-  function getRemainingSupplierDebt(receipt) {
-    if (!receipt || receipt.status !== RECORD_STATUS.ACTIVE || receipt.statusBayar === 'lunas') return 0
-    return Math.max(0, (receipt.totalBeli || 0) - (receipt.terbayar || 0))
-  }
-
   const stockRows = computed(() =>
     products.value.map(p => {
       const ent = stockLedger.value.filter(e => e.productId === p.id)
@@ -252,28 +209,6 @@ export const useApotekStore = defineStore('apotek', () => {
       .sort((a, b) => new Date(b.dibuatPada) - new Date(a.dibuatPada))
   )
 
-  const unpaidSales = computed(() =>
-    sales.value
-      .filter(s => s.status === RECORD_STATUS.ACTIVE && s.metode === 'hutang' && getRemainingDebt(s) > 0)
-      .slice()
-      .sort((a, b) => new Date(b.dibuatPada) - new Date(a.dibuatPada))
-  )
-
-  const totalUnpaidAll = computed(() =>
-    unpaidSales.value.reduce((sum, s) => sum + getRemainingDebt(s), 0)
-  )
-
-  const unpaidReceipts = computed(() =>
-    stockReceipts.value
-      .filter(r => r.status === RECORD_STATUS.ACTIVE && getRemainingSupplierDebt(r) > 0)
-      .slice()
-      .sort((a, b) => new Date(b.dibuatPada) - new Date(a.dibuatPada))
-  )
-
-  const totalUnpaidReceiptsAll = computed(() =>
-    unpaidReceipts.value.reduce((sum, r) => sum + getRemainingSupplierDebt(r), 0)
-  )
-
   const dailySales = computed(() =>
     sales.value
       .filter(s => s.tanggal === activeDate.value)
@@ -288,28 +223,11 @@ export const useApotekStore = defineStore('apotek', () => {
       .sort((a, b) => new Date(b.dibuatPada) - new Date(a.dibuatPada))
   )
 
-  function summarize(salesList, expList, periodFilter = null) {
+  function summarize(salesList, expList) {
     const activeS = salesList.filter(s => s.status === RECORD_STATUS.ACTIVE)
-    let totalCash = activeS.filter(s => s.metode === 'cash').reduce((s, x) => s + x.total, 0)
-    let totalTransfer = activeS.filter(s => s.metode === 'transfer').reduce((s, x) => s + x.total, 0)
-
-    const debtSource = periodFilter
-      ? sales.value.filter(s => s.status === RECORD_STATUS.ACTIVE && s.metode === 'hutang')
-      : activeS.filter(s => s.metode === 'hutang')
-
-    for (const s of debtSource) {
-      for (const pay of (s.payments || [])) {
-        if (periodFilter && !periodFilter(pay.tanggal)) continue
-        if (pay.metode === 'cash') totalCash += pay.nominal
-        else if (pay.metode === 'transfer') totalTransfer += pay.nominal
-      }
-    }
-
+    const totalCash = activeS.filter(s => s.metode === 'cash').reduce((s, x) => s + x.total, 0)
+    const totalTransfer = activeS.filter(s => s.metode === 'transfer').reduce((s, x) => s + x.total, 0)
     const totalDiskon = activeS.reduce((s, x) => s + (x.diskonNominal || 0), 0)
-    const totalPiutang = activeS
-      .filter(s => s.metode === 'hutang')
-      .reduce((s, x) => s + getRemainingDebt(x), 0)
-
     const totalPemasukan = totalCash + totalTransfer
     const totalPengeluaran = expList
       .filter(e => e.status === RECORD_STATUS.ACTIVE)
@@ -319,7 +237,6 @@ export const useApotekStore = defineStore('apotek', () => {
       totalCash,
       totalTransfer,
       totalDiskon,
-      totalPiutang,
       totalPemasukan,
       totalPengeluaran,
       sisa: totalPemasukan - totalPengeluaran,
@@ -328,20 +245,19 @@ export const useApotekStore = defineStore('apotek', () => {
   }
 
   const dailySummary = computed(() =>
-    summarize(dailySales.value, dailyExpenses.value, (d) => d === activeDate.value)
+    summarize(dailySales.value, dailyExpenses.value)
   )
 
   const auditLogs = computed(() => {
     const items = []
     for (const s of sales.value) {
       const discText = s.diskonNominal > 0 ? ` · Diskon ${formatRp(s.diskonNominal)}` : ''
-      const custText = s.metode === 'hutang' && s.pelangganNama ? ` · ${s.pelangganNama}` : ''
       items.push({
         key: `s-${s.id}`,
         type: 'sale',
-        tag: s.metode === 'hutang' ? 'PIUTANG' : 'NOTA',
-        cls: s.metode === 'hutang' ? 'text-warn' : 'text-apotek',
-        title: `${s.id} (${s.metode.toUpperCase()}) ${formatRp(s.total)}${custText}`,
+        tag: 'NOTA',
+        cls: 'text-apotek',
+        title: `${s.id} (${s.metode.toUpperCase()}) ${formatRp(s.total)}`,
         detail: `${s.items.map(i => `${i.nama} ×${i.qty}`).join(', ')}${discText}`,
         actorId: s.dibuatOleh,
         actor: getActorName(s.dibuatOleh),
@@ -350,23 +266,6 @@ export const useApotekStore = defineStore('apotek', () => {
         route: '/kasir',
         routeLabel: 'Kasir'
       })
-      for (const pay of (s.payments || [])) {
-        const isRev = s.status === RECORD_STATUS.REVERSED
-        items.push({
-          key: `pay-${pay.id}`,
-          type: 'sale',
-          tag: isRev ? 'BAYAR (BATAL)' : 'BAYAR HUTANG',
-          cls: isRev ? 'text-muted' : 'text-apotek',
-          title: `Bayar ${s.id} (${s.pelangganNama || 'Pelanggan'}) ${formatRp(pay.nominal)}`,
-          detail: `${pay.metode.toUpperCase()}${pay.catatan ? ' · ' + pay.catatan : ''}${isRev ? ' · Nota induk dibatalkan' : ''}`,
-          actorId: pay.dibuatOleh,
-          actor: getActorName(pay.dibuatOleh),
-          ts: pay.dibuatPada,
-          date: pay.tanggal,
-          route: '/laporan',
-          routeLabel: 'Rekap'
-        })
-      }
       if (s.status === RECORD_STATUS.REVERSED) {
         items.push({
           key: `sr-${s.id}`,
@@ -399,23 +298,6 @@ export const useApotekStore = defineStore('apotek', () => {
         route: '/stok?tab=masuk',
         routeLabel: 'Barang Masuk'
       })
-      for (const pay of (r.payments || [])) {
-        const isRev = r.status === RECORD_STATUS.REVERSED
-        items.push({
-          key: `rcvp-${pay.id}`,
-          type: 'stock',
-          tag: isRev ? 'BAYAR SUPPLIER (BATAL)' : 'BAYAR SUPPLIER',
-          cls: isRev ? 'text-muted' : 'text-warn',
-          title: `Bayar ${r.noNota} (${r.supplier}) ${formatRp(pay.nominal)}`,
-          detail: `${pay.catatan || 'Pembayaran hutang supplier'}${isRev ? ' · Nota induk dibatalkan' : ''}`,
-          actorId: pay.dibuatOleh,
-          actor: getActorName(pay.dibuatOleh),
-          ts: pay.dibuatPada,
-          date: pay.tanggal,
-          route: '/stok?tab=masuk',
-          routeLabel: 'Barang Masuk'
-        })
-      }
       if (r.status === RECORD_STATUS.REVERSED) {
         items.push({
           key: `rcvr-${r.id}`,
@@ -532,75 +414,27 @@ export const useApotekStore = defineStore('apotek', () => {
       : Math.min(subtotalKotor, rawDiskonNilai)
     const total = Math.max(0, subtotalKotor - diskonNominal)
 
-    const isHutang = metode === 'hutang'
-    const payments = []
-    let terbayar = total
-    let statusBayar = 'lunas'
-
-    if (isHutang) {
-      const dp = Math.min(total, Math.max(0, Number(options.dpNominal) || 0))
-      if (dp > 0) {
-        payments.push({
-          id: uid('PAY'),
-          tanggal: dStr,
-          metode: options.dpMetode === 'transfer' ? 'transfer' : 'cash',
-          nominal: dp,
-          catatan: 'DP / Bayar Awal',
-          dibuatOleh: currentActorId.value,
-          dibuatPada: ts
-        })
-      }
-      terbayar = dp
-      statusBayar = dp >= total ? 'lunas' : dp > 0 ? 'cicil' : 'belum_lunas'
-    }
-
     const saleRecord = {
       id: saleId,
       tanggal: dStr,
       waktu: nowHHMM(),
-      metode,
+      metode: metode === 'transfer' ? 'transfer' : 'cash',
       subtotalKotor,
       diskonTipe,
       diskonNilai: rawDiskonNilai,
       diskonNominal,
       total,
-      pelangganNama: isHutang ? (options.pelangganNama || '').trim() : '',
-      jatuhTempo: isHutang ? (options.jatuhTempo || '') : '',
-      payments,
-      terbayar,
-      statusBayar,
       status: RECORD_STATUS.ACTIVE,
       items,
       dibuatOleh: currentActorId.value,
       dibuatPada: ts
     }
     sales.value.unshift(saleRecord)
-    stockLedger.value.push(...buildSaleLedgerEntries(saleRecord, () => uid('LED')))
+    const ledgerEntries = buildSaleLedgerEntries(saleRecord, () => uid('LED'))
+    stockLedger.value.push(...ledgerEntries)
 
-    notify(isHutang ? `Piutang ${saleId} tercatat. Stok terpotong.` : `Tersimpan ${saleId}. Stok terpotong.`)
+    notify(ledgerEntries.length ? `Tersimpan ${saleId}. Stok terpotong.` : `Tersimpan ${saleId}.`)
     return saleId
-  }
-
-  function payDebt(saleId, { nominal, metode = 'cash', tanggal, catatan = '' }) {
-    const s = sales.value.find(x => x.id === saleId)
-    if (!s || s.status !== RECORD_STATUS.ACTIVE || s.metode !== 'hutang') return false
-    const sisa = getRemainingDebt(s)
-    const amount = Math.min(sisa, Math.max(0, Number(nominal) || 0))
-    if (amount <= 0) return false
-    if (!Array.isArray(s.payments)) s.payments = []
-    s.payments.push({
-      id: uid('PAY'),
-      tanggal: tanggal || activeDate.value,
-      metode: metode === 'transfer' ? 'transfer' : 'cash',
-      nominal: amount,
-      catatan: catatan.trim() || (amount >= sisa ? 'Pelunasan' : 'Cicilan'),
-      dibuatOleh: currentActorId.value,
-      dibuatPada: new Date().toISOString()
-    })
-    s.terbayar = s.payments.reduce((sum, p) => sum + p.nominal, 0)
-    s.statusBayar = s.terbayar >= s.total ? 'lunas' : 'cicil'
-    notify(s.statusBayar === 'lunas' ? `${s.id} LUNAS (${formatRp(amount)}).` : `Cicilan ${formatRp(amount)} dicatat.`)
-    return true
   }
 
   function reverseSale(saleId, reason) {
@@ -615,10 +449,12 @@ export const useApotekStore = defineStore('apotek', () => {
     s.reversalReason = reason
     s.reversalRefId = reversalRefId
 
+    let reversedCount = 0
     stockLedger.value
       .filter(e => e.referensiTipe === 'sale' && e.referensiId === s.id)
       .forEach(orig => {
         if (!isEntryReversed(orig.id)) {
+          reversedCount++
           stockLedger.value.push({
             id: uid('REV'),
             productId: orig.productId,
@@ -638,11 +474,11 @@ export const useApotekStore = defineStore('apotek', () => {
         }
       })
 
-    notify(`${s.id} dibatalkan. Stok kembali ke batch semula.`)
+    notify(reversedCount ? `${s.id} dibatalkan. Stok kembali ke batch semula.` : `${s.id} dibatalkan.`)
   }
 
   // Penerimaan Barang Masuk (Nota Supplier)
-  function receiveStock({ tanggal, noNota, supplier, statusBayar = 'lunas', catatan = '', items = [] }) {
+  function receiveStock({ tanggal, noNota, supplier, catatan = '', items = [] }) {
     const valid = items
       .filter(it => it.productId && Number(it.qty) >= 1)
       .map(it => {
@@ -666,15 +502,11 @@ export const useApotekStore = defineStore('apotek', () => {
     const ts = new Date().toISOString()
     const totalBeli = valid.reduce((sum, it) => sum + (it.hargaBeli * it.qty), 0)
 
-    const isHutang = statusBayar === 'hutang'
     const receipt = {
       id: receiptId,
       tanggal: dStr,
       noNota: noNota.trim(),
       supplier: supplier.trim(),
-      statusBayar: isHutang ? 'hutang' : 'lunas',
-      payments: [],
-      terbayar: isHutang ? 0 : totalBeli,
       catatan: catatan.trim(),
       totalBeli,
       status: RECORD_STATUS.ACTIVE,
@@ -709,40 +541,6 @@ export const useApotekStore = defineStore('apotek', () => {
     return receiptId
   }
 
-  function paySupplierDebt(receiptId, { nominal, tanggal, catatan = '' }) {
-    const r = stockReceipts.value.find(x => x.id === receiptId)
-    if (!r || r.status !== RECORD_STATUS.ACTIVE || r.statusBayar === 'lunas') return false
-    const sisa = getRemainingSupplierDebt(r)
-    const amount = Math.min(sisa, Math.max(0, Number(nominal) || 0))
-    if (amount <= 0) return false
-    const payDate = tanggal || activeDate.value
-    const labelKet = catatan.trim() || (amount >= sisa ? 'Pelunasan' : 'Cicilan')
-    const expId = addExpense({
-      tanggal: payDate,
-      keterangan: `Bayar Supplier ${r.supplier} (${r.noNota}) · ${labelKet}`,
-      nominal: amount,
-      kategori: 'belanja_sales'
-    }, { silent: true })
-    if (!Array.isArray(r.payments)) r.payments = []
-    r.payments.push({
-      id: uid('SPAY'),
-      tanggal: payDate,
-      nominal: amount,
-      catatan: labelKet,
-      expenseId: expId,
-      dibuatOleh: currentActorId.value,
-      dibuatPada: new Date().toISOString()
-    })
-    r.terbayar = r.payments.reduce((sum, p) => sum + p.nominal, 0)
-    r.statusBayar = r.terbayar >= r.totalBeli ? 'lunas' : 'cicil'
-    notify(
-      r.statusBayar === 'lunas'
-        ? `Nota ${r.noNota} LUNAS (${formatRp(amount)}). Pengeluaran tercatat.`
-        : `Cicilan ${r.noNota} ${formatRp(amount)} dicatat ke Pengeluaran.`
-    )
-    return true
-  }
-
   function reverseReceipt(receiptId, reason) {
     const r = stockReceipts.value.find(x => x.id === receiptId)
     if (!r || r.status === RECORD_STATUS.REVERSED) return
@@ -752,12 +550,6 @@ export const useApotekStore = defineStore('apotek', () => {
     r.reversedAt = ts
     r.reversedBy = actorId
     r.reversalReason = reason
-
-    for (const pay of (r.payments || [])) {
-      if (pay.expenseId) {
-        reverseExpense(pay.expenseId, `Nota supplier ${r.noNota} dibatalkan: ${reason}`)
-      }
-    }
 
     stockLedger.value
       .filter(e => e.referensiTipe === 'receipt' && e.referensiId === r.id)
@@ -935,7 +727,7 @@ export const useApotekStore = defineStore('apotek', () => {
     p.aktif = false
     p.updatedAt = new Date().toISOString()
     p.updatedBy = currentActorId.value
-    notify(`${p.nama} diarsipkan (riwayat nota aman).`)
+    notify(`${p.nama} dihapus (soft delete — riwayat nota tetap aman).`)
   }
 
   function restoreProduct(productId) {
@@ -947,37 +739,25 @@ export const useApotekStore = defineStore('apotek', () => {
     notify(`${p.nama} dipulihkan.`)
   }
 
-  function mergeKomponen(komponen) {
-    const map = new Map()
-    for (const k of (komponen || [])) {
-      if (!k.productId || Number(k.qty) < 1) continue
-      map.set(k.productId, (map.get(k.productId) || 0) + Number(k.qty))
-    }
-    return Array.from(map.entries()).map(([productId, qty]) => ({ productId, qty }))
-  }
-
-  function addRacikanTemplate({ nama, hargaDefault, komponen }) {
-    const cleanKomp = mergeKomponen(komponen)
-    if (!nama.trim() || !cleanKomp.length) return false
-    racikanTemplates.value.push({
+  function addRacikanTemplate({ nama, hargaDefault }) {
+    if (!nama.trim() || Number(hargaDefault) <= 0) return false
+    const created = {
       id: 'rt' + Date.now().toString(36),
       nama: nama.trim(),
       hargaDefault: Math.max(0, Number(hargaDefault) || 0),
-      komponen: cleanKomp,
       aktif: true
-    })
-    notify(`Preset "${nama.trim()}" ditambah.`)
-    return true
+    }
+    racikanTemplates.value.push(created)
+    notify(`Resep "${created.nama}" ditambah.`)
+    return created
   }
 
-  function updateRacikanTemplate(templateId, { nama, hargaDefault, komponen }) {
+  function updateRacikanTemplate(templateId, { nama, hargaDefault }) {
     const t = racikanTemplates.value.find(x => x.id === templateId)
-    const cleanKomp = mergeKomponen(komponen)
-    if (!t || !nama.trim() || !cleanKomp.length) return false
+    if (!t || !nama.trim() || Number(hargaDefault) <= 0) return false
     t.nama = nama.trim()
     t.hargaDefault = Math.max(0, Number(hargaDefault) || 0)
-    t.komponen = cleanKomp
-    notify(`Preset "${t.nama}" diperbarui.`)
+    notify(`Resep "${t.nama}" diperbarui.`)
     return true
   }
 
@@ -985,14 +765,14 @@ export const useApotekStore = defineStore('apotek', () => {
     const t = racikanTemplates.value.find(x => x.id === templateId)
     if (!t) return
     t.aktif = false
-    notify(`Preset "${t.nama}" diarsipkan.`)
+    notify(`Resep "${t.nama}" dihapus (soft delete).`)
   }
 
   function restoreRacikanTemplate(templateId) {
     const t = racikanTemplates.value.find(x => x.id === templateId)
     if (!t) return
     t.aktif = true
-    notify(`Preset "${t.nama}" dipulihkan.`)
+    notify(`Resep "${t.nama}" dipulihkan.`)
   }
 
   function addActor({ nama, peran }) {
@@ -1025,7 +805,7 @@ export const useApotekStore = defineStore('apotek', () => {
     if (currentActorId.value === actorId) {
       currentActorId.value = activeActors.value[0]?.id || actors.value[0].id
     }
-    notify(`Pengguna "${a.nama}" diarsipkan.`)
+    notify(`Pengguna "${a.nama}" dihapus (soft delete).`)
   }
 
   function restoreActor(actorId) {
@@ -1083,10 +863,10 @@ export const useApotekStore = defineStore('apotek', () => {
     stockLedger, stockReceipts, sortedReceipts, sales, expenses, priceHistory,
     activeDate, activeMonth, blockOnLowStock, toast, notify,
     getProductStock, getProductBatches, getDefaultFefoDate, getNearestExpiry,
-    getProductLedger, getProductPriceHistory, isEntryReversed, getRemainingDebt, getRemainingSupplierDebt,
-    stockRows, lowStockCount, nearExpiryCount, unpaidSales, totalUnpaidAll, unpaidReceipts, totalUnpaidReceiptsAll,
+    getProductLedger, getProductPriceHistory, isEntryReversed,
+    stockRows, lowStockCount, nearExpiryCount,
     dailySales, dailyExpenses, dailySummary, auditLogs, summarize,
-    createSale, payDebt, reverseSale, receiveStock, paySupplierDebt, reverseReceipt,
+    createSale, reverseSale, receiveStock, reverseReceipt,
     addStockMove, reverseLedgerEntry,
     updateProductPrice, addProduct, updateProduct, archiveProduct, restoreProduct,
     addRacikanTemplate, updateRacikanTemplate, archiveRacikanTemplate, restoreRacikanTemplate,
