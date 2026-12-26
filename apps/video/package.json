@@ -1,16 +1,25 @@
 {
-  "name": "apotek-ica-hyperframes",
+  "name": "aplikasi-apotek-hyperframes",
   "private": true,
-  "version": "1.1.0",
-  "description": "HyperFrames 9:16 TikTok demo video series (5 episodes) for Apotek Ica Vue 3 MVP v2",
+  "version": "2.0.0",
+  "description": "Responsive HyperFrames explainer video series v2 (5 episodes x Desktop 16:9 & Mobile 9:16) for Aplikasi Apotek",
   "scripts": {
     "preview": "npx hyperframes preview",
     "lint": "npx hyperframes lint",
-    "render:ep01": "npx hyperframes render . -c compositions/ep01-kasir-racikan.html -o renders/ep01-kasir-racikan.mp4",
-    "render:ep02": "npx hyperframes render . -c compositions/ep02-reverse-audit.html -o renders/ep02-reverse-audit.mp4",
-    "render:ep03": "npx hyperframes render . -c compositions/ep03-harga-histori.html -o renders/ep03-harga-histori.mp4",
-    "render:ep04": "npx hyperframes render . -c compositions/ep04-keluar-rekap.html -o renders/ep04-keluar-rekap.mp4",
-    "render:ep05": "npx hyperframes render . -c compositions/ep05-crud-diskon-hutang.html -o renders/ep05-crud-diskon-hutang.mp4",
-    "render:all": "npm run render:ep01 && npm run render:ep02 && npm run render:ep03 && npm run render:ep04 && npm run render:ep05"
+    "audit:contract": "python3 scripts/prepare_vo_wav.py && python3 scripts/audit_video_v2.py",
+    "render:ep01:mobile": "npm run prepare:vo && npx hyperframes render . -c compositions/ep01-kasir-resep-mobile.html -o renders/ep01-kasir-resep-mobile.mp4",
+    "render:ep01:desktop": "npm run prepare:vo && npx hyperframes render . -c compositions/ep01-kasir-resep-desktop.html -o renders/ep01-kasir-resep-desktop.mp4",
+    "render:ep02:mobile": "npm run prepare:vo && npx hyperframes render . -c compositions/ep02-edit-hapus-audit-mobile.html -o renders/ep02-edit-hapus-audit-mobile.mp4",
+    "render:ep02:desktop": "npm run prepare:vo && npx hyperframes render . -c compositions/ep02-edit-hapus-audit-desktop.html -o renders/ep02-edit-hapus-audit-desktop.mp4",
+    "render:ep03:mobile": "npm run prepare:vo && npx hyperframes render . -c compositions/ep03-stok-fefo-harga-mobile.html -o renders/ep03-stok-fefo-harga-mobile.mp4",
+    "render:ep03:desktop": "npm run prepare:vo && npx hyperframes render . -c compositions/ep03-stok-fefo-harga-desktop.html -o renders/ep03-stok-fefo-harga-desktop.mp4",
+    "render:ep04:mobile": "npm run prepare:vo && npx hyperframes render . -c compositions/ep04-keluar-rekap-excel-mobile.html -o renders/ep04-keluar-rekap-excel-mobile.mp4",
+    "render:ep04:desktop": "npm run prepare:vo && npx hyperframes render . -c compositions/ep04-keluar-rekap-excel-desktop.html -o renders/ep04-keluar-rekap-excel-desktop.mp4",
+    "render:ep05:mobile": "npm run prepare:vo && npx hyperframes render . -c compositions/ep05-master-soft-delete-mobile.html -o renders/ep05-master-soft-delete-mobile.mp4",
+    "render:ep05:desktop": "npm run prepare:vo && npx hyperframes render . -c compositions/ep05-master-soft-delete-desktop.html -o renders/ep05-master-soft-delete-desktop.mp4",
+    "render:mobile": "npm run prepare:vo && npm run render:ep01:mobile && npm run render:ep02:mobile && npm run render:ep03:mobile && npm run render:ep04:mobile && npm run render:ep05:mobile",
+    "render:desktop": "npm run prepare:vo && npm run render:ep01:desktop && npm run render:ep02:desktop && npm run render:ep03:desktop && npm run render:ep04:desktop && npm run render:ep05:desktop",
+    "render:all": "npm run prepare:vo && npm run render:mobile && npm run render:desktop",
+    "prepare:vo": "python3 scripts/prepare_vo_wav.py"
   }
 }

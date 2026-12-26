@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Kedua versi menampilkan tombol familiar `Edit` dan `Hapus` (bukan tombol "Reverse") sambil memperlihatkan konsep reverse di balik layar (nota dicoret `BATAL`, stok balik ke batch ED semula).
-- [ ] Simulasi ketik alasan batal, klik konfirmasi, stamp `STOK KEMBALI`, dan perpindahan ke tab `Audit` tersinkronisasi dengan cue VO EP 02.
-- [ ] `npm run video:lint` lulus 0 error untuk kedua komposisi EP 02 dan `data-duration >= audioDuration + 0.5s`.
-- [ ] Audit visual keyframe lolos tanpa tumpang tindih atau panah muncul dini.
+- [x] Kedua versi menampilkan tombol familiar `Edit` dan `Hapus` (bukan tombol "Reverse") sambil memperlihatkan konsep reverse di balik layar (nota dicoret `BATAL`, stok balik ke batch ED semula).
+- [x] Simulasi ketik alasan batal, klik konfirmasi, stamp `STOK KEMBALI`, dan perpindahan ke tab `Audit` tersinkronisasi dengan cue VO EP 02.
+- [x] `npm run video:lint` lulus 0 error untuk kedua komposisi EP 02 dan `data-duration >= audioDuration + 0.5s`.
+- [x] Audit visual keyframe lolos tanpa tumpang tindih atau panah muncul dini.

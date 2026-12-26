@@ -1,0 +1,87 @@
+1
+00:00:00,080 --> 00:00:02,028
+Catat pengeluaran harian sampai tutup
+
+2
+00:00:02,028 --> 00:00:03,622
+kas kini selesai dalam hitungan
+
+3
+00:00:03,622 --> 00:00:05,194
+detik. Di tab Pengeluaran,
+
+4
+00:00:05,194 --> 00:00:07,072
+pilih kategori yang sudah familiar:
+
+5
+00:00:07,072 --> 00:00:08,643
+Investor, Belanja Uang Icha,
+
+6
+00:00:08,643 --> 00:00:09,505
+Sales, Bensin,
+
+7
+00:00:09,505 --> 00:00:10,250
+atau Makan.
+
+8
+00:00:10,250 --> 00:00:12,481
+Ketik keterangan dan nominal pengeluaran,
+
+9
+00:00:12,481 --> 00:00:13,580
+lalu tekan simpan.
+
+10
+00:00:13,580 --> 00:00:15,234
+Sekarang pindah ke tab Laporan,
+
+11
+00:00:15,234 --> 00:00:16,828
+lalu pilih tampilan Harian atau
+
+12
+00:00:16,828 --> 00:00:18,871
+Bulanan. Lima ringkasan kas langsung
+
+13
+00:00:18,871 --> 00:00:19,981
+terhitung otomatis:
+
+14
+00:00:19,981 --> 00:00:20,903
+Cash, Transfer,
+
+15
+00:00:20,903 --> 00:00:22,120
+Diskon, Pengeluaran,
+
+16
+00:00:22,120 --> 00:00:23,100
+dan Sisa Bersih.
+
+17
+00:00:23,100 --> 00:00:24,694
+Tinggal klik Export Excel untuk
+
+18
+00:00:24,694 --> 00:00:26,524
+mengunduh laporan siap kirim dengan
+
+19
+00:00:26,524 --> 00:00:27,929
+tiga sheet terformat rapi:
+
+20
+00:00:27,929 --> 00:00:28,980
+Ringkasan Arus Kas,
+
+21
+00:00:28,980 --> 00:00:29,972
+Detail Penjualan,
+
+22
+00:00:29,972 --> 00:00:31,366
+dan Detail Pengeluaran.

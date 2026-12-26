@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Kedua versi menampilkan sub-tab `Daftar Stok` dan `Barang Masuk` yang identik dengan StokView terbaru (tanpa opsi Tempo/Hutang Supplier).
-- [ ] Simulasi pengisian Nota Supplier (termasuk Tgl Expired) dan Edit Harga `AMLODIPINE 10MG HJ` + drawer `Riwayat Harga` tersinkronisasi tepat dengan cue VO EP 03.
-- [ ] `npm run video:lint` lulus 0 error untuk kedua komposisi EP 03 dan `data-duration >= audioDuration + 0.5s`.
-- [ ] Audit visual keyframe lolos tanpa elemen keluar safe zone atau panah dini.
+- [x] Kedua versi menampilkan sub-tab `Daftar Stok` dan `Barang Masuk` yang identik dengan StokView terbaru (tanpa opsi Tempo/Hutang Supplier).
+- [x] Simulasi pengisian Nota Supplier (termasuk Tgl Expired) dan Edit Harga `AMLODIPINE 10MG HJ` + drawer `Riwayat Harga` tersinkronisasi tepat dengan cue VO EP 03.
+- [x] `npm run video:lint` lulus 0 error untuk kedua komposisi EP 03 dan `data-duration >= audioDuration + 0.5s`.
+- [x] Audit visual keyframe lolos tanpa elemen keluar safe zone atau panah dini.

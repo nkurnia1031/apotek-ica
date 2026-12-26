@@ -3,77 +3,87 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Aplikasi Apotek — HyperFrames Demo Series (9:16)</title>
+  <title>Aplikasi Apotek - HyperFrames Explainer Series v2 (Desktop 16:9 &amp; Mobile 9:16)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/tokens.css" />
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 </head>
-<body>
-  <div id="root" data-composition-id="apotek-ica-hub" data-start="0" data-width="1080" data-height="1920" data-duration="6.0">
+<body class="mode-mobile">
+  <div id="root" data-composition-id="aplikasi-apotek-hub" data-start="0" data-width="1080" data-height="1920" data-duration="6.0">
     <div class="progress-rail"><div id="hub-prog" class="progress-fill"></div></div>
 
     <div class="ep-header">
       <div class="ep-pill"><span class="ep-dot"></span><span>APLIKASI APOTEK</span></div>
-      <div class="ep-tag">HYPERFRAMES 9:16</div>
+      <div class="ep-tag">10 KOMPOSISI V2</div>
     </div>
 
-    <div id="hub-banner" class="beat-banner" style="top:160px;">
-      <h1 class="beat-headline" style="font-size:68px;">5 VIDEO DEMO<br /><span class="hl-verm">ANTI-SLOP</span> MVP</h1>
-      <p class="beat-sub" style="font-size:28px;margin-top:16px;">Vue 3 Kasir, Racikan, Audit Reverse, Harga &amp; Rekap Kas.</p>
+    <div id="hub-banner" class="beat-banner">
+      <h1 class="beat-headline">5 EPISODE <span class="hl-verm">RESPONSIF</span><br />DESKTOP &amp; MOBILE</h1>
+      <p class="beat-sub">Resep 1-Klik, Hapus Aman, FEFO ED, Export Excel &amp; Soft Delete.</p>
     </div>
 
-    <div style="position:absolute;left:56px;right:56px;top:490px;display:flex;flex-direction:column;gap:20px;">
-      <a href="./compositions/ep01-kasir-racikan.html" class="panel-strong hub-card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;padding:28px;">
+    <div style="position:absolute;left:56px;right:56px;top:410px;display:flex;flex-direction:column;gap:16px;">
+      <div class="panel-strong hub-card" style="display:flex;justify-content:space-between;align-items:center;padding:22px;">
         <div>
-          <div class="mono" style="font-size:18px;font-weight:700;color:var(--vermilion);">EP 01 · 24.0s</div>
-          <div style="font-size:32px;font-weight:700;margin-top:6px;">Kasir &amp; Racikan Auto-Potong</div>
-          <div style="font-size:22px;color:var(--muted);margin-top:4px;">R Demam (5) → GRATHEOS &amp; DEXTEEM -5</div>
+          <div class="mono" style="font-size:15px;font-weight:700;color:var(--vermilion);">EP 01 · 38.7s</div>
+          <div style="font-size:24px;font-weight:700;margin-top:4px;">Kasir Cepat: Barang &amp; Resep 1-Klik</div>
         </div>
-        <span class="badge badge-ink" style="font-size:18px;">BUKA →</span>
-      </a>
+        <div style="display:flex;gap:8px;">
+          <a href="./compositions/ep01-kasir-resep-desktop.html" class="btn btn-primary" style="text-decoration:none;">16:9</a>
+          <a href="./compositions/ep01-kasir-resep-mobile.html" class="btn btn-ghost" style="text-decoration:none;">9:16</a>
+        </div>
+      </div>
 
-      <a href="./compositions/ep02-reverse-audit.html" class="panel-strong hub-card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;padding:28px;">
+      <div class="panel-strong hub-card" style="display:flex;justify-content:space-between;align-items:center;padding:22px;">
         <div>
-          <div class="mono" style="font-size:18px;font-weight:700;color:var(--vermilion);">EP 02 · 22.5s</div>
-          <div style="font-size:32px;font-weight:700;margin-top:6px;">Salah Input? Reverse + Log</div>
-          <div style="font-size:22px;color:var(--muted);margin-top:4px;">Stok balik utuh, audit log tetap permanen</div>
+          <div class="mono" style="font-size:15px;font-weight:700;color:var(--vermilion);">EP 02 · 33.1s</div>
+          <div style="font-size:24px;font-weight:700;margin-top:4px;">Salah Input? Edit &amp; Hapus Aman + Audit</div>
         </div>
-        <span class="badge badge-ink" style="font-size:18px;">BUKA →</span>
-      </a>
+        <div style="display:flex;gap:8px;">
+          <a href="./compositions/ep02-edit-hapus-audit-desktop.html" class="btn btn-primary" style="text-decoration:none;">16:9</a>
+          <a href="./compositions/ep02-edit-hapus-audit-mobile.html" class="btn btn-ghost" style="text-decoration:none;">9:16</a>
+        </div>
+      </div>
 
-      <a href="./compositions/ep03-harga-histori.html" class="panel-strong hub-card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;padding:28px;">
+      <div class="panel-strong hub-card" style="display:flex;justify-content:space-between;align-items:center;padding:22px;">
         <div>
-          <div class="mono" style="font-size:18px;font-weight:700;color:var(--vermilion);">EP 03 · 24.2s</div>
-          <div style="font-size:32px;font-weight:700;margin-top:6px;">Ubah Harga Tetap &amp; Histori</div>
-          <div style="font-size:22px;color:var(--muted);margin-top:4px;">Amlo 10 HJ: siapa, kapan, lama → baru</div>
+          <div class="mono" style="font-size:15px;font-weight:700;color:var(--vermilion);">EP 03 · 38.5s</div>
+          <div style="font-size:24px;font-weight:700;margin-top:4px;">Stok, Expired Date (FEFO) &amp; Barang Masuk</div>
         </div>
-        <span class="badge badge-ink" style="font-size:18px;">BUKA →</span>
-      </a>
+        <div style="display:flex;gap:8px;">
+          <a href="./compositions/ep03-stok-fefo-harga-desktop.html" class="btn btn-primary" style="text-decoration:none;">16:9</a>
+          <a href="./compositions/ep03-stok-fefo-harga-mobile.html" class="btn btn-ghost" style="text-decoration:none;">9:16</a>
+        </div>
+      </div>
 
-      <a href="./compositions/ep04-keluar-rekap.html" class="panel-strong hub-card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;padding:28px;">
+      <div class="panel-strong hub-card" style="display:flex;justify-content:space-between;align-items:center;padding:22px;">
         <div>
-          <div class="mono" style="font-size:18px;font-weight:700;color:var(--vermilion);">EP 04 · 25.3s</div>
-          <div style="font-size:32px;font-weight:700;margin-top:6px;">Pengeluaran &amp; Tutup Kas</div>
-          <div style="font-size:22px;color:var(--muted);margin-top:4px;">Investor, Belanja Icha, Sales → Bersih Rp349.500</div>
+          <div class="mono" style="font-size:15px;font-weight:700;color:var(--vermilion);">EP 04 · 34.7s</div>
+          <div style="font-size:24px;font-weight:700;margin-top:4px;">Pengeluaran, Rekap &amp; Export Excel Rapi</div>
         </div>
-        <span class="badge badge-ink" style="font-size:18px;">BUKA →</span>
-      </a>
+        <div style="display:flex;gap:8px;">
+          <a href="./compositions/ep04-keluar-rekap-excel-desktop.html" class="btn btn-primary" style="text-decoration:none;">16:9</a>
+          <a href="./compositions/ep04-keluar-rekap-excel-mobile.html" class="btn btn-ghost" style="text-decoration:none;">9:16</a>
+        </div>
+      </div>
 
-      <a href="./compositions/ep05-crud-diskon-hutang.html" class="panel-strong hub-card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;padding:24px;">
+      <div class="panel-strong hub-card" style="display:flex;justify-content:space-between;align-items:center;padding:22px;">
         <div>
-          <div class="mono" style="font-size:18px;font-weight:700;color:var(--vermilion);">EP 05 · 30.8s</div>
-          <div style="font-size:30px;font-weight:700;margin-top:4px;">CRUD Obat, Preset, Diskon &amp; Piutang</div>
-          <div style="font-size:20px;color:var(--muted);margin-top:4px;">Soft-delete arsip, diskon Rp/%, terhutang &amp; pelunasan</div>
+          <div class="mono" style="font-size:15px;font-weight:700;color:var(--vermilion);">EP 05 · 31.4s</div>
+          <div style="font-size:24px;font-weight:700;margin-top:4px;">Kelola Master Data &amp; Soft Delete</div>
         </div>
-        <span class="badge badge-ink" style="font-size:18px;">BUKA →</span>
-      </a>
+        <div style="display:flex;gap:8px;">
+          <a href="./compositions/ep05-master-soft-delete-desktop.html" class="btn btn-primary" style="text-decoration:none;">16:9</a>
+          <a href="./compositions/ep05-master-soft-delete-mobile.html" class="btn btn-ghost" style="text-decoration:none;">9:16</a>
+        </div>
+      </div>
     </div>
 
-    <div class="panel" style="position:absolute;left:56px;right:56px;bottom:190px;background:var(--ink);color:#F6F4EF;border-color:var(--ink);padding:24px 28px;">
-      <div class="mono" style="font-size:18px;color:#F59E0B;margin-bottom:8px;">RENDER COMMAND</div>
-      <div class="mono" style="font-size:24px;font-weight:600;">npm run render:all</div>
+    <div class="panel" style="position:absolute;left:56px;right:56px;bottom:235px;background:var(--ink);color:#F6F4EF;border-color:var(--ink);padding:20px 24px;">
+      <div class="mono" style="font-size:15px;color:#F59E0B;margin-bottom:6px;">RENDER 10 MP4 (MOBILE + DESKTOP)</div>
+      <div class="mono" style="font-size:22px;font-weight:600;">npm run render:all</div>
     </div>
   </div>
 
@@ -81,8 +91,8 @@
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
     tl.to("#hub-prog", { scaleX: 1, duration: 6.0, ease: "none" }, 0);
-    tl.from(".hub-card", { y: 24, opacity: 0, duration: 0.45, stagger: 0.12, ease: "power3.out" }, 0.15);
-    window.__timelines["apotek-ica-hub"] = tl;
+    tl.from(".hub-card", { y: 20, opacity: 0, duration: 0.4, stagger: 0.1, ease: "power3.out" }, 0.15);
+    window.__timelines["aplikasi-apotek-hub"] = tl;
   </script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Kedua versi (`mobile` 9:16 dan `desktop` 16:9) memakai data seed aktual, label tombol identik dengan Kasir terbaru, dan nol elemen Piutang/Terhutang maupun bahan potong stok resep.
-- [ ] Interaksi ketik di kotak cari, tap/klik obat & resep 1-klik, centang simpan resep, diskon, simpan transaksi, dan export Excel tersinkronisasi tepat dengan cue VO EP 01.
-- [ ] `npm run video:lint` lulus 0 error untuk kedua komposisi EP 01 dan `data-duration >= audioDuration + 0.5s`.
-- [ ] Audit visual keyframe mengonfirmasi nol panah muncul dini, nol teks terpotong, dan safe zone aman.
+- [x] Kedua versi (`mobile` 9:16 dan `desktop` 16:9) memakai data seed aktual, label tombol identik dengan Kasir terbaru, dan nol elemen Piutang/Terhutang maupun bahan potong stok resep.
+- [x] Interaksi ketik di kotak cari, tap/klik obat & resep 1-klik, centang simpan resep, diskon, simpan transaksi, dan export Excel tersinkronisasi tepat dengan cue VO EP 01.
+- [x] `npm run video:lint` lulus 0 error untuk kedua komposisi EP 01 dan `data-duration >= audioDuration + 0.5s`.
+- [x] Audit visual keyframe mengonfirmasi nol panah muncul dini, nol teks terpotong, dan safe zone aman.

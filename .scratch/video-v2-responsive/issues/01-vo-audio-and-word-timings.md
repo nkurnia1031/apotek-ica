@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Skrip VO EP 01–05 bebas dari istilah lama (*Apotek Ica*, *bahan potong stok racikan*, *tombol Reverse*, *arsip*, *kasbon/piutang/terhutang/DP*).
-- [ ] Tersedia 5 file audio WAV PCM (`48 kHz` mono) untuk EP 01–05 yang terverifikasi durasinya via `ffprobe`.
-- [ ] Tersedia 5 file SRT valid dan 1 file metadata timing terstruktur (per segmen + per kata) dengan timestamp monoton tanpa tumpang tindih.
-- [ ] Generator VO bersifat deterministik dan bisa dijalankan ulang kapan saja saat skrip diperbarui.
+- [x] Skrip VO EP 01–05 bebas dari istilah lama (*Apotek Ica*, *bahan potong stok racikan*, *tombol Reverse*, *arsip*, *kasbon/piutang/terhutang/DP*).
+- [x] Tersedia 5 file audio WAV PCM (`48 kHz` mono) untuk EP 01–05 yang terverifikasi durasinya via `ffprobe`.
+- [x] Tersedia 5 file SRT valid dan 1 file metadata timing terstruktur (per segmen + per kata) dengan timestamp monoton tanpa tumpang tindih.
+- [x] Generator VO bersifat deterministik dan bisa dijalankan ulang kapan saja saat skrip diperbarui.

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import IconSvg from '@/components/IconSvg.vue'
 
 const DEFAULT_VIDEO_BASE_URL = 'https://github.com/nkurnia1031/apotek-ica/releases/download/videos-latest'
@@ -12,92 +12,87 @@ function videoUrl(fileName) {
 const episodes = [
   {
     id: 'ep01',
+    baseSlug: 'ep01-kasir-resep',
     code: 'EP 01 / 05',
-    durationSec: 24.0,
-    duration: '24.0s',
-    title: 'Kasir & Racikan Auto-Potong Stok',
-    subtitle: 'Input R Demam (5) Rp245.000 Cash dan potong komponen GRATHEOS & DEXTEEM PLUS otomatis.',
-    videoSrc: videoUrl('ep01-kasir-racikan.mp4'),
-    fileName: 'ep01-kasir-racikan.mp4',
+    durationSec: 38.7,
+    duration: '38.7s',
+    title: 'Kasir Cepat: Barang & Resep 1-Klik',
+    subtitle: 'Cari obat (auto-FEFO), 1-klik Resep tanpa ketik ulang, tambah diskon, simpan transaksi, dan Export Excel harian.',
     targetRoute: '/kasir',
     targetLabel: 'Buka Kasir',
     moduleLabel: 'KasirView',
     highlights: [
-      'Pilih mode Racikan Cepat lalu klik template R Demam.',
-      'Simpan transaksi Cash dalam hitungan detik tanpa hitung manual.',
-      'Stok komponen GRATHEOS (-5) dan DEXTEEM PLUS (-5) langsung terpotong di stock ledger.'
+      'Ketik nama obat di kotak cari lalu klik +, batch tanggal expired terdekat dipilih otomatis (FEFO).',
+      'Pindah tab Resep / Racikan lalu 1-klik R Demam langsung masuk keranjang tanpa potong stok obat.',
+      'Tambahkan resep baru via + Resep Lain (centang simpan ke daftar), atur diskon, dan Export Excel (.xlsx).'
     ]
   },
   {
     id: 'ep02',
+    baseSlug: 'ep02-edit-hapus-audit',
     code: 'EP 02 / 05',
-    durationSec: 22.5,
-    duration: '22.5s',
-    title: 'Salah Input? Hapus / Edit (Konsep Reverse)',
-    subtitle: 'Hapus nota TRX-20261222-005 secara aman — sistem otomatis membuat log reverse tanpa hard-delete.',
-    videoSrc: videoUrl('ep02-reverse-audit.mp4'),
-    fileName: 'ep02-reverse-audit.mp4',
+    durationSec: 33.1,
+    duration: '33.1s',
+    title: 'Salah Input? Edit & Hapus Aman + Audit Log',
+    subtitle: 'Koreksi nota lewat tombol Edit / Hapus familiar: nota lama jadi BATAL, stok balik ke batch ED semula, dan tercatat di Audit Log.',
     targetRoute: '/audit',
     targetLabel: 'Buka Audit Log',
-    moduleLabel: 'AuditView',
+    moduleLabel: 'Kasir + Audit',
     highlights: [
-      'Klik tombol Hapus pada nota/mutasi yang keliru (atau Edit pada pengeluaran).',
-      'Di balik layar sistem menjalankan konsep reverse append-only: data lama tidak hilang.',
-      'Stok GRATHEOS dan DEXTEEM PLUS kembali utuh sementara jejak audit tetap permanen.'
+      'Klik tombol Edit atau Hapus di tabel Penjualan Kasir, lalu isi alasan singkat pada kotak konfirmasi.',
+      'Di balik layar sistem memakai konsep reverse: nota lama dicoret bertanda BATAL dan tidak hilang.',
+      'Stok obat otomatis kembali utuh ke batch tanggal expired semula, dengan jejak aktor & jam permanen di tab Audit.'
     ]
   },
   {
     id: 'ep03',
+    baseSlug: 'ep03-stok-fefo-harga',
     code: 'EP 03 / 05',
-    durationSec: 24.2,
-    duration: '24.2s',
-    title: 'Ubah Harga Tetap & Histori Snapshot',
-    subtitle: 'Perbarui harga AMLODIPINE 10MG HJ dari Rp8.000 ke Rp9.500 tanpa merusak nota lama.',
-    videoSrc: videoUrl('ep03-harga-histori.mp4'),
-    fileName: 'ep03-harga-histori.mp4',
+    durationSec: 38.5,
+    duration: '38.5s',
+    title: 'Stok, Expired Date (FEFO) & Barang Masuk',
+    subtitle: 'Pantau filter Dekat ED, catat Nota Supplier di Barang Masuk, dan perbarui harga jual lengkap dengan Riwayat Harga.',
     targetRoute: '/stok',
     targetLabel: 'Buka Stok Barang',
     moduleLabel: 'StokView',
     highlights: [
-      'Edit harga jual produk di tab Stok Barang dengan pencatatan aktor dan waktu.',
-      'Sistem menyimpan riwayat perubahan harga (siapa, kapan, harga lama -> baru).',
-      'Transaksi sebelumnya tetap terkunci pada snapshot harga lama (Rp8.000).'
+      'Gunakan filter Dekat ED untuk langsung melihat obat yang menipis atau mendekati kadaluarsa.',
+      'Catat kedatangan barang distributor di sub-tab Barang Masuk (No. Nota, Supplier, Qty, Tgl Expired, Harga Beli).',
+      'Edit harga jual AMLODIPINE 10MG HJ sambil menyimpan Riwayat Harga; nota transaksi lama tetap mengunci harga lama.'
     ]
   },
   {
     id: 'ep04',
+    baseSlug: 'ep04-keluar-rekap-excel',
     code: 'EP 04 / 05',
-    durationSec: 25.3,
-    duration: '25.3s',
-    title: 'Pengeluaran & Tutup Kas Harian',
-    subtitle: 'Catat pos familiar (Investor, Belanja Uang Icha, Sales, Bensin, Makan) hingga rekap kas.',
-    videoSrc: videoUrl('ep04-keluar-rekap.mp4'),
-    fileName: 'ep04-keluar-rekap.mp4',
+    durationSec: 34.7,
+    duration: '34.7s',
+    title: 'Pengeluaran, Rekap & Export Excel Rapi',
+    subtitle: 'Catat pengeluaran kategori familiar, pantau 5 KPI Harian/Bulanan otomatis, dan unduh workbook Excel 3 sheet rapi.',
     targetRoute: '/laporan',
-    targetLabel: 'Buka Rekap Kas',
-    moduleLabel: 'Pengeluaran + Laporan',
+    targetLabel: 'Buka Laporan',
+    moduleLabel: 'Keluar + Laporan',
     highlights: [
-      'Input pengeluaran harian memakai kategori Excel yang sudah familiar bagi tim apotek.',
-      'Pantau pemasukan, total pengeluaran, dan kas bersih harian secara langsung.',
-      'Siap dipakai untuk tutup kas akhir shift dan ekspor laporan.'
+      'Input pengeluaran harian memakai kategori familiar: Investor, Belanja Uang Icha, Sales, Bensin, dan Makan.',
+      'Buka tab Laporan (Harian / Bulanan) untuk melihat 5 KPI otomatis: Cash, Transfer, Diskon, Pengeluaran, dan Sisa Bersih.',
+      'Klik Export Excel (.xlsx) untuk mengunduh 3 sheet rapi: Ringkasan & Arus Kas, Detail Penjualan, dan Detail Pengeluaran.'
     ]
   },
   {
     id: 'ep05',
+    baseSlug: 'ep05-master-soft-delete',
     code: 'EP 05 / 05',
-    durationSec: 30.8,
-    duration: '30.8s',
-    title: 'CRUD Obat, Resep & Diskon',
-    subtitle: 'Kelola obat & resep (edit/hapus soft) dan kasih diskon Rp/% langsung di kasir.',
-    videoSrc: videoUrl('ep05-crud-diskon-hutang.mp4'),
-    fileName: 'ep05-crud-diskon-hutang.mp4',
+    durationSec: 31.4,
+    duration: '31.4s',
+    title: 'Kelola Master Data & Hapus Aman (Soft Delete)',
+    subtitle: 'Tambah obat, atur Resep (nama & harga saja), Hapus aman + Pulihkan, dan kelola akun kasir dari Pengguna Aktif.',
     targetRoute: '/stok?tab=racikan',
-    targetLabel: 'Kelola Resep',
-    moduleLabel: 'StokView & KasirView',
+    targetLabel: 'Kelola Master',
+    moduleLabel: 'Stok + Pengguna',
     highlights: [
-      'Buka Stok → Resep / Racikan untuk tambah/edit/hapus (soft delete) resep (nama & harga saja).',
-      'Di Kasir, pilih resep 1 klik langsung masuk keranjang — tidak perlu ketik ulang.',
-      'Aktifkan Diskon (Rp / %) langsung di keranjang — harga master tetap terjaga.'
+      'Tambahkan obat baru dari tab Stok (+ Obat) dan kelola daftar Resep / Racikan cukup dengan nama & harga.',
+      'Klik Hapus (soft delete) tanpa merusak riwayat nota lama; centang Tampilkan terhapus lalu klik Pulihkan kapan saja.',
+      'Buka Pengguna Aktif -> Kelola untuk menambah atau menonaktifkan akun kasir.'
     ]
   }
 ]
@@ -105,14 +100,49 @@ const episodes = [
 const totalDurationLabel = `${episodes.reduce((sum, ep) => sum + ep.durationSec, 0).toFixed(1)}s`
 
 const selectedId = ref(episodes[0].id)
+const viewFormat = ref(typeof window !== 'undefined' && window.innerWidth >= 1024 ? 'desktop' : 'mobile')
+const manualOverride = ref(false)
 const videoError = ref(false)
+const retryKey = ref(0)
+
+function handleResize() {
+  if (manualOverride.value) return
+  const next = window.innerWidth >= 1024 ? 'desktop' : 'mobile'
+  if (next !== viewFormat.value) {
+    viewFormat.value = next
+    videoError.value = false
+  }
+}
+
+onMounted(() => {
+  handleResize()
+  window.addEventListener('resize', handleResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', handleResize)
+})
 
 const activeEpisode = computed(() => {
   return episodes.find((ep) => ep.id === selectedId.value) || episodes[0]
 })
 
+const activeFileName = computed(() => `${activeEpisode.value.baseSlug}-${viewFormat.value}.mp4`)
+const activeVideoSrc = computed(() => videoUrl(activeFileName.value))
+
 function selectEpisode(id) {
   selectedId.value = id
+  videoError.value = false
+}
+
+function setFormat(fmt) {
+  manualOverride.value = true
+  viewFormat.value = fmt
+  videoError.value = false
+}
+
+function retryVideo() {
+  retryKey.value += 1
   videoError.value = false
 }
 </script>
@@ -121,42 +151,76 @@ function selectEpisode(id) {
   <div class="space-y-4">
     <!-- Top Info Strip -->
     <div class="panel p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-apotek">
-          Seri Demo HyperFrames · 9:16 (1080x1920 · 30fps)
+      <div class="min-w-0">
+        <div class="font-mono text-xs font-semibold text-apotek">
+          Seri Video Explainer Responsif v2 · Desktop 16:9 &amp; Mobile 9:16
         </div>
         <h2 class="text-base font-bold tracking-tight mt-0.5">
           Panduan Video Operasional Aplikasi Apotek
         </h2>
         <p class="text-xs text-muted mt-0.5">
-          {{ episodes.length }} video singkat untuk onboarding kasir dan owner — mencakup kasir resep, reverse audit, riwayat harga, tutup kas, serta CRUD preset &amp; diskon.
+          Pemutar otomatis menyesuaikan layar Anda (Desktop 16:9 atau Mobile 9:16), dan bisa diganti manual kapan saja.
         </p>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
         <span class="font-mono text-xs px-2.5 py-1 rounded-[4px] border border-line bg-paper text-ink font-semibold">
           {{ episodes.length }} Episode · {{ totalDurationLabel }} Total
         </span>
       </div>
     </div>
 
-    <!-- Main Layout: Player + Playlist -->
+    <!-- Main Layout: Responsive Player + Playlist -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <!-- Video Stage -->
-      <section class="lg:col-span-5 panel p-4 flex flex-col items-center">
-        <div class="w-full flex items-center justify-between gap-2 pb-3 mb-3 border-b border-line">
-          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-[4px] bg-ink text-white">
-            {{ activeEpisode.code }}
-          </span>
-          <span class="font-mono text-xs text-muted">
-            {{ activeEpisode.moduleLabel }} · {{ activeEpisode.duration }}
-          </span>
+      <section
+        class="panel p-4 flex flex-col items-center"
+        :class="viewFormat === 'desktop' ? 'lg:col-span-7' : 'lg:col-span-5'"
+      >
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-line">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-[4px] bg-ink text-white">
+              {{ activeEpisode.code }}
+            </span>
+            <span class="font-mono text-xs text-muted">
+              {{ activeEpisode.moduleLabel }} · {{ activeEpisode.duration }}
+            </span>
+          </div>
+
+          <!-- Manual Desktop / Mobile Switch -->
+          <div
+            role="group"
+            aria-label="Pilih ukuran tampilan video"
+            class="inline-flex border border-line rounded-[4px] overflow-hidden bg-white"
+          >
+            <button
+              type="button"
+              :aria-pressed="viewFormat === 'desktop'"
+              @click="setFormat('desktop')"
+              class="min-h-[44px] px-3 py-2 text-xs font-mono font-semibold cursor-pointer transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-apotek"
+              :class="viewFormat === 'desktop' ? 'bg-ink text-paper' : 'text-muted hover:text-ink'"
+            >
+              Desktop (16:9)
+            </button>
+            <button
+              type="button"
+              :aria-pressed="viewFormat === 'mobile'"
+              @click="setFormat('mobile')"
+              class="min-h-[44px] px-3 py-2 text-xs font-mono font-semibold border-l border-line cursor-pointer transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-apotek"
+              :class="viewFormat === 'mobile' ? 'bg-apotek text-white' : 'text-muted hover:text-ink'"
+            >
+              Mobile (9:16)
+            </button>
+          </div>
         </div>
 
-        <div class="w-full max-w-[340px] bg-ink rounded-[6px] border border-line-strong overflow-hidden aspect-[9/16] flex items-center justify-center">
+        <div
+          class="w-full bg-ink rounded-[6px] border border-line-strong overflow-hidden flex items-center justify-center transition-all"
+          :class="viewFormat === 'desktop' ? 'aspect-video' : 'max-w-[340px] aspect-[9/16]'"
+        >
           <video
             v-if="!videoError"
-            :key="activeEpisode.id"
-            :src="activeEpisode.videoSrc"
+            :key="`${activeEpisode.id}-${viewFormat}-${retryKey}`"
+            :src="activeVideoSrc"
             controls
             playsinline
             preload="metadata"
@@ -165,38 +229,48 @@ function selectEpisode(id) {
           >
             Browser tidak mendukung pemutaran video MP4.
           </video>
-          <div v-else class="p-5 text-center space-y-2 text-paper">
+          <div v-else class="p-5 text-center space-y-3 text-paper">
             <div class="font-mono text-xs uppercase tracking-wider text-warn-soft">File video belum tersedia</div>
             <p class="text-xs text-paper/80">
-              Jalankan workflow GitHub Actions <code class="font-mono bg-white/10 px-1.5 py-0.5 rounded-[4px]">Render HyperFrames Videos</code> untuk merender dan mempublikasikan MP4 ke GitHub Release <code class="font-mono bg-white/10 px-1.5 py-0.5 rounded-[4px]">videos-latest</code>.
+              Jalankan workflow GitHub Actions <code class="font-mono bg-white/10 px-1.5 py-0.5 rounded-[4px]">Render HyperFrames Videos</code> untuk merender dan mempublikasikan <code class="font-mono bg-white/10 px-1.5 py-0.5 rounded-[4px]">{{ activeFileName }}</code> ke GitHub Release <code class="font-mono bg-white/10 px-1.5 py-0.5 rounded-[4px]">videos-latest</code>.
             </p>
+            <button
+              type="button"
+              @click="retryVideo"
+              class="min-h-[44px] px-4 py-2 rounded-[4px] border border-paper/40 bg-white/10 hover:bg-white/20 text-xs font-mono font-semibold text-paper cursor-pointer transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+            >
+              Coba Lagi
+            </button>
           </div>
         </div>
 
         <div class="w-full mt-3 pt-3 border-t border-line flex flex-wrap items-center justify-between gap-2">
-          <router-link :to="activeEpisode.targetRoute" class="btn-primary">
+          <router-link :to="activeEpisode.targetRoute" class="btn-primary min-h-[44px]">
             {{ activeEpisode.targetLabel }}
           </router-link>
           <a
-            :href="activeEpisode.videoSrc"
-            :download="activeEpisode.fileName"
+            :href="activeVideoSrc"
+            :download="activeFileName"
             target="_blank"
             rel="noopener"
-            class="btn-ghost"
+            class="btn-ghost min-h-[44px]"
           >
-            <IconSvg name="download" cls="w-3.5 h-3.5" />
-            Unduh MP4
+            <IconSvg name="download" cls="w-3.5 h-3.5" aria-hidden="true" />
+            Unduh MP4 ({{ viewFormat === 'desktop' ? '16:9' : '9:16' }})
           </a>
         </div>
       </section>
 
       <!-- Playlist + Episode Details -->
-      <section class="lg:col-span-7 space-y-4">
+      <section
+        class="space-y-4"
+        :class="viewFormat === 'desktop' ? 'lg:col-span-5' : 'lg:col-span-7'"
+      >
         <!-- Active Episode Detail -->
         <div class="panel p-4 space-y-3">
           <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Sedang Diputar</div>
+            <div class="min-w-0">
+              <div class="font-mono text-xs text-muted">Sedang Diputar</div>
               <h3 class="text-base font-bold tracking-tight mt-0.5">{{ activeEpisode.title }}</h3>
               <p class="text-xs text-muted mt-1">{{ activeEpisode.subtitle }}</p>
             </div>
@@ -225,10 +299,10 @@ function selectEpisode(id) {
         <!-- Episode Selector List -->
         <div class="panel overflow-hidden">
           <div class="px-4 py-2.5 border-b border-line bg-paper/70 flex items-center justify-between">
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
+            <span class="font-mono text-xs font-semibold text-muted">
               Daftar Episode Tutorial
             </span>
-            <span class="font-mono text-[11px] text-muted">Klik untuk memutar</span>
+            <span class="font-mono text-xs text-muted">Klik untuk memutar</span>
           </div>
 
           <div class="divide-y divide-line">
@@ -236,8 +310,9 @@ function selectEpisode(id) {
               v-for="ep in episodes"
               :key="ep.id"
               type="button"
+              :aria-current="ep.id === activeEpisode.id ? 'true' : undefined"
               @click="selectEpisode(ep.id)"
-              class="w-full text-left px-4 py-3 flex items-start justify-between gap-3 transition-colors"
+              class="w-full min-h-[44px] text-left px-4 py-3 flex items-start justify-between gap-3 cursor-pointer transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-apotek"
               :class="ep.id === activeEpisode.id
                 ? 'bg-apotek-soft/70'
                 : 'bg-surface hover:bg-paper/70'"

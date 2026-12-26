@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Kedua versi menampilkan 5 KPI Laporan terbaru (tanpa Piutang/Hutang Supplier) dan daftar Pengeluaran dengan kategori familiar Excel.
-- [ ] Simulasi pilih kategori, ketik nominal, pindah ke Laporan, dan klik `Export Excel (.xlsx)` + preview 3 sheet rapi tersinkronisasi tepat dengan cue VO EP 04.
-- [ ] `npm run video:lint` lulus 0 error untuk kedua komposisi EP 04 dan `data-duration >= audioDuration + 0.5s`.
-- [ ] Audit visual keyframe lolos tanpa tumpang tindih atau panah muncul dini.
+- [x] Kedua versi menampilkan 5 KPI Laporan terbaru (tanpa Piutang/Hutang Supplier) dan daftar Pengeluaran dengan kategori familiar Excel.
+- [x] Simulasi pilih kategori, ketik nominal, pindah ke Laporan, dan klik `Export Excel (.xlsx)` + preview 3 sheet rapi tersinkronisasi tepat dengan cue VO EP 04.
+- [x] `npm run video:lint` lulus 0 error untuk kedua komposisi EP 04 dan `data-duration >= audioDuration + 0.5s`.
+- [x] Audit visual keyframe lolos tanpa tumpang tindih atau panah muncul dini.

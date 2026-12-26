@@ -5,7 +5,7 @@ Single source of truth for agents working in the `apotek-ica` monorepo. Keep edi
 ## Repo Map (Context Pointers)
 - `apps/web/` — Vue 3 + Vite + Pinia + Vue Router + Tailwind CSS v3 MVP (`KasirView`, `StokView`, `PengeluaranView`, `LaporanView`, `AuditView`, `TutorialView`). Read `docs/spec-mvp-apotek-ica.md` & `docs/tickets-mvp-apotek-ica.md` before changing business logic.
 - `apps/api/` — Backend starter (`schema.sql`, `.env.example`). Keep tables 1:1 with `apps/web/src/data/seed.js` and `apps/web/src/stores/apotek.js`.
-- `apps/video/` — HyperFrames 9:16 demo series (`1080×1920`, `30fps`, Ep 01–05 + VO WAV + CapCut captions). Read `docs/spec-video.md`, `docs/tickets-video.md`, and `apps/video/styles/tokens.css` before editing scenes.
+- `apps/video/` — HyperFrames responsive explainer series v2 (Desktop `1920×1080` 16:9 & Mobile `1080×1920` 9:16, `30fps`, 10 compositions + VO 48kHz mono + CapCut captions). Read `docs/spec-video.md`, `docs/tickets-video.md`, and `apps/video/styles/tokens.css` before editing scenes.
 - `references/` — Original WhatsApp export, Excel workbooks, and screenshots (`22 Des 2026`). Never alter raw reference files.
 
 ## Domain Invariants (Hard Rules)

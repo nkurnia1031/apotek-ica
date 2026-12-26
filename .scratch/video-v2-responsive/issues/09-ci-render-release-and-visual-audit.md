@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] Seluruh komposisi dan VO v1 yang sudah usang dibersihkan sehingga tidak ada aset yatim.
-- [ ] `npm run video:lint` lulus 0 error untuk seluruh 10 komposisi v2.
-- [ ] Skrip `package.json` video dan `.github/workflows/render-videos.yml` mendukung render 10 MP4 (`ep01..05` × `mobile`/`desktop`, plus input filter per episode & format) dan upload ke GitHub Release `videos-latest`.
-- [ ] Minimal 1 episode penuh (Desktop & Mobile) dirender lokal dan diperiksa keyframe-nya untuk memastikan kualitas visual 100% identik & bersih.
-- [ ] `npm run web:build` dan `graphify update .` lulus bersih.
+- [x] Seluruh komposisi dan VO v1 yang sudah usang dibersihkan sehingga tidak ada aset yatim.
+- [x] `npm run video:lint` lulus 0 error untuk seluruh 10 komposisi v2.
+- [x] Skrip `package.json` video dan `.github/workflows/render-videos.yml` mendukung render 10 MP4 (`ep01..05` × `mobile`/`desktop`, plus input filter per episode & format) dan upload ke GitHub Release `videos-latest`.
+- [x] Minimal 1 episode penuh (Desktop & Mobile) dirender lokal dan diperiksa keyframe-nya untuk memastikan kualitas visual 100% identik & bersih.
+- [x] `npm run web:build` dan `graphify update .` lulus bersih.

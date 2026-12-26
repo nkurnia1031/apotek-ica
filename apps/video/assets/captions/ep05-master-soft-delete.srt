@@ -1,0 +1,79 @@
+1
+00:00:00,080 --> 00:00:01,092
+Kelola master obat,
+
+2
+00:00:01,092 --> 00:00:01,820
+daftar resep,
+
+3
+00:00:01,820 --> 00:00:03,241
+hingga akun kasir dengan rapi
+
+4
+00:00:03,241 --> 00:00:04,754
+tanpa merusak riwayat lama.
+
+5
+00:00:04,754 --> 00:00:05,381
+Di tab Stok,
+
+6
+00:00:05,381 --> 00:00:07,143
+klik tambah Obat untuk mendaftarkan
+
+7
+00:00:07,143 --> 00:00:08,429
+barang baru kapan saja.
+
+8
+00:00:08,429 --> 00:00:09,806
+Pindah ke sub-tab Resep untuk
+
+9
+00:00:09,806 --> 00:00:11,341
+menambah atau mengubah nama dan
+
+10
+00:00:11,341 --> 00:00:12,854
+harga resep dengan praktis.
+
+11
+00:00:12,854 --> 00:00:14,389
+Perlu menghapus data yang tidak
+
+12
+00:00:14,389 --> 00:00:15,606
+dipakai? Klik Hapus,
+
+13
+00:00:15,606 --> 00:00:17,141
+sistem memakai soft delete agar
+
+14
+00:00:17,141 --> 00:00:18,313
+nota lama tetap utuh.
+
+15
+00:00:18,313 --> 00:00:19,882
+Ingin mengaktifkannya lagi?
+
+16
+00:00:19,882 --> 00:00:21,634
+Cukup centang Tampilkan terhapus,
+
+17
+00:00:21,634 --> 00:00:22,748
+lalu klik Pulihkan.
+
+18
+00:00:22,748 --> 00:00:24,500
+Terakhir, buka menu Pengguna Aktif
+
+19
+00:00:24,500 --> 00:00:26,035
+lalu klik Kelola untuk menambah
+
+20
+00:00:26,035 --> 00:00:27,718
+atau menonaktifkan akun kasir.

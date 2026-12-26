@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Kedua versi memakai label `Hapus`, `[TERHAPUS]`, `Tampilkan terhapus`, dan `Pulihkan` (nol kata *Arsip*, nol komponen bahan resep, nol Piutang/Terhutang).
-- [ ] Alur `+ Obat`, kelola `Resep / Racikan`, soft delete + `Pulihkan`, dan modal `Kelola Pengguna` tersinkronisasi tepat dengan cue VO EP 05.
-- [ ] `npm run video:lint` lulus 0 error untuk kedua komposisi EP 05 dan `data-duration >= audioDuration + 0.5s`.
-- [ ] Audit visual keyframe lolos tanpa elemen keluar safe zone atau panah dini.
+- [x] Kedua versi memakai label `Hapus`, `[TERHAPUS]`, `Tampilkan terhapus`, dan `Pulihkan` (nol kata *Arsip*, nol komponen bahan resep, nol Piutang/Terhutang).
+- [x] Alur `+ Obat`, kelola `Resep / Racikan`, soft delete + `Pulihkan`, dan modal `Kelola Pengguna` tersinkronisasi tepat dengan cue VO EP 05.
+- [x] `npm run video:lint` lulus 0 error untuk kedua komposisi EP 05 dan `data-duration >= audioDuration + 0.5s`.
+- [x] Audit visual keyframe lolos tanpa elemen keluar safe zone atau panah dini.

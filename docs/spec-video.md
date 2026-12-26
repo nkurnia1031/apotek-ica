@@ -1,6 +1,6 @@
 # Spec: Seri Video Explainer Responsif v2 — Aplikasi Apotek (Desktop 16:9 & Mobile 9:16)
 
-> **Status**: `ready-for-agent`  
+> **Status**: `done`  
 > **Tracker Lokal**: `.scratch/video-v2-responsive/issues/` (index di `docs/tickets-video.md`)
 
 ---
@@ -55,6 +55,7 @@ Semua episode menggunakan data awal yang identik dengan seed aplikasi (`22 Des 2
 - VO baru digenerate secara deterministik menggunakan Neural TTS Bahasa Indonesia (`id-ID-GadisNeural`, tempo responsif) menjadi 5 file `.wav` (`48 kHz` mono PCM).
 - Setiap episode menghasilkan 1 file `.srt` dan 1 entri terstruktur di `timings.json` yang menyimpan timestamp awal–akhir per kalimat **dan per kata** (`WordBoundary`).
 - Satu track VO `.wav` dipakai bersama oleh versi Mobile dan Desktop untuk episode yang sama agar durasi & narasi identik; `data-duration` komposisi selalu `>= audioDuration + 0.8s`.
+- Untuk menjaga ukuran repo Git dan paket distribusi tetap ringan (< 5 MB), sumber audio disimpan sebagai 5 file `.mp3` (`48 kHz` mono `128 kbps`) di `apps/video/assets/vo/` dan didekode otomatis ke `.wav` (`48 kHz` mono PCM) oleh `apps/video/scripts/prepare_vo_wav.py` sebelum audit, lint, dan render.
 
 ### 3. Dual-Viewport Architecture (10 Komposisi)
 - **Mobile (`9:16`, `1080×1920`, `30fps`)**:

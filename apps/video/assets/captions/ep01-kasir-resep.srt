@@ -1,0 +1,99 @@
+1
+00:00:00,080 --> 00:00:01,152
+Di Aplikasi Apotek,
+
+2
+00:00:01,152 --> 00:00:02,996
+transaksi kasir cukup beberapa klik
+
+3
+00:00:02,996 --> 00:00:04,354
+saja. Ketik nama obat di
+
+4
+00:00:04,354 --> 00:00:04,996
+kotak cari,
+
+5
+00:00:04,996 --> 00:00:06,174
+misalnya Amlodipine,
+
+6
+00:00:06,174 --> 00:00:07,281
+lalu tekan tambah.
+
+7
+00:00:07,281 --> 00:00:09,244
+Tanggal expired otomatis dipilih dari
+
+8
+00:00:09,244 --> 00:00:10,909
+batch paling dekat sesuai aturan
+
+9
+00:00:10,909 --> 00:00:12,290
+FEFO. Mau jual resep?
+
+10
+00:00:12,290 --> 00:00:13,362
+Pindah ke tab Resep,
+
+11
+00:00:13,362 --> 00:00:14,611
+lalu cukup satu klik pada
+
+12
+00:00:14,611 --> 00:00:15,255
+R Demam.
+
+13
+00:00:15,255 --> 00:00:16,671
+Langsung masuk keranjang,
+
+14
+00:00:16,671 --> 00:00:18,039
+tanpa ketik ulang dan tanpa
+
+15
+00:00:18,039 --> 00:00:19,205
+memotong stok obat.
+
+16
+00:00:19,205 --> 00:00:20,252
+Perlu resep baru?
+
+17
+00:00:20,252 --> 00:00:21,133
+Buka Resep Lain,
+
+18
+00:00:21,133 --> 00:00:22,633
+lalu centang simpan ke daftar
+
+19
+00:00:22,633 --> 00:00:24,334
+resep biar besok tinggal klik.
+
+20
+00:00:24,334 --> 00:00:25,691
+Pilih Cash atau Transfer,
+
+21
+00:00:25,691 --> 00:00:27,225
+tambahkan diskon bila perlu,
+
+22
+00:00:27,225 --> 00:00:28,867
+lalu tekan Simpan Transaksi.
+
+23
+00:00:28,867 --> 00:00:30,640
+Terakhir, klik Export Excel untuk
+
+24
+00:00:30,640 --> 00:00:32,840
+langsung mengunduh rekap penjualan harian
+
+25
+00:00:32,840 --> 00:00:33,531
+yang rapi.

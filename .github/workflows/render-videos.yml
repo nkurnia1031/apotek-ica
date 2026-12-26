@@ -20,6 +20,15 @@ on:
           - ep03
           - ep04
           - ep05
+      format:
+        description: Viewport format (all, desktop, mobile)
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - desktop
+          - mobile
 
 permissions:
   contents: write
@@ -30,9 +39,9 @@ concurrency:
 
 jobs:
   render:
-    name: Render & Publish Videos to GitHub Release
+    name: Render & Publish 10 Videos (Desktop 16:9 + Mobile 9:16)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -55,40 +64,59 @@ jobs:
           hyperframes --version
           hyperframes browser ensure
 
-      - name: Lint HyperFrames compositions
+      - name: Decode 48kHz mono PCM WAV voiceovers, audit contract & lint
         working-directory: apps/video
-        run: hyperframes lint
+        run: |
+          python3 scripts/prepare_vo_wav.py
+          python3 scripts/audit_video_v2.py
+          hyperframes lint
 
       - name: Render compositions
         working-directory: apps/video
         env:
           EPISODE: ${{ inputs.episode || 'all' }}
+          FORMAT: ${{ inputs.format || 'all' }}
         run: |
           set -euo pipefail
           mkdir -p renders
+
+          declare -A SLUGS=(
+            [ep01]="ep01-kasir-resep"
+            [ep02]="ep02-edit-hapus-audit"
+            [ep03]="ep03-stok-fefo-harga"
+            [ep04]="ep04-keluar-rekap-excel"
+            [ep05]="ep05-master-soft-delete"
+          )
+
           render_one() {
-            local comp="$1"
-            local out="$2"
+            local slug="$1"
+            local fmt="$2"
+            local comp="compositions/${slug}-${fmt}.html"
+            local out="renders/${slug}-${fmt}.mp4"
             echo "=== Rendering $comp -> $out ==="
             hyperframes render . -c "$comp" -o "$out"
             test -s "$out"
             ffprobe -v error -show_entries format=duration -show_entries stream=width,height -of compact "$out"
           }
-          case "$EPISODE" in
-            all)
-              render_one compositions/ep01-kasir-racikan.html renders/ep01-kasir-racikan.mp4
-              render_one compositions/ep02-reverse-audit.html renders/ep02-reverse-audit.mp4
-              render_one compositions/ep03-harga-histori.html renders/ep03-harga-histori.mp4
-              render_one compositions/ep04-keluar-rekap.html renders/ep04-keluar-rekap.mp4
-              render_one compositions/ep05-crud-diskon-hutang.html renders/ep05-crud-diskon-hutang.mp4
-              ;;
-            ep01) render_one compositions/ep01-kasir-racikan.html renders/ep01-kasir-racikan.mp4 ;;
-            ep02) render_one compositions/ep02-reverse-audit.html renders/ep02-reverse-audit.mp4 ;;
-            ep03) render_one compositions/ep03-harga-histori.html renders/ep03-harga-histori.mp4 ;;
-            ep04) render_one compositions/ep04-keluar-rekap.html renders/ep04-keluar-rekap.mp4 ;;
-            ep05) render_one compositions/ep05-crud-diskon-hutang.html renders/ep05-crud-diskon-hutang.mp4 ;;
-            *) echo "Unknown episode: $EPISODE" >&2; exit 1 ;;
-          esac
+
+          if [ "$EPISODE" = "all" ]; then
+            EPS=(ep01 ep02 ep03 ep04 ep05)
+          else
+            EPS=("$EPISODE")
+          fi
+
+          if [ "$FORMAT" = "all" ]; then
+            FMTS=(mobile desktop)
+          else
+            FMTS=("$FORMAT")
+          fi
+
+          for ep in "${EPS[@]}"; do
+            slug="${SLUGS[$ep]}"
+            for fmt in "${FMTS[@]}"; do
+              render_one "$slug" "$fmt"
+            done
+          done
           ls -lh renders/
 
       - name: Publish MP4 assets to GitHub Release (videos-latest)
@@ -99,8 +127,8 @@ jobs:
           TAG="videos-latest"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" \
-              --title "Tutorial Videos (Latest)" \
-              --notes "Auto-rendered HyperFrames tutorial videos (EP 01 - EP 05) for Aplikasi Apotek."
+              --title "Tutorial Videos v2 (Desktop 16:9 & Mobile 9:16)" \
+              --notes "Auto-rendered HyperFrames responsive tutorial videos (EP 01 - EP 05, Desktop + Mobile) for Aplikasi Apotek."
           fi
           gh release upload "$TAG" apps/video/renders/*.mp4 --clobber
           echo "Published assets:"

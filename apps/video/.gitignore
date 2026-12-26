@@ -6,3 +6,4 @@ renders/
 *.mov
 .DS_Store
 .hyperframes/
+assets/vo/*.wav

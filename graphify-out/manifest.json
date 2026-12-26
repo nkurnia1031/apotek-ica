@@ -432,152 +432,152 @@
     "semantic_hash": ""
   },
   "apps/video/assets/sfx/sfx-cues.json": {
-    "mtime": 1798100763.7479331,
-    "seen": 1798101244.1581569,
+    "mtime": 1798272650.1828227,
+    "seen": 1798273816.0562024,
     "ast_hash": "ffdd479598922ddfc18027c83c54bce2",
     "semantic_hash": ""
   },
   "apps/video/package.json": {
-    "mtime": 1798263097.5347502,
-    "seen": 1798264632.4407892,
-    "ast_hash": "364c5d8df46c893cd6a46618d436f293",
+    "mtime": 1798272650.1800866,
+    "seen": 1798273816.0562108,
+    "ast_hash": "efc01433710ad4f5694b35d5b519772e",
     "semantic_hash": ""
   },
   "apps/video/styles/tokens.css": {
-    "mtime": 1798107752.7666545,
-    "seen": 1798108576.7564669,
-    "ast_hash": "05ef67be0f0cf044a043456df2111e05",
+    "mtime": 1798273144.3750522,
+    "seen": 1798273816.0562456,
+    "ast_hash": "35a848e347df384b326057b1840d9302",
     "semantic_hash": ""
   },
   "apps/web/package.json": {
-    "mtime": 1798265605.7219484,
-    "seen": 1798266178.1307871,
+    "mtime": 1798272650.2498467,
+    "seen": 1798273816.056249,
     "ast_hash": "5134fc59f021c9b3ff9f0a623015f161",
     "semantic_hash": ""
   },
   "apps/web/postcss.config.js": {
-    "mtime": 1798100763.7998953,
-    "seen": 1798101244.1581666,
+    "mtime": 1798272650.2501483,
+    "seen": 1798273816.0562522,
     "ast_hash": "734699bacfd7f35e8a4680c0a98a7080",
     "semantic_hash": ""
   },
   "apps/web/src/App.vue": {
-    "mtime": 1798100763.7998953,
-    "seen": 1798101244.1581688,
+    "mtime": 1798272650.2525659,
+    "seen": 1798273816.0562553,
     "ast_hash": "7d366f878e4408bab788d6da04de7ee7",
     "semantic_hash": ""
   },
   "apps/web/src/components/AppShell.vue": {
-    "mtime": 1798267403.9548912,
-    "seen": 1798267871.4751759,
+    "mtime": 1798272650.253966,
+    "seen": 1798273816.0562582,
     "ast_hash": "b102c52da37c6ed1082cbf6c1c987c65",
     "semantic_hash": ""
   },
   "apps/web/src/components/IconSvg.vue": {
-    "mtime": 1798105327.1939573,
-    "seen": 1798108576.7567983,
+    "mtime": 1798272650.2560496,
+    "seen": 1798273816.0562608,
     "ast_hash": "2b28c99c2543ff9b3dc0ed90e42b4de0",
     "semantic_hash": ""
   },
   "apps/web/src/components/ToastBar.vue": {
-    "mtime": 1798100763.8003476,
-    "seen": 1798101244.1581755,
+    "mtime": 1798272650.2563963,
+    "seen": 1798273816.0562673,
     "ast_hash": "0a77533c23ae9923edbf63857b378e26",
     "semantic_hash": ""
   },
   "apps/web/src/data/seed.js": {
-    "mtime": 1798267403.1588202,
-    "seen": 1798267871.4755976,
+    "mtime": 1798272650.2574205,
+    "seen": 1798273816.0562735,
     "ast_hash": "d0bdb4f60f3fe79f42b0639c9f46642e",
     "semantic_hash": ""
   },
   "apps/web/src/main.js": {
-    "mtime": 1798100763.8003476,
-    "seen": 1798101244.15818,
+    "mtime": 1798272650.2528296,
+    "seen": 1798273816.056276,
     "ast_hash": "51c66301a6fb88c0e180aea2206e0de0",
     "semantic_hash": ""
   },
   "apps/web/src/router/index.js": {
-    "mtime": 1798105327.1939573,
-    "seen": 1798108576.757006,
+    "mtime": 1798272650.2577186,
+    "seen": 1798273816.0562785,
     "ast_hash": "6a9ae804fd64a4edcef16770ba217a2f",
     "semantic_hash": ""
   },
   "apps/web/src/stores/apotek.js": {
-    "mtime": 1798267443.8304536,
-    "seen": 1798267871.4758022,
+    "mtime": 1798272650.2585914,
+    "seen": 1798273816.0562809,
     "ast_hash": "dd11c642485f11b80a33ade4516a9d3b",
     "semantic_hash": ""
   },
   "apps/web/src/style.css": {
-    "mtime": 1798263097.5428553,
-    "seen": 1798264632.4416983,
+    "mtime": 1798272650.2536244,
+    "seen": 1798273816.0562835,
     "ast_hash": "db75ca6179f94a88021a2403cef8dcc5",
     "semantic_hash": ""
   },
   "apps/web/src/utils/format.js": {
-    "mtime": 1798105327.1979578,
-    "seen": 1798108576.7571003,
+    "mtime": 1798272650.2604916,
+    "seen": 1798273816.0562897,
     "ast_hash": "e7fcccd2f4ac9c739fb4fdf392e2d270",
     "semantic_hash": ""
   },
   "apps/web/src/views/AuditView.vue": {
-    "mtime": 1798105327.1979578,
-    "seen": 1798108576.7571032,
+    "mtime": 1798272650.2607574,
+    "seen": 1798273816.0562925,
     "ast_hash": "6ed47a39ba8ff3f35a9988b5eead7a3b",
     "semantic_hash": ""
   },
   "apps/web/src/views/KasirView.vue": {
-    "mtime": 1798267599.652432,
-    "seen": 1798267871.4761055,
+    "mtime": 1798272650.261063,
+    "seen": 1798273816.0562954,
     "ast_hash": "3b59da41e53a60a1d51ba17be97bbb52",
     "semantic_hash": ""
   },
   "apps/web/src/views/LaporanView.vue": {
-    "mtime": 1798267600.6045177,
-    "seen": 1798267871.47611,
+    "mtime": 1798272650.2616615,
+    "seen": 1798273816.056298,
     "ast_hash": "3b058aae2ded6114ac05da482d2b1996",
     "semantic_hash": ""
   },
   "apps/web/src/views/PengeluaranView.vue": {
-    "mtime": 1798106780.3094182,
-    "seen": 1798108576.7571115,
+    "mtime": 1798272650.2639391,
+    "seen": 1798273816.056301,
     "ast_hash": "d9183325f9c06ec714138514d32bdd25",
     "semantic_hash": ""
   },
   "apps/web/src/views/StokView.vue": {
-    "mtime": 1798267720.7353463,
-    "seen": 1798267871.476214,
+    "mtime": 1798272650.2642689,
+    "seen": 1798273816.0563042,
     "ast_hash": "61d0e1dea6d4ed291f5df3df65705be8",
     "semantic_hash": ""
   },
   "apps/web/src/views/TutorialView.vue": {
-    "mtime": 1798267800.0425146,
-    "seen": 1798267871.4762173,
-    "ast_hash": "87fdc78ee073129551ffeb093c554d25",
+    "mtime": 1798272650.2647767,
+    "seen": 1798273816.0563066,
+    "ast_hash": "01d70ef7f3ac4ca3d1c008575cff1c86",
     "semantic_hash": ""
   },
   "apps/web/tailwind.config.js": {
-    "mtime": 1798100763.801644,
-    "seen": 1798101244.1582062,
+    "mtime": 1798272650.2504141,
+    "seen": 1798273816.0563092,
     "ast_hash": "9ebe6424b4697d15af84c616509dc659",
     "semantic_hash": ""
   },
   "apps/web/vite.config.js": {
-    "mtime": 1798100763.801644,
-    "seen": 1798101244.1582086,
+    "mtime": 1798272650.2506826,
+    "seen": 1798273816.056312,
     "ast_hash": "fc33b4c11933e4c454b0acfdbc08f8b2",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1798100763.802372,
-    "seen": 1798101244.1582108,
+    "mtime": 1798272650.163194,
+    "seen": 1798273816.0563157,
     "ast_hash": "68e77bbfefcdcf51d44c028d6d2c0f27",
     "semantic_hash": ""
   },
   "skills-lock.json": {
-    "mtime": 1798105327.2339616,
-    "seen": 1798108576.7573524,
+    "mtime": 1798272650.1650457,
+    "seen": 1798273816.0563188,
     "ast_hash": "44180e0e2cee2f0e5e985564747b79cb",
     "semantic_hash": ""
   },
@@ -1284,212 +1284,398 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1798267256.5737908,
-    "seen": 1798267871.487767,
-    "ast_hash": "508091597cb24c0c856d2347c9b005d9",
+    "mtime": 1798272650.1626465,
+    "seen": 1798273816.071332,
+    "ast_hash": "a9491a50cb41708a97ae03e9c3462810",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798100763.7447603,
-    "seen": 1798101244.1585364,
+    "mtime": 1798272650.1628156,
+    "seen": 1798273816.0713353,
     "ast_hash": "c48562c6c080f032108aa933b252e265",
     "semantic_hash": ""
   },
   "apps/api/README.md": {
-    "mtime": 1798100763.7471685,
-    "seen": 1798101244.1585386,
+    "mtime": 1798272650.1761796,
+    "seen": 1798273816.0713387,
     "ast_hash": "55f74b09f23e0ab9808f7adcb60674c9",
     "semantic_hash": ""
   },
   "apps/video/README.md": {
-    "mtime": 1798100763.7474446,
-    "seen": 1798101244.158541,
+    "mtime": 1798272650.1768806,
+    "seen": 1798273816.0713422,
     "ast_hash": "041856a14f1af5d6c96ab9c5f790564e",
     "semantic_hash": ""
   },
-  "apps/video/compositions/ep01-kasir-racikan.html": {
-    "mtime": 1798263097.5347502,
-    "seen": 1798264632.4547408,
-    "ast_hash": "e5e37b4dcd85fd19ba3d759bfd2c874b",
-    "semantic_hash": ""
-  },
-  "apps/video/compositions/ep02-reverse-audit.html": {
-    "mtime": 1798263097.5347502,
-    "seen": 1798264632.454744,
-    "ast_hash": "0f466812ff038fb48c72c76f936ae36a",
-    "semantic_hash": ""
-  },
-  "apps/video/compositions/ep03-harga-histori.html": {
-    "mtime": 1798263097.5347502,
-    "seen": 1798264632.4547474,
-    "ast_hash": "6dc52df68aa18c0f8f6ceeb9f5997649",
-    "semantic_hash": ""
-  },
-  "apps/video/compositions/ep04-keluar-rekap.html": {
-    "mtime": 1798263097.5347502,
-    "seen": 1798264632.4547505,
-    "ast_hash": "10018342c52d18ec6c4e3040d8419890",
-    "semantic_hash": ""
-  },
   "apps/video/index.html": {
-    "mtime": 1798263097.5347502,
-    "seen": 1798264632.4547577,
-    "ast_hash": "0147d3e933342bd70a8d6972916e7131",
+    "mtime": 1798272650.1771357,
+    "seen": 1798273816.0713742,
+    "ast_hash": "9bad849f5f57833345511644273f3bd2",
     "semantic_hash": ""
   },
   "apps/web/README.md": {
-    "mtime": 1798100763.7998953,
-    "seen": 1798101244.158554,
+    "mtime": 1798272650.2472916,
+    "seen": 1798273816.071377,
     "ast_hash": "7e9f6883bc4528f9ce03ea60d3bc27f8",
     "semantic_hash": ""
   },
   "apps/web/index.html": {
-    "mtime": 1798107011.6097078,
-    "seen": 1798108576.7581253,
+    "mtime": 1798272650.2475793,
+    "seen": 1798273816.0713801,
     "ast_hash": "660dee24ca8abe222db163e078494113",
     "semantic_hash": ""
   },
   "docs/spec-mvp-apotek-ica.md": {
-    "mtime": 1798263097.5428553,
-    "seen": 1798264632.45494,
+    "mtime": 1798272650.2652602,
+    "seen": 1798273816.0713913,
     "ast_hash": "16c7144ce75fcd729b30901978886d20",
     "semantic_hash": ""
   },
   "docs/spec-video.md": {
-    "mtime": 1798100763.802372,
-    "seen": 1798101244.1585608,
-    "ast_hash": "7b85f6a4b2244e46bf3b27fbc2069277",
+    "mtime": 1798272650.2656832,
+    "seen": 1798273816.0713942,
+    "ast_hash": "be5d5cf6776b89dd3fa8445626f18bda",
     "semantic_hash": ""
   },
   "docs/tickets-mvp-apotek-ica.md": {
-    "mtime": 1798263097.5428553,
-    "seen": 1798264632.4550219,
+    "mtime": 1798272650.26597,
+    "seen": 1798273816.0713983,
     "ast_hash": "c71b55a258094d2bc65c72fc22689fbe",
     "semantic_hash": ""
   },
   "docs/tickets-video.md": {
-    "mtime": 1798100763.802372,
-    "seen": 1798101244.1585653,
-    "ast_hash": "b524efa24a82f3c6661ef7485acd7b23",
+    "mtime": 1798272650.266245,
+    "seen": 1798273816.071401,
+    "ast_hash": "90a5ba892689123de668df9c55d277fc",
     "semantic_hash": ""
   },
   "references/chat.md": {
-    "mtime": 1798100763.805575,
-    "seen": 1798101244.1585677,
+    "mtime": 1798272650.2728047,
+    "seen": 1798273816.0714042,
     "ast_hash": "1ac00a344893f3987adccd8167e9b4d3",
     "semantic_hash": ""
   },
   "references/chat.txt": {
-    "mtime": 1798100763.805575,
-    "seen": 1798101244.1585698,
+    "mtime": 1798272650.2730443,
+    "seen": 1798273816.0714078,
     "ast_hash": "7c878a2556bfb81351d4fbcbbab97754",
     "semantic_hash": ""
   },
   "references/images/img_11_12_13.jpeg": {
-    "mtime": 1798100763.8057609,
-    "seen": 1798101244.1585717,
+    "mtime": 1798272650.27441,
+    "seen": 1798273816.0714114,
     "ast_hash": "1b8a1ccc82ae41b9ebd4e927e8183783",
     "semantic_hash": ""
   },
   "references/images/img_11_12_22.jpeg": {
-    "mtime": 1798100763.8092353,
-    "seen": 1798101244.158574,
+    "mtime": 1798272650.2759852,
+    "seen": 1798273816.0714147,
     "ast_hash": "fefb2619f71096bfa247793a762abd6b",
     "semantic_hash": ""
   },
   "references/images/img_11_20_03.jpeg": {
-    "mtime": 1798100763.8092353,
-    "seen": 1798101244.158576,
+    "mtime": 1798272650.2818615,
+    "seen": 1798273816.0714176,
     "ast_hash": "d43b3ac3f29352ae58b0d071f2a58c97",
     "semantic_hash": ""
   },
   "references/images/img_11_20_13.jpeg": {
-    "mtime": 1798100763.8097608,
-    "seen": 1798101244.1585784,
+    "mtime": 1798272650.2848744,
+    "seen": 1798273816.0714211,
     "ast_hash": "63d9aa3d5efabad762c7452b8a481757",
     "semantic_hash": ""
   },
   "references/images/img_12_05_41.jpeg": {
-    "mtime": 1798100763.8097608,
-    "seen": 1798101244.1585805,
+    "mtime": 1798272650.2873306,
+    "seen": 1798273816.0714242,
     "ast_hash": "2cc42ac443e7d991078f5e92bcb13619",
     "semantic_hash": ""
   },
-  "apps/video/assets/vo/ep01_kasir_racikan.wav": {
-    "mtime": 1798100763.7537608,
-    "seen": 1798101244.1585827,
-    "ast_hash": "8236934aeae5281d1ca425d8f5fb1ad0",
-    "semantic_hash": ""
-  },
-  "apps/video/assets/vo/ep02_reverse_audit.wav": {
-    "mtime": 1798100763.7617607,
-    "seen": 1798101244.1585848,
-    "ast_hash": "d811b8588ac8c2197d7d34eab150fc8c",
-    "semantic_hash": ""
-  },
-  "apps/video/assets/vo/ep03_harga_histori.wav": {
-    "mtime": 1798100763.7737608,
-    "seen": 1798101244.1585875,
-    "ast_hash": "c8c587e1bcddb7b52a67bf32c2ec4b03",
-    "semantic_hash": ""
-  },
-  "apps/video/assets/vo/ep04_keluar_rekap.wav": {
-    "mtime": 1798100763.7857609,
-    "seen": 1798101244.1585894,
-    "ast_hash": "b16904135f867cb5421deb115edc5ebb",
-    "semantic_hash": ""
-  },
   "apps/web/src/components/ReverseModal.vue": {
-    "mtime": 1798105327.1939573,
-    "seen": 1798108576.7568007,
+    "mtime": 1798272650.2562282,
+    "seen": 1798273816.056264,
     "ast_hash": "c249980f323b3953d30f6487e8b58d38",
     "semantic_hash": ""
   },
   "apps/web/src/constants/domain.js": {
-    "mtime": 1798263572.4968357,
-    "seen": 1798264632.4414933,
+    "mtime": 1798272650.2566714,
+    "seen": 1798273816.0562704,
     "ast_hash": "ced270e2274c819f53f7f5bfcfe44de9",
     "semantic_hash": ""
   },
   ".github/workflows/ci-cd.yml": {
-    "mtime": 1798263097.510748,
-    "seen": 1798264632.440668,
+    "mtime": 1798272650.1663213,
+    "seen": 1798273816.0561948,
     "ast_hash": "5250157ee4d980614b3cbad9989ed70c",
     "semantic_hash": ""
   },
   ".github/workflows/render-videos.yml": {
-    "mtime": 1798263097.510748,
-    "seen": 1798264632.440673,
-    "ast_hash": "579e060593b99afd5606ed11776760db",
-    "semantic_hash": ""
-  },
-  "apps/video/compositions/ep05-crud-diskon-hutang.html": {
-    "mtime": 1798263097.5347502,
-    "seen": 1798264632.4547539,
-    "ast_hash": "7f39ece4bb3422d6d1ab2aaabab94670",
+    "mtime": 1798272650.1702795,
+    "seen": 1798273816.0561993,
+    "ast_hash": "8f2de9626aa1643bbb37ee5afc064150",
     "semantic_hash": ""
   },
   "apps/web/public/videos/README.txt": {
-    "mtime": 1798263097.5428553,
-    "seen": 1798264632.4549363,
+    "mtime": 1798272650.2523408,
+    "seen": 1798273816.0713863,
     "ast_hash": "741a7ecbff264400656a4efa4cd4b688",
     "semantic_hash": ""
   },
-  "apps/video/assets/vo/ep05_crud_diskon_hutang.wav": {
-    "mtime": 1798263097.522749,
-    "seen": 1798264632.4561274,
-    "ast_hash": "4bf77ec1e5f21d77d3e8f182fbd82df3",
-    "semantic_hash": ""
-  },
   "apps/web/src/utils/exportExcel.js": {
-    "mtime": 1798267720.7073438,
-    "seen": 1798267871.4758964,
+    "mtime": 1798272650.2595608,
+    "seen": 1798273816.056287,
     "ast_hash": "c7d4a706a63b579e2e7d682083ac3c0c",
     "semantic_hash": ""
   },
+  "apps/video/assets/timings.json": {
+    "mtime": 1798272650.1808481,
+    "seen": 1798273816.0562062,
+    "ast_hash": "492cc2103fca04ba065d57d77c6cf513",
+    "semantic_hash": ""
+  },
+  "apps/video/scripts/audit_video_v2.py": {
+    "mtime": 1798272650.2436,
+    "seen": 1798273816.0562139,
+    "ast_hash": "c2da9c45609400095dfe72475d2477b5",
+    "semantic_hash": ""
+  },
+  "apps/video/scripts/build_timings.py": {
+    "mtime": 1798272650.2415764,
+    "seen": 1798273816.0562165,
+    "ast_hash": "2305d731d4a7a831d1714eb829c1615e",
+    "semantic_hash": ""
+  },
+  "apps/video/scripts/episodes/ep01.js": {
+    "mtime": 1798272650.2445147,
+    "seen": 1798273816.0562196,
+    "ast_hash": "a115ab57cdfdaa54bafc90e1ea1fea21",
+    "semantic_hash": ""
+  },
+  "apps/video/scripts/episodes/ep02.js": {
+    "mtime": 1798272650.2449608,
+    "seen": 1798273816.0562224,
+    "ast_hash": "4fe7acdf2aacf3bd5f4070e5546690aa",
+    "semantic_hash": ""
+  },
+  "apps/video/scripts/episodes/ep03.js": {
+    "mtime": 1798272650.2456937,
+    "seen": 1798273816.0562258,
+    "ast_hash": "f1d366361989cfd1acebe4ddedf57ea2",
+    "semantic_hash": ""
+  },
+  "apps/video/scripts/episodes/ep04.js": {
+    "mtime": 1798272650.2461848,
+    "seen": 1798273816.0562286,
+    "ast_hash": "867e715168ee4c7d48063e3dadcee964",
+    "semantic_hash": ""
+  },
+  "apps/video/scripts/episodes/ep05.js": {
+    "mtime": 1798272650.2467294,
+    "seen": 1798273816.056231,
+    "ast_hash": "8f707e16dbdc21f49a5d0172a844eac6",
+    "semantic_hash": ""
+  },
+  "apps/video/scripts/generate_vo.py": {
+    "mtime": 1798272650.2408922,
+    "seen": 1798273816.0562334,
+    "ast_hash": "56114e8be6137d59627e2db3340a91bc",
+    "semantic_hash": ""
+  },
+  "apps/video/scripts/motion-kit.js": {
+    "mtime": 1798272650.2431893,
+    "seen": 1798273816.056236,
+    "ast_hash": "1679527342edd7b3e7e4956e7402a2f8",
+    "semantic_hash": ""
+  },
+  "apps/video/scripts/prepare_vo_wav.py": {
+    "mtime": 1798272650.2439406,
+    "seen": 1798273816.0562391,
+    "ast_hash": "805fad06415d82e1689dadb187b49347",
+    "semantic_hash": ""
+  },
+  "apps/video/scripts/timings-data.js": {
+    "mtime": 1798272650.2425306,
+    "seen": 1798273816.0562418,
+    "ast_hash": "a655ee10704c108fa5dfc0c43677341d",
+    "semantic_hash": ""
+  },
+  ".scratch/video-v2-responsive/issues/01-vo-audio-and-word-timings.md": {
+    "mtime": 1798272650.1706269,
+    "seen": 1798273816.0713027,
+    "ast_hash": "15b8787a4a7bd24d7d5c69661a0a78fc",
+    "semantic_hash": ""
+  },
+  ".scratch/video-v2-responsive/issues/02-responsive-design-system-and-motion-kit.md": {
+    "mtime": 1798272650.1708202,
+    "seen": 1798273816.0713067,
+    "ast_hash": "6ae5161703a1bf94a7f0859abe4da82e",
+    "semantic_hash": ""
+  },
+  ".scratch/video-v2-responsive/issues/03-ep01-kasir-resep-1klik.md": {
+    "mtime": 1798272650.1710474,
+    "seen": 1798273816.07131,
+    "ast_hash": "330a546bc5df8586117e161256ac9f13",
+    "semantic_hash": ""
+  },
+  ".scratch/video-v2-responsive/issues/04-ep02-edit-hapus-audit.md": {
+    "mtime": 1798272650.1712227,
+    "seen": 1798273816.071313,
+    "ast_hash": "2734eb0eab0b3884466486a3f91d89fb",
+    "semantic_hash": ""
+  },
+  ".scratch/video-v2-responsive/issues/05-ep03-stok-fefo-harga.md": {
+    "mtime": 1798272650.1715677,
+    "seen": 1798273816.0713155,
+    "ast_hash": "4a6d447127e32af0615c8fecf6a5add7",
+    "semantic_hash": ""
+  },
+  ".scratch/video-v2-responsive/issues/06-ep04-keluar-rekap-excel.md": {
+    "mtime": 1798272650.1727674,
+    "seen": 1798273816.0713184,
+    "ast_hash": "bab4053fe88c12972185fa7bb44ed2b1",
+    "semantic_hash": ""
+  },
+  ".scratch/video-v2-responsive/issues/07-ep05-master-soft-delete.md": {
+    "mtime": 1798272650.172958,
+    "seen": 1798273816.0713208,
+    "ast_hash": "29f7d4ef8ae5e5a1d0d7b79232d8ef0d",
+    "semantic_hash": ""
+  },
+  ".scratch/video-v2-responsive/issues/08-tutorial-view-responsive-player.md": {
+    "mtime": 1798272650.173367,
+    "seen": 1798273816.071324,
+    "ast_hash": "7d31433c6db28b8f0831847f1f50d49d",
+    "semantic_hash": ""
+  },
+  ".scratch/video-v2-responsive/issues/09-ci-render-release-and-visual-audit.md": {
+    "mtime": 1798272650.1736734,
+    "seen": 1798273816.071327,
+    "ast_hash": "0ec23a73b87bbc9a1b461c13594e9fec",
+    "semantic_hash": ""
+  },
+  "apps/video/compositions/ep01-kasir-resep-desktop.html": {
+    "mtime": 1798273014.3664768,
+    "seen": 1798273816.0713456,
+    "ast_hash": "0451bc78f966eb29556e534be5a7904f",
+    "semantic_hash": ""
+  },
+  "apps/video/compositions/ep01-kasir-resep-mobile.html": {
+    "mtime": 1798273014.3667274,
+    "seen": 1798273816.0713484,
+    "ast_hash": "f8c94500f7826cf7a49a5b7351b2528d",
+    "semantic_hash": ""
+  },
+  "apps/video/compositions/ep02-edit-hapus-audit-desktop.html": {
+    "mtime": 1798273014.3668644,
+    "seen": 1798273816.0713513,
+    "ast_hash": "d98bdbeb91aa403812994299a7290b6b",
+    "semantic_hash": ""
+  },
+  "apps/video/compositions/ep02-edit-hapus-audit-mobile.html": {
+    "mtime": 1798273014.3669872,
+    "seen": 1798273816.0713546,
+    "ast_hash": "45eb777f687d9ebaa4f9dd4f66140614",
+    "semantic_hash": ""
+  },
+  "apps/video/compositions/ep03-stok-fefo-harga-desktop.html": {
+    "mtime": 1798273014.3671222,
+    "seen": 1798273816.0713575,
+    "ast_hash": "3dec7112d435f691f8404cba04e7fa59",
+    "semantic_hash": ""
+  },
+  "apps/video/compositions/ep03-stok-fefo-harga-mobile.html": {
+    "mtime": 1798273014.3673031,
+    "seen": 1798273816.0713596,
+    "ast_hash": "a69a79310b302a17fa2d8e8312b1689f",
+    "semantic_hash": ""
+  },
+  "apps/video/compositions/ep04-keluar-rekap-excel-desktop.html": {
+    "mtime": 1798273014.3674245,
+    "seen": 1798273816.0713623,
+    "ast_hash": "3341ea0baf74b0a3f61de59489e2a701",
+    "semantic_hash": ""
+  },
+  "apps/video/compositions/ep04-keluar-rekap-excel-mobile.html": {
+    "mtime": 1798273014.367538,
+    "seen": 1798273816.0713649,
+    "ast_hash": "9cf9249450dc17e9544292abc2d8ce90",
+    "semantic_hash": ""
+  },
+  "apps/video/compositions/ep05-master-soft-delete-desktop.html": {
+    "mtime": 1798273014.3677866,
+    "seen": 1798273816.0713682,
+    "ast_hash": "1fab81f33fc1cfc2d62b9bb2afa5c0c2",
+    "semantic_hash": ""
+  },
+  "apps/video/compositions/ep05-master-soft-delete-mobile.html": {
+    "mtime": 1798273014.3679428,
+    "seen": 1798273816.0713708,
+    "ast_hash": "16b6702e38cede7bc78c4881de106a2c",
+    "semantic_hash": ""
+  },
+  "apps/video/assets/vo/ep01-kasir-resep.mp3": {
+    "mtime": 1798272650.183978,
+    "seen": 1798273816.0714269,
+    "ast_hash": "098d8c021803e8eb7f3436350f4d55df",
+    "semantic_hash": ""
+  },
+  "apps/video/assets/vo/ep01-kasir-resep.wav": {
+    "mtime": 1798272788.5133965,
+    "seen": 1798273816.07143,
+    "ast_hash": "5756311d9b591c0357f08e2fed855686",
+    "semantic_hash": ""
+  },
+  "apps/video/assets/vo/ep02-edit-hapus-audit.mp3": {
+    "mtime": 1798272650.1959789,
+    "seen": 1798273816.0714326,
+    "ast_hash": "829ece9a0c120627f27fe85f8986cec6",
+    "semantic_hash": ""
+  },
+  "apps/video/assets/vo/ep02-edit-hapus-audit.wav": {
+    "mtime": 1798272788.8294163,
+    "seen": 1798273816.0714357,
+    "ast_hash": "6032d0bc5d375ac90358852b49b19ab2",
+    "semantic_hash": ""
+  },
+  "apps/video/assets/vo/ep03-stok-fefo-harga.mp3": {
+    "mtime": 1798272650.20798,
+    "seen": 1798273816.0714383,
+    "ast_hash": "b80a790d6bb307518b771dd9e210656e",
+    "semantic_hash": ""
+  },
+  "apps/video/assets/vo/ep03-stok-fefo-harga.wav": {
+    "mtime": 1798272789.2014394,
+    "seen": 1798273816.0714407,
+    "ast_hash": "56bf3e76ba2661834ba2e3cdf77927b7",
+    "semantic_hash": ""
+  },
+  "apps/video/assets/vo/ep04-keluar-rekap-excel.mp3": {
+    "mtime": 1798272650.2199807,
+    "seen": 1798273816.0714428,
+    "ast_hash": "54de5ec7e98e4c587dd668b7b0a2e481",
+    "semantic_hash": ""
+  },
+  "apps/video/assets/vo/ep04-keluar-rekap-excel.wav": {
+    "mtime": 1798272789.497458,
+    "seen": 1798273816.0714457,
+    "ast_hash": "92e75dbd41b90f7b6bf5656e12550368",
+    "semantic_hash": ""
+  },
+  "apps/video/assets/vo/ep05-master-soft-delete.mp3": {
+    "mtime": 1798272650.2279816,
+    "seen": 1798273816.071448,
+    "ast_hash": "c3bc7588cfaabaf856913409217a2612",
+    "semantic_hash": ""
+  },
+  "apps/video/assets/vo/ep05-master-soft-delete.wav": {
+    "mtime": 1798272789.7814755,
+    "seen": 1798273816.071451,
+    "ast_hash": "2b63cb2ff3b38aa148fe99eee1c40e75",
+    "semantic_hash": ""
+  },
   "apps/web/package-lock.json": {
-    "mtime": 1798265605.8339586,
-    "seen": 1798266178.1475801,
+    "mtime": 1798272650.2486005,
+    "seen": 1798273816.0714543,
     "ast_hash": "4e96dc187b8c3c97e2e7d550c70f2f94",
     "semantic_hash": ""
   }

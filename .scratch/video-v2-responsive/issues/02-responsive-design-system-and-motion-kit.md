@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] Layout Mobile (`1080×1920`) identik 1:1 dengan tampilan mobile web (top bar + 6-tab bottom bar) dan menjaga TikTok safe zone (`top >= 140px`, `bottom >= 230px`, `side >= 56px`).
-- [ ] Layout Desktop (`1920×1080`) identik 1:1 dengan tampilan desktop web (sidebar kiri 6 menu + Pengguna Aktif + area utama 2 kolom) dengan caption CapCut yang tidak menutupi tombol aksi.
-- [ ] Paket motion kit GSAP bersifat finite (`{ paused: true }`), nol `repeat: -1`, nol `Math.random()`, nol `Date.now()`, dan nol panah SVG yang muncul sebelum cue VO-nya.
-- [ ] Zoom/pan kamera diterapkan pada kontainer scroll bagian dalam sehingga frame luar dan safe zone tidak pernah terpotong.
-- [ ] Palet, tipografi (`IBM Plex Sans` + `IBM Plex Mono`), dan radius mematuhi aturan anti-slop (nol neon gradient, glassmorphism, atau emoji).
+- [x] Layout Mobile (`1080×1920`) identik 1:1 dengan tampilan mobile web (top bar + 6-tab bottom bar) dan menjaga TikTok safe zone (`top >= 140px`, `bottom >= 230px`, `side >= 56px`).
+- [x] Layout Desktop (`1920×1080`) identik 1:1 dengan tampilan desktop web (sidebar kiri 6 menu + Pengguna Aktif + area utama 2 kolom) dengan caption CapCut yang tidak menutupi tombol aksi.
+- [x] Paket motion kit GSAP bersifat finite (`{ paused: true }`), nol `repeat: -1`, nol `Math.random()`, nol `Date.now()`, dan nol panah SVG yang muncul sebelum cue VO-nya.
+- [x] Zoom/pan kamera diterapkan pada kontainer scroll bagian dalam sehingga frame luar dan safe zone tidak pernah terpotong.
+- [x] Palet, tipografi (`IBM Plex Sans` + `IBM Plex Mono`), dan radius mematuhi aturan anti-slop (nol neon gradient, glassmorphism, atau emoji).

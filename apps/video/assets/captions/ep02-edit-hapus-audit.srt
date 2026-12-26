@@ -1,0 +1,91 @@
+1
+00:00:00,080 --> 00:00:01,655
+Salah input transaksi di kasir?
+
+2
+00:00:01,655 --> 00:00:03,070
+Tenang, datanya tetap aman dan
+
+3
+00:00:03,070 --> 00:00:03,842
+bisa dilacak.
+
+4
+00:00:03,842 --> 00:00:04,794
+Di tabel penjualan,
+
+5
+00:00:04,794 --> 00:00:06,008
+cukup klik tombol Edit atau
+
+6
+00:00:06,008 --> 00:00:07,360
+Hapus yang sudah familiar.
+
+7
+00:00:07,360 --> 00:00:08,956
+Ketik alasan pembatalan singkat di
+
+8
+00:00:08,956 --> 00:00:09,843
+kotak konfirmasi,
+
+9
+00:00:09,843 --> 00:00:10,826
+lalu tekan simpan.
+
+10
+00:00:10,826 --> 00:00:11,567
+Di balik layar,
+
+11
+00:00:11,567 --> 00:00:13,035
+sistem memakai konsep reverse:
+
+12
+00:00:13,035 --> 00:00:14,513
+nota lama dicoret bertanda BATAL
+
+13
+00:00:14,513 --> 00:00:15,602
+dan tetap tersimpan.
+
+14
+00:00:15,602 --> 00:00:17,027
+Stok obat yang sempat terpotong
+
+15
+00:00:17,027 --> 00:00:18,412
+otomatis kembali utuh ke batch
+
+16
+00:00:18,412 --> 00:00:19,658
+tanggal expired semula.
+
+17
+00:00:19,658 --> 00:00:20,978
+Sekarang buka tab Audit untuk
+
+18
+00:00:20,978 --> 00:00:22,773
+melihat seluruh jejak transaksi secara
+
+19
+00:00:22,773 --> 00:00:23,957
+permanen. Nama kasir,
+
+20
+00:00:23,957 --> 00:00:24,633
+jam kejadian,
+
+21
+00:00:24,633 --> 00:00:26,640
+hingga alasan pembatalan semuanya tercatat
+
+22
+00:00:26,640 --> 00:00:27,696
+rapi tanpa ada data yang
+
+23
+00:00:27,696 --> 00:00:28,203
+hilang.

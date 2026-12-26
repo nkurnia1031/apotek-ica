@@ -1,0 +1,5438 @@
+{
+  "ep01-kasir-resep": {
+    "id": "ep01-kasir-resep",
+    "code": "EP 01 / 05",
+    "title": "Kasir Cepat: Barang & Resep 1-Klik",
+    "audioFile": "../assets/vo/ep01-kasir-resep.wav",
+    "srtFile": "../assets/captions/ep01-kasir-resep.srt",
+    "audioDuration": 37.56,
+    "compositionDuration": 38.7,
+    "segments": [
+      {
+        "index": 0,
+        "text": "Di Aplikasi Apotek, transaksi kasir cukup beberapa klik saja.",
+        "start": 0.08,
+        "end": 3.448
+      },
+      {
+        "index": 1,
+        "text": "Ketik nama obat di kotak cari, misalnya Amlodipine, lalu tekan tambah.",
+        "start": 3.448,
+        "end": 7.281
+      },
+      {
+        "index": 2,
+        "text": "Tanggal expired otomatis dipilih dari batch paling dekat sesuai aturan FEFO.",
+        "start": 7.281,
+        "end": 11.361
+      },
+      {
+        "index": 3,
+        "text": "Mau jual resep? Pindah ke tab Resep, lalu cukup satu klik pada R Demam.",
+        "start": 11.361,
+        "end": 15.255
+      },
+      {
+        "index": 4,
+        "text": "Langsung masuk keranjang, tanpa ketik ulang dan tanpa memotong stok obat.",
+        "start": 15.255,
+        "end": 19.205
+      },
+      {
+        "index": 5,
+        "text": "Perlu resep baru? Buka Resep Lain, lalu centang simpan ke daftar resep biar besok tinggal klik.",
+        "start": 19.205,
+        "end": 24.334
+      },
+      {
+        "index": 6,
+        "text": "Pilih Cash atau Transfer, tambahkan diskon bila perlu, lalu tekan Simpan Transaksi.",
+        "start": 24.334,
+        "end": 28.867
+      },
+      {
+        "index": 7,
+        "text": "Terakhir, klik Export Excel untuk langsung mengunduh rekap penjualan harian yang rapi.",
+        "start": 28.867,
+        "end": 33.531
+      }
+    ],
+    "phrases": [
+      {
+        "start": 0.08,
+        "end": 1.152,
+        "text": "Di Aplikasi Apotek,",
+        "words": [
+          {
+            "text": "Di",
+            "start": 0.08,
+            "end": 0.212
+          },
+          {
+            "text": "Aplikasi",
+            "start": 0.212,
+            "end": 0.688
+          },
+          {
+            "text": "Apotek,",
+            "start": 0.688,
+            "end": 1.152
+          }
+        ]
+      },
+      {
+        "start": 1.152,
+        "end": 2.996,
+        "text": "transaksi kasir cukup beberapa klik",
+        "words": [
+          {
+            "text": "transaksi",
+            "start": 1.152,
+            "end": 1.687
+          },
+          {
+            "text": "kasir",
+            "start": 1.687,
+            "end": 1.985
+          },
+          {
+            "text": "cukup",
+            "start": 1.985,
+            "end": 2.282
+          },
+          {
+            "text": "beberapa",
+            "start": 2.282,
+            "end": 2.758
+          },
+          {
+            "text": "klik",
+            "start": 2.758,
+            "end": 2.996
+          }
+        ]
+      },
+      {
+        "start": 2.996,
+        "end": 4.354,
+        "text": "saja. Ketik nama obat di",
+        "words": [
+          {
+            "text": "saja.",
+            "start": 2.996,
+            "end": 3.448
+          },
+          {
+            "text": "Ketik",
+            "start": 3.448,
+            "end": 3.746
+          },
+          {
+            "text": "nama",
+            "start": 3.746,
+            "end": 3.984
+          },
+          {
+            "text": "obat",
+            "start": 3.984,
+            "end": 4.222
+          },
+          {
+            "text": "di",
+            "start": 4.222,
+            "end": 4.354
+          }
+        ]
+      },
+      {
+        "start": 4.354,
+        "end": 4.996,
+        "text": "kotak cari,",
+        "words": [
+          {
+            "text": "kotak",
+            "start": 4.354,
+            "end": 4.651
+          },
+          {
+            "text": "cari,",
+            "start": 4.651,
+            "end": 4.996
+          }
+        ]
+      },
+      {
+        "start": 4.996,
+        "end": 6.174,
+        "text": "misalnya Amlodipine,",
+        "words": [
+          {
+            "text": "misalnya",
+            "start": 4.996,
+            "end": 5.472
+          },
+          {
+            "text": "Amlodipine,",
+            "start": 5.472,
+            "end": 6.174
+          }
+        ]
+      },
+      {
+        "start": 6.174,
+        "end": 7.281,
+        "text": "lalu tekan tambah.",
+        "words": [
+          {
+            "text": "lalu",
+            "start": 6.174,
+            "end": 6.412
+          },
+          {
+            "text": "tekan",
+            "start": 6.412,
+            "end": 6.709
+          },
+          {
+            "text": "tambah.",
+            "start": 6.709,
+            "end": 7.281
+          }
+        ]
+      },
+      {
+        "start": 7.281,
+        "end": 9.244,
+        "text": "Tanggal expired otomatis dipilih dari",
+        "words": [
+          {
+            "text": "Tanggal",
+            "start": 7.281,
+            "end": 7.697
+          },
+          {
+            "text": "expired",
+            "start": 7.697,
+            "end": 8.114
+          },
+          {
+            "text": "otomatis",
+            "start": 8.114,
+            "end": 8.589
+          },
+          {
+            "text": "dipilih",
+            "start": 8.589,
+            "end": 9.006
+          },
+          {
+            "text": "dari",
+            "start": 9.006,
+            "end": 9.244
+          }
+        ]
+      },
+      {
+        "start": 9.244,
+        "end": 10.909,
+        "text": "batch paling dekat sesuai aturan",
+        "words": [
+          {
+            "text": "batch",
+            "start": 9.244,
+            "end": 9.541
+          },
+          {
+            "text": "paling",
+            "start": 9.541,
+            "end": 9.898
+          },
+          {
+            "text": "dekat",
+            "start": 9.898,
+            "end": 10.195
+          },
+          {
+            "text": "sesuai",
+            "start": 10.195,
+            "end": 10.552
+          },
+          {
+            "text": "aturan",
+            "start": 10.552,
+            "end": 10.909
+          }
+        ]
+      },
+      {
+        "start": 10.909,
+        "end": 12.29,
+        "text": "FEFO. Mau jual resep?",
+        "words": [
+          {
+            "text": "FEFO.",
+            "start": 10.909,
+            "end": 11.361
+          },
+          {
+            "text": "Mau",
+            "start": 11.361,
+            "end": 11.54
+          },
+          {
+            "text": "jual",
+            "start": 11.54,
+            "end": 11.778
+          },
+          {
+            "text": "resep?",
+            "start": 11.778,
+            "end": 12.29
+          }
+        ]
+      },
+      {
+        "start": 12.29,
+        "end": 13.362,
+        "text": "Pindah ke tab Resep,",
+        "words": [
+          {
+            "text": "Pindah",
+            "start": 12.29,
+            "end": 12.647
+          },
+          {
+            "text": "ke",
+            "start": 12.647,
+            "end": 12.779
+          },
+          {
+            "text": "tab",
+            "start": 12.779,
+            "end": 12.957
+          },
+          {
+            "text": "Resep,",
+            "start": 12.957,
+            "end": 13.362
+          }
+        ]
+      },
+      {
+        "start": 13.362,
+        "end": 14.611,
+        "text": "lalu cukup satu klik pada",
+        "words": [
+          {
+            "text": "lalu",
+            "start": 13.362,
+            "end": 13.6
+          },
+          {
+            "text": "cukup",
+            "start": 13.6,
+            "end": 13.897
+          },
+          {
+            "text": "satu",
+            "start": 13.897,
+            "end": 14.135
+          },
+          {
+            "text": "klik",
+            "start": 14.135,
+            "end": 14.373
+          },
+          {
+            "text": "pada",
+            "start": 14.373,
+            "end": 14.611
+          }
+        ]
+      },
+      {
+        "start": 14.611,
+        "end": 15.255,
+        "text": "R Demam.",
+        "words": [
+          {
+            "text": "R",
+            "start": 14.611,
+            "end": 14.743
+          },
+          {
+            "text": "Demam.",
+            "start": 14.743,
+            "end": 15.255
+          }
+        ]
+      },
+      {
+        "start": 15.255,
+        "end": 16.671,
+        "text": "Langsung masuk keranjang,",
+        "words": [
+          {
+            "text": "Langsung",
+            "start": 15.255,
+            "end": 15.731
+          },
+          {
+            "text": "masuk",
+            "start": 15.731,
+            "end": 16.028
+          },
+          {
+            "text": "keranjang,",
+            "start": 16.028,
+            "end": 16.671
+          }
+        ]
+      },
+      {
+        "start": 16.671,
+        "end": 18.039,
+        "text": "tanpa ketik ulang dan tanpa",
+        "words": [
+          {
+            "text": "tanpa",
+            "start": 16.671,
+            "end": 16.968
+          },
+          {
+            "text": "ketik",
+            "start": 16.968,
+            "end": 17.266
+          },
+          {
+            "text": "ulang",
+            "start": 17.266,
+            "end": 17.563
+          },
+          {
+            "text": "dan",
+            "start": 17.563,
+            "end": 17.741
+          },
+          {
+            "text": "tanpa",
+            "start": 17.741,
+            "end": 18.039
+          }
+        ]
+      },
+      {
+        "start": 18.039,
+        "end": 19.205,
+        "text": "memotong stok obat.",
+        "words": [
+          {
+            "text": "memotong",
+            "start": 18.039,
+            "end": 18.514
+          },
+          {
+            "text": "stok",
+            "start": 18.514,
+            "end": 18.752
+          },
+          {
+            "text": "obat.",
+            "start": 18.752,
+            "end": 19.205
+          }
+        ]
+      },
+      {
+        "start": 19.205,
+        "end": 20.252,
+        "text": "Perlu resep baru?",
+        "words": [
+          {
+            "text": "Perlu",
+            "start": 19.205,
+            "end": 19.502
+          },
+          {
+            "text": "resep",
+            "start": 19.502,
+            "end": 19.8
+          },
+          {
+            "text": "baru?",
+            "start": 19.8,
+            "end": 20.252
+          }
+        ]
+      },
+      {
+        "start": 20.252,
+        "end": 21.133,
+        "text": "Buka Resep Lain,",
+        "words": [
+          {
+            "text": "Buka",
+            "start": 20.252,
+            "end": 20.49
+          },
+          {
+            "text": "Resep",
+            "start": 20.49,
+            "end": 20.788
+          },
+          {
+            "text": "Lain,",
+            "start": 20.788,
+            "end": 21.133
+          }
+        ]
+      },
+      {
+        "start": 21.133,
+        "end": 22.633,
+        "text": "lalu centang simpan ke daftar",
+        "words": [
+          {
+            "text": "lalu",
+            "start": 21.133,
+            "end": 21.371
+          },
+          {
+            "text": "centang",
+            "start": 21.371,
+            "end": 21.787
+          },
+          {
+            "text": "simpan",
+            "start": 21.787,
+            "end": 22.144
+          },
+          {
+            "text": "ke",
+            "start": 22.144,
+            "end": 22.276
+          },
+          {
+            "text": "daftar",
+            "start": 22.276,
+            "end": 22.633
+          }
+        ]
+      },
+      {
+        "start": 22.633,
+        "end": 24.334,
+        "text": "resep biar besok tinggal klik.",
+        "words": [
+          {
+            "text": "resep",
+            "start": 22.633,
+            "end": 22.93
+          },
+          {
+            "text": "biar",
+            "start": 22.93,
+            "end": 23.168
+          },
+          {
+            "text": "besok",
+            "start": 23.168,
+            "end": 23.465
+          },
+          {
+            "text": "tinggal",
+            "start": 23.465,
+            "end": 23.882
+          },
+          {
+            "text": "klik.",
+            "start": 23.882,
+            "end": 24.334
+          }
+        ]
+      },
+      {
+        "start": 24.334,
+        "end": 25.691,
+        "text": "Pilih Cash atau Transfer,",
+        "words": [
+          {
+            "text": "Pilih",
+            "start": 24.334,
+            "end": 24.632
+          },
+          {
+            "text": "Cash",
+            "start": 24.632,
+            "end": 24.87
+          },
+          {
+            "text": "atau",
+            "start": 24.87,
+            "end": 25.108
+          },
+          {
+            "text": "Transfer,",
+            "start": 25.108,
+            "end": 25.691
+          }
+        ]
+      },
+      {
+        "start": 25.691,
+        "end": 27.225,
+        "text": "tambahkan diskon bila perlu,",
+        "words": [
+          {
+            "text": "tambahkan",
+            "start": 25.691,
+            "end": 26.226
+          },
+          {
+            "text": "diskon",
+            "start": 26.226,
+            "end": 26.583
+          },
+          {
+            "text": "bila",
+            "start": 26.583,
+            "end": 26.821
+          },
+          {
+            "text": "perlu,",
+            "start": 26.821,
+            "end": 27.225
+          }
+        ]
+      },
+      {
+        "start": 27.225,
+        "end": 28.867,
+        "text": "lalu tekan Simpan Transaksi.",
+        "words": [
+          {
+            "text": "lalu",
+            "start": 27.225,
+            "end": 27.463
+          },
+          {
+            "text": "tekan",
+            "start": 27.463,
+            "end": 27.761
+          },
+          {
+            "text": "Simpan",
+            "start": 27.761,
+            "end": 28.117
+          },
+          {
+            "text": "Transaksi.",
+            "start": 28.117,
+            "end": 28.867
+          }
+        ]
+      },
+      {
+        "start": 28.867,
+        "end": 30.64,
+        "text": "Terakhir, klik Export Excel untuk",
+        "words": [
+          {
+            "text": "Terakhir,",
+            "start": 28.867,
+            "end": 29.451
+          },
+          {
+            "text": "klik",
+            "start": 29.451,
+            "end": 29.688
+          },
+          {
+            "text": "Export",
+            "start": 29.688,
+            "end": 30.045
+          },
+          {
+            "text": "Excel",
+            "start": 30.045,
+            "end": 30.343
+          },
+          {
+            "text": "untuk",
+            "start": 30.343,
+            "end": 30.64
+          }
+        ]
+      },
+      {
+        "start": 30.64,
+        "end": 32.84,
+        "text": "langsung mengunduh rekap penjualan harian",
+        "words": [
+          {
+            "text": "langsung",
+            "start": 30.64,
+            "end": 31.116
+          },
+          {
+            "text": "mengunduh",
+            "start": 31.116,
+            "end": 31.651
+          },
+          {
+            "text": "rekap",
+            "start": 31.651,
+            "end": 31.948
+          },
+          {
+            "text": "penjualan",
+            "start": 31.948,
+            "end": 32.484
+          },
+          {
+            "text": "harian",
+            "start": 32.484,
+            "end": 32.84
+          }
+        ]
+      },
+      {
+        "start": 32.84,
+        "end": 33.531,
+        "text": "yang rapi.",
+        "words": [
+          {
+            "text": "yang",
+            "start": 32.84,
+            "end": 33.078
+          },
+          {
+            "text": "rapi.",
+            "start": 33.078,
+            "end": 33.531
+          }
+        ]
+      }
+    ],
+    "words": [
+      {
+        "text": "Di",
+        "start": 0.08,
+        "end": 0.212
+      },
+      {
+        "text": "Aplikasi",
+        "start": 0.212,
+        "end": 0.688
+      },
+      {
+        "text": "Apotek,",
+        "start": 0.688,
+        "end": 1.152
+      },
+      {
+        "text": "transaksi",
+        "start": 1.152,
+        "end": 1.687
+      },
+      {
+        "text": "kasir",
+        "start": 1.687,
+        "end": 1.985
+      },
+      {
+        "text": "cukup",
+        "start": 1.985,
+        "end": 2.282
+      },
+      {
+        "text": "beberapa",
+        "start": 2.282,
+        "end": 2.758
+      },
+      {
+        "text": "klik",
+        "start": 2.758,
+        "end": 2.996
+      },
+      {
+        "text": "saja.",
+        "start": 2.996,
+        "end": 3.448
+      },
+      {
+        "text": "Ketik",
+        "start": 3.448,
+        "end": 3.746
+      },
+      {
+        "text": "nama",
+        "start": 3.746,
+        "end": 3.984
+      },
+      {
+        "text": "obat",
+        "start": 3.984,
+        "end": 4.222
+      },
+      {
+        "text": "di",
+        "start": 4.222,
+        "end": 4.354
+      },
+      {
+        "text": "kotak",
+        "start": 4.354,
+        "end": 4.651
+      },
+      {
+        "text": "cari,",
+        "start": 4.651,
+        "end": 4.996
+      },
+      {
+        "text": "misalnya",
+        "start": 4.996,
+        "end": 5.472
+      },
+      {
+        "text": "Amlodipine,",
+        "start": 5.472,
+        "end": 6.174
+      },
+      {
+        "text": "lalu",
+        "start": 6.174,
+        "end": 6.412
+      },
+      {
+        "text": "tekan",
+        "start": 6.412,
+        "end": 6.709
+      },
+      {
+        "text": "tambah.",
+        "start": 6.709,
+        "end": 7.281
+      },
+      {
+        "text": "Tanggal",
+        "start": 7.281,
+        "end": 7.697
+      },
+      {
+        "text": "expired",
+        "start": 7.697,
+        "end": 8.114
+      },
+      {
+        "text": "otomatis",
+        "start": 8.114,
+        "end": 8.589
+      },
+      {
+        "text": "dipilih",
+        "start": 8.589,
+        "end": 9.006
+      },
+      {
+        "text": "dari",
+        "start": 9.006,
+        "end": 9.244
+      },
+      {
+        "text": "batch",
+        "start": 9.244,
+        "end": 9.541
+      },
+      {
+        "text": "paling",
+        "start": 9.541,
+        "end": 9.898
+      },
+      {
+        "text": "dekat",
+        "start": 9.898,
+        "end": 10.195
+      },
+      {
+        "text": "sesuai",
+        "start": 10.195,
+        "end": 10.552
+      },
+      {
+        "text": "aturan",
+        "start": 10.552,
+        "end": 10.909
+      },
+      {
+        "text": "FEFO.",
+        "start": 10.909,
+        "end": 11.361
+      },
+      {
+        "text": "Mau",
+        "start": 11.361,
+        "end": 11.54
+      },
+      {
+        "text": "jual",
+        "start": 11.54,
+        "end": 11.778
+      },
+      {
+        "text": "resep?",
+        "start": 11.778,
+        "end": 12.29
+      },
+      {
+        "text": "Pindah",
+        "start": 12.29,
+        "end": 12.647
+      },
+      {
+        "text": "ke",
+        "start": 12.647,
+        "end": 12.779
+      },
+      {
+        "text": "tab",
+        "start": 12.779,
+        "end": 12.957
+      },
+      {
+        "text": "Resep,",
+        "start": 12.957,
+        "end": 13.362
+      },
+      {
+        "text": "lalu",
+        "start": 13.362,
+        "end": 13.6
+      },
+      {
+        "text": "cukup",
+        "start": 13.6,
+        "end": 13.897
+      },
+      {
+        "text": "satu",
+        "start": 13.897,
+        "end": 14.135
+      },
+      {
+        "text": "klik",
+        "start": 14.135,
+        "end": 14.373
+      },
+      {
+        "text": "pada",
+        "start": 14.373,
+        "end": 14.611
+      },
+      {
+        "text": "R",
+        "start": 14.611,
+        "end": 14.743
+      },
+      {
+        "text": "Demam.",
+        "start": 14.743,
+        "end": 15.255
+      },
+      {
+        "text": "Langsung",
+        "start": 15.255,
+        "end": 15.731
+      },
+      {
+        "text": "masuk",
+        "start": 15.731,
+        "end": 16.028
+      },
+      {
+        "text": "keranjang,",
+        "start": 16.028,
+        "end": 16.671
+      },
+      {
+        "text": "tanpa",
+        "start": 16.671,
+        "end": 16.968
+      },
+      {
+        "text": "ketik",
+        "start": 16.968,
+        "end": 17.266
+      },
+      {
+        "text": "ulang",
+        "start": 17.266,
+        "end": 17.563
+      },
+      {
+        "text": "dan",
+        "start": 17.563,
+        "end": 17.741
+      },
+      {
+        "text": "tanpa",
+        "start": 17.741,
+        "end": 18.039
+      },
+      {
+        "text": "memotong",
+        "start": 18.039,
+        "end": 18.514
+      },
+      {
+        "text": "stok",
+        "start": 18.514,
+        "end": 18.752
+      },
+      {
+        "text": "obat.",
+        "start": 18.752,
+        "end": 19.205
+      },
+      {
+        "text": "Perlu",
+        "start": 19.205,
+        "end": 19.502
+      },
+      {
+        "text": "resep",
+        "start": 19.502,
+        "end": 19.8
+      },
+      {
+        "text": "baru?",
+        "start": 19.8,
+        "end": 20.252
+      },
+      {
+        "text": "Buka",
+        "start": 20.252,
+        "end": 20.49
+      },
+      {
+        "text": "Resep",
+        "start": 20.49,
+        "end": 20.788
+      },
+      {
+        "text": "Lain,",
+        "start": 20.788,
+        "end": 21.133
+      },
+      {
+        "text": "lalu",
+        "start": 21.133,
+        "end": 21.371
+      },
+      {
+        "text": "centang",
+        "start": 21.371,
+        "end": 21.787
+      },
+      {
+        "text": "simpan",
+        "start": 21.787,
+        "end": 22.144
+      },
+      {
+        "text": "ke",
+        "start": 22.144,
+        "end": 22.276
+      },
+      {
+        "text": "daftar",
+        "start": 22.276,
+        "end": 22.633
+      },
+      {
+        "text": "resep",
+        "start": 22.633,
+        "end": 22.93
+      },
+      {
+        "text": "biar",
+        "start": 22.93,
+        "end": 23.168
+      },
+      {
+        "text": "besok",
+        "start": 23.168,
+        "end": 23.465
+      },
+      {
+        "text": "tinggal",
+        "start": 23.465,
+        "end": 23.882
+      },
+      {
+        "text": "klik.",
+        "start": 23.882,
+        "end": 24.334
+      },
+      {
+        "text": "Pilih",
+        "start": 24.334,
+        "end": 24.632
+      },
+      {
+        "text": "Cash",
+        "start": 24.632,
+        "end": 24.87
+      },
+      {
+        "text": "atau",
+        "start": 24.87,
+        "end": 25.108
+      },
+      {
+        "text": "Transfer,",
+        "start": 25.108,
+        "end": 25.691
+      },
+      {
+        "text": "tambahkan",
+        "start": 25.691,
+        "end": 26.226
+      },
+      {
+        "text": "diskon",
+        "start": 26.226,
+        "end": 26.583
+      },
+      {
+        "text": "bila",
+        "start": 26.583,
+        "end": 26.821
+      },
+      {
+        "text": "perlu,",
+        "start": 26.821,
+        "end": 27.225
+      },
+      {
+        "text": "lalu",
+        "start": 27.225,
+        "end": 27.463
+      },
+      {
+        "text": "tekan",
+        "start": 27.463,
+        "end": 27.761
+      },
+      {
+        "text": "Simpan",
+        "start": 27.761,
+        "end": 28.117
+      },
+      {
+        "text": "Transaksi.",
+        "start": 28.117,
+        "end": 28.867
+      },
+      {
+        "text": "Terakhir,",
+        "start": 28.867,
+        "end": 29.451
+      },
+      {
+        "text": "klik",
+        "start": 29.451,
+        "end": 29.688
+      },
+      {
+        "text": "Export",
+        "start": 29.688,
+        "end": 30.045
+      },
+      {
+        "text": "Excel",
+        "start": 30.045,
+        "end": 30.343
+      },
+      {
+        "text": "untuk",
+        "start": 30.343,
+        "end": 30.64
+      },
+      {
+        "text": "langsung",
+        "start": 30.64,
+        "end": 31.116
+      },
+      {
+        "text": "mengunduh",
+        "start": 31.116,
+        "end": 31.651
+      },
+      {
+        "text": "rekap",
+        "start": 31.651,
+        "end": 31.948
+      },
+      {
+        "text": "penjualan",
+        "start": 31.948,
+        "end": 32.484
+      },
+      {
+        "text": "harian",
+        "start": 32.484,
+        "end": 32.84
+      },
+      {
+        "text": "yang",
+        "start": 32.84,
+        "end": 33.078
+      },
+      {
+        "text": "rapi.",
+        "start": 33.078,
+        "end": 33.531
+      }
+    ]
+  },
+  "ep02-edit-hapus-audit": {
+    "id": "ep02-edit-hapus-audit",
+    "code": "EP 02 / 05",
+    "title": "Salah Input? Edit & Hapus Aman + Audit Log",
+    "audioFile": "../assets/vo/ep02-edit-hapus-audit.wav",
+    "srtFile": "../assets/captions/ep02-edit-hapus-audit.srt",
+    "audioDuration": 32.02,
+    "compositionDuration": 33.1,
+    "segments": [
+      {
+        "index": 0,
+        "text": "Salah input transaksi di kasir? Tenang, datanya tetap aman dan bisa dilacak.",
+        "start": 0.08,
+        "end": 3.842
+      },
+      {
+        "index": 1,
+        "text": "Di tabel penjualan, cukup klik tombol Edit atau Hapus yang sudah familiar.",
+        "start": 3.842,
+        "end": 7.36
+      },
+      {
+        "index": 2,
+        "text": "Ketik alasan pembatalan singkat di kotak konfirmasi, lalu tekan simpan.",
+        "start": 7.36,
+        "end": 10.826
+      },
+      {
+        "index": 3,
+        "text": "Di balik layar, sistem memakai konsep reverse: nota lama dicoret bertanda BATAL dan tetap tersimpan.",
+        "start": 10.826,
+        "end": 15.602
+      },
+      {
+        "index": 4,
+        "text": "Stok obat yang sempat terpotong otomatis kembali utuh ke batch tanggal expired semula.",
+        "start": 15.602,
+        "end": 19.658
+      },
+      {
+        "index": 5,
+        "text": "Sekarang buka tab Audit untuk melihat seluruh jejak transaksi secara permanen.",
+        "start": 19.658,
+        "end": 23.387
+      },
+      {
+        "index": 6,
+        "text": "Nama kasir, jam kejadian, hingga alasan pembatalan semuanya tercatat rapi tanpa ada data yang hilang.",
+        "start": 23.387,
+        "end": 28.203
+      }
+    ],
+    "phrases": [
+      {
+        "start": 0.08,
+        "end": 1.655,
+        "text": "Salah input transaksi di kasir?",
+        "words": [
+          {
+            "text": "Salah",
+            "start": 0.08,
+            "end": 0.344
+          },
+          {
+            "text": "input",
+            "start": 0.344,
+            "end": 0.608
+          },
+          {
+            "text": "transaksi",
+            "start": 0.608,
+            "end": 1.083
+          },
+          {
+            "text": "di",
+            "start": 1.083,
+            "end": 1.201
+          },
+          {
+            "text": "kasir?",
+            "start": 1.201,
+            "end": 1.655
+          }
+        ]
+      },
+      {
+        "start": 1.655,
+        "end": 3.07,
+        "text": "Tenang, datanya tetap aman dan",
+        "words": [
+          {
+            "text": "Tenang,",
+            "start": 1.655,
+            "end": 2.067
+          },
+          {
+            "text": "datanya",
+            "start": 2.067,
+            "end": 2.437
+          },
+          {
+            "text": "tetap",
+            "start": 2.437,
+            "end": 2.701
+          },
+          {
+            "text": "aman",
+            "start": 2.701,
+            "end": 2.912
+          },
+          {
+            "text": "dan",
+            "start": 2.912,
+            "end": 3.07
+          }
+        ]
+      },
+      {
+        "start": 3.07,
+        "end": 3.842,
+        "text": "bisa dilacak.",
+        "words": [
+          {
+            "text": "bisa",
+            "start": 3.07,
+            "end": 3.282
+          },
+          {
+            "text": "dilacak.",
+            "start": 3.282,
+            "end": 3.842
+          }
+        ]
+      },
+      {
+        "start": 3.842,
+        "end": 4.794,
+        "text": "Di tabel penjualan,",
+        "words": [
+          {
+            "text": "Di",
+            "start": 3.842,
+            "end": 3.959
+          },
+          {
+            "text": "tabel",
+            "start": 3.959,
+            "end": 4.223
+          },
+          {
+            "text": "penjualan,",
+            "start": 4.223,
+            "end": 4.794
+          }
+        ]
+      },
+      {
+        "start": 4.794,
+        "end": 6.008,
+        "text": "cukup klik tombol Edit atau",
+        "words": [
+          {
+            "text": "cukup",
+            "start": 4.794,
+            "end": 5.058
+          },
+          {
+            "text": "klik",
+            "start": 5.058,
+            "end": 5.269
+          },
+          {
+            "text": "tombol",
+            "start": 5.269,
+            "end": 5.586
+          },
+          {
+            "text": "Edit",
+            "start": 5.586,
+            "end": 5.797
+          },
+          {
+            "text": "atau",
+            "start": 5.797,
+            "end": 6.008
+          }
+        ]
+      },
+      {
+        "start": 6.008,
+        "end": 7.36,
+        "text": "Hapus yang sudah familiar.",
+        "words": [
+          {
+            "text": "Hapus",
+            "start": 6.008,
+            "end": 6.272
+          },
+          {
+            "text": "yang",
+            "start": 6.272,
+            "end": 6.483
+          },
+          {
+            "text": "sudah",
+            "start": 6.483,
+            "end": 6.747
+          },
+          {
+            "text": "familiar.",
+            "start": 6.747,
+            "end": 7.36
+          }
+        ]
+      },
+      {
+        "start": 7.36,
+        "end": 8.956,
+        "text": "Ketik alasan pembatalan singkat di",
+        "words": [
+          {
+            "text": "Ketik",
+            "start": 7.36,
+            "end": 7.624
+          },
+          {
+            "text": "alasan",
+            "start": 7.624,
+            "end": 7.941
+          },
+          {
+            "text": "pembatalan",
+            "start": 7.941,
+            "end": 8.469
+          },
+          {
+            "text": "singkat",
+            "start": 8.469,
+            "end": 8.839
+          },
+          {
+            "text": "di",
+            "start": 8.839,
+            "end": 8.956
+          }
+        ]
+      },
+      {
+        "start": 8.956,
+        "end": 9.843,
+        "text": "kotak konfirmasi,",
+        "words": [
+          {
+            "text": "kotak",
+            "start": 8.956,
+            "end": 9.22
+          },
+          {
+            "text": "konfirmasi,",
+            "start": 9.22,
+            "end": 9.843
+          }
+        ]
+      },
+      {
+        "start": 9.843,
+        "end": 10.826,
+        "text": "lalu tekan simpan.",
+        "words": [
+          {
+            "text": "lalu",
+            "start": 9.843,
+            "end": 10.055
+          },
+          {
+            "text": "tekan",
+            "start": 10.055,
+            "end": 10.319
+          },
+          {
+            "text": "simpan.",
+            "start": 10.319,
+            "end": 10.826
+          }
+        ]
+      },
+      {
+        "start": 10.826,
+        "end": 11.567,
+        "text": "Di balik layar,",
+        "words": [
+          {
+            "text": "Di",
+            "start": 10.826,
+            "end": 10.943
+          },
+          {
+            "text": "balik",
+            "start": 10.943,
+            "end": 11.207
+          },
+          {
+            "text": "layar,",
+            "start": 11.207,
+            "end": 11.567
+          }
+        ]
+      },
+      {
+        "start": 11.567,
+        "end": 13.035,
+        "text": "sistem memakai konsep reverse:",
+        "words": [
+          {
+            "text": "sistem",
+            "start": 11.567,
+            "end": 11.884
+          },
+          {
+            "text": "memakai",
+            "start": 11.884,
+            "end": 12.253
+          },
+          {
+            "text": "konsep",
+            "start": 12.253,
+            "end": 12.57
+          },
+          {
+            "text": "reverse:",
+            "start": 12.57,
+            "end": 13.035
+          }
+        ]
+      },
+      {
+        "start": 13.035,
+        "end": 14.513,
+        "text": "nota lama dicoret bertanda BATAL",
+        "words": [
+          {
+            "text": "nota",
+            "start": 13.035,
+            "end": 13.246
+          },
+          {
+            "text": "lama",
+            "start": 13.246,
+            "end": 13.457
+          },
+          {
+            "text": "dicoret",
+            "start": 13.457,
+            "end": 13.827
+          },
+          {
+            "text": "bertanda",
+            "start": 13.827,
+            "end": 14.249
+          },
+          {
+            "text": "BATAL",
+            "start": 14.249,
+            "end": 14.513
+          }
+        ]
+      },
+      {
+        "start": 14.513,
+        "end": 15.602,
+        "text": "dan tetap tersimpan.",
+        "words": [
+          {
+            "text": "dan",
+            "start": 14.513,
+            "end": 14.672
+          },
+          {
+            "text": "tetap",
+            "start": 14.672,
+            "end": 14.936
+          },
+          {
+            "text": "tersimpan.",
+            "start": 14.936,
+            "end": 15.602
+          }
+        ]
+      },
+      {
+        "start": 15.602,
+        "end": 17.027,
+        "text": "Stok obat yang sempat terpotong",
+        "words": [
+          {
+            "text": "Stok",
+            "start": 15.602,
+            "end": 15.813
+          },
+          {
+            "text": "obat",
+            "start": 15.813,
+            "end": 16.024
+          },
+          {
+            "text": "yang",
+            "start": 16.024,
+            "end": 16.235
+          },
+          {
+            "text": "sempat",
+            "start": 16.235,
+            "end": 16.552
+          },
+          {
+            "text": "terpotong",
+            "start": 16.552,
+            "end": 17.027
+          }
+        ]
+      },
+      {
+        "start": 17.027,
+        "end": 18.412,
+        "text": "otomatis kembali utuh ke batch",
+        "words": [
+          {
+            "text": "otomatis",
+            "start": 17.027,
+            "end": 17.45
+          },
+          {
+            "text": "kembali",
+            "start": 17.45,
+            "end": 17.819
+          },
+          {
+            "text": "utuh",
+            "start": 17.819,
+            "end": 18.03
+          },
+          {
+            "text": "ke",
+            "start": 18.03,
+            "end": 18.148
+          },
+          {
+            "text": "batch",
+            "start": 18.148,
+            "end": 18.412
+          }
+        ]
+      },
+      {
+        "start": 18.412,
+        "end": 19.658,
+        "text": "tanggal expired semula.",
+        "words": [
+          {
+            "text": "tanggal",
+            "start": 18.412,
+            "end": 18.781
+          },
+          {
+            "text": "expired",
+            "start": 18.781,
+            "end": 19.151
+          },
+          {
+            "text": "semula.",
+            "start": 19.151,
+            "end": 19.658
+          }
+        ]
+      },
+      {
+        "start": 19.658,
+        "end": 20.978,
+        "text": "Sekarang buka tab Audit untuk",
+        "words": [
+          {
+            "text": "Sekarang",
+            "start": 19.658,
+            "end": 20.081
+          },
+          {
+            "text": "buka",
+            "start": 20.081,
+            "end": 20.292
+          },
+          {
+            "text": "tab",
+            "start": 20.292,
+            "end": 20.45
+          },
+          {
+            "text": "Audit",
+            "start": 20.45,
+            "end": 20.714
+          },
+          {
+            "text": "untuk",
+            "start": 20.714,
+            "end": 20.978
+          }
+        ]
+      },
+      {
+        "start": 20.978,
+        "end": 22.773,
+        "text": "melihat seluruh jejak transaksi secara",
+        "words": [
+          {
+            "text": "melihat",
+            "start": 20.978,
+            "end": 21.348
+          },
+          {
+            "text": "seluruh",
+            "start": 21.348,
+            "end": 21.717
+          },
+          {
+            "text": "jejak",
+            "start": 21.717,
+            "end": 21.981
+          },
+          {
+            "text": "transaksi",
+            "start": 21.981,
+            "end": 22.457
+          },
+          {
+            "text": "secara",
+            "start": 22.457,
+            "end": 22.773
+          }
+        ]
+      },
+      {
+        "start": 22.773,
+        "end": 23.957,
+        "text": "permanen. Nama kasir,",
+        "words": [
+          {
+            "text": "permanen.",
+            "start": 22.773,
+            "end": 23.387
+          },
+          {
+            "text": "Nama",
+            "start": 23.387,
+            "end": 23.598
+          },
+          {
+            "text": "kasir,",
+            "start": 23.598,
+            "end": 23.957
+          }
+        ]
+      },
+      {
+        "start": 23.957,
+        "end": 24.633,
+        "text": "jam kejadian,",
+        "words": [
+          {
+            "text": "jam",
+            "start": 23.957,
+            "end": 24.115
+          },
+          {
+            "text": "kejadian,",
+            "start": 24.115,
+            "end": 24.633
+          }
+        ]
+      },
+      {
+        "start": 24.633,
+        "end": 26.64,
+        "text": "hingga alasan pembatalan semuanya tercatat",
+        "words": [
+          {
+            "text": "hingga",
+            "start": 24.633,
+            "end": 24.95
+          },
+          {
+            "text": "alasan",
+            "start": 24.95,
+            "end": 25.267
+          },
+          {
+            "text": "pembatalan",
+            "start": 25.267,
+            "end": 25.795
+          },
+          {
+            "text": "semuanya",
+            "start": 25.795,
+            "end": 26.217
+          },
+          {
+            "text": "tercatat",
+            "start": 26.217,
+            "end": 26.64
+          }
+        ]
+      },
+      {
+        "start": 26.64,
+        "end": 27.696,
+        "text": "rapi tanpa ada data yang",
+        "words": [
+          {
+            "text": "rapi",
+            "start": 26.64,
+            "end": 26.851
+          },
+          {
+            "text": "tanpa",
+            "start": 26.851,
+            "end": 27.115
+          },
+          {
+            "text": "ada",
+            "start": 27.115,
+            "end": 27.273
+          },
+          {
+            "text": "data",
+            "start": 27.273,
+            "end": 27.484
+          },
+          {
+            "text": "yang",
+            "start": 27.484,
+            "end": 27.696
+          }
+        ]
+      },
+      {
+        "start": 27.696,
+        "end": 28.203,
+        "text": "hilang.",
+        "words": [
+          {
+            "text": "hilang.",
+            "start": 27.696,
+            "end": 28.203
+          }
+        ]
+      }
+    ],
+    "words": [
+      {
+        "text": "Salah",
+        "start": 0.08,
+        "end": 0.344
+      },
+      {
+        "text": "input",
+        "start": 0.344,
+        "end": 0.608
+      },
+      {
+        "text": "transaksi",
+        "start": 0.608,
+        "end": 1.083
+      },
+      {
+        "text": "di",
+        "start": 1.083,
+        "end": 1.201
+      },
+      {
+        "text": "kasir?",
+        "start": 1.201,
+        "end": 1.655
+      },
+      {
+        "text": "Tenang,",
+        "start": 1.655,
+        "end": 2.067
+      },
+      {
+        "text": "datanya",
+        "start": 2.067,
+        "end": 2.437
+      },
+      {
+        "text": "tetap",
+        "start": 2.437,
+        "end": 2.701
+      },
+      {
+        "text": "aman",
+        "start": 2.701,
+        "end": 2.912
+      },
+      {
+        "text": "dan",
+        "start": 2.912,
+        "end": 3.07
+      },
+      {
+        "text": "bisa",
+        "start": 3.07,
+        "end": 3.282
+      },
+      {
+        "text": "dilacak.",
+        "start": 3.282,
+        "end": 3.842
+      },
+      {
+        "text": "Di",
+        "start": 3.842,
+        "end": 3.959
+      },
+      {
+        "text": "tabel",
+        "start": 3.959,
+        "end": 4.223
+      },
+      {
+        "text": "penjualan,",
+        "start": 4.223,
+        "end": 4.794
+      },
+      {
+        "text": "cukup",
+        "start": 4.794,
+        "end": 5.058
+      },
+      {
+        "text": "klik",
+        "start": 5.058,
+        "end": 5.269
+      },
+      {
+        "text": "tombol",
+        "start": 5.269,
+        "end": 5.586
+      },
+      {
+        "text": "Edit",
+        "start": 5.586,
+        "end": 5.797
+      },
+      {
+        "text": "atau",
+        "start": 5.797,
+        "end": 6.008
+      },
+      {
+        "text": "Hapus",
+        "start": 6.008,
+        "end": 6.272
+      },
+      {
+        "text": "yang",
+        "start": 6.272,
+        "end": 6.483
+      },
+      {
+        "text": "sudah",
+        "start": 6.483,
+        "end": 6.747
+      },
+      {
+        "text": "familiar.",
+        "start": 6.747,
+        "end": 7.36
+      },
+      {
+        "text": "Ketik",
+        "start": 7.36,
+        "end": 7.624
+      },
+      {
+        "text": "alasan",
+        "start": 7.624,
+        "end": 7.941
+      },
+      {
+        "text": "pembatalan",
+        "start": 7.941,
+        "end": 8.469
+      },
+      {
+        "text": "singkat",
+        "start": 8.469,
+        "end": 8.839
+      },
+      {
+        "text": "di",
+        "start": 8.839,
+        "end": 8.956
+      },
+      {
+        "text": "kotak",
+        "start": 8.956,
+        "end": 9.22
+      },
+      {
+        "text": "konfirmasi,",
+        "start": 9.22,
+        "end": 9.843
+      },
+      {
+        "text": "lalu",
+        "start": 9.843,
+        "end": 10.055
+      },
+      {
+        "text": "tekan",
+        "start": 10.055,
+        "end": 10.319
+      },
+      {
+        "text": "simpan.",
+        "start": 10.319,
+        "end": 10.826
+      },
+      {
+        "text": "Di",
+        "start": 10.826,
+        "end": 10.943
+      },
+      {
+        "text": "balik",
+        "start": 10.943,
+        "end": 11.207
+      },
+      {
+        "text": "layar,",
+        "start": 11.207,
+        "end": 11.567
+      },
+      {
+        "text": "sistem",
+        "start": 11.567,
+        "end": 11.884
+      },
+      {
+        "text": "memakai",
+        "start": 11.884,
+        "end": 12.253
+      },
+      {
+        "text": "konsep",
+        "start": 12.253,
+        "end": 12.57
+      },
+      {
+        "text": "reverse:",
+        "start": 12.57,
+        "end": 13.035
+      },
+      {
+        "text": "nota",
+        "start": 13.035,
+        "end": 13.246
+      },
+      {
+        "text": "lama",
+        "start": 13.246,
+        "end": 13.457
+      },
+      {
+        "text": "dicoret",
+        "start": 13.457,
+        "end": 13.827
+      },
+      {
+        "text": "bertanda",
+        "start": 13.827,
+        "end": 14.249
+      },
+      {
+        "text": "BATAL",
+        "start": 14.249,
+        "end": 14.513
+      },
+      {
+        "text": "dan",
+        "start": 14.513,
+        "end": 14.672
+      },
+      {
+        "text": "tetap",
+        "start": 14.672,
+        "end": 14.936
+      },
+      {
+        "text": "tersimpan.",
+        "start": 14.936,
+        "end": 15.602
+      },
+      {
+        "text": "Stok",
+        "start": 15.602,
+        "end": 15.813
+      },
+      {
+        "text": "obat",
+        "start": 15.813,
+        "end": 16.024
+      },
+      {
+        "text": "yang",
+        "start": 16.024,
+        "end": 16.235
+      },
+      {
+        "text": "sempat",
+        "start": 16.235,
+        "end": 16.552
+      },
+      {
+        "text": "terpotong",
+        "start": 16.552,
+        "end": 17.027
+      },
+      {
+        "text": "otomatis",
+        "start": 17.027,
+        "end": 17.45
+      },
+      {
+        "text": "kembali",
+        "start": 17.45,
+        "end": 17.819
+      },
+      {
+        "text": "utuh",
+        "start": 17.819,
+        "end": 18.03
+      },
+      {
+        "text": "ke",
+        "start": 18.03,
+        "end": 18.148
+      },
+      {
+        "text": "batch",
+        "start": 18.148,
+        "end": 18.412
+      },
+      {
+        "text": "tanggal",
+        "start": 18.412,
+        "end": 18.781
+      },
+      {
+        "text": "expired",
+        "start": 18.781,
+        "end": 19.151
+      },
+      {
+        "text": "semula.",
+        "start": 19.151,
+        "end": 19.658
+      },
+      {
+        "text": "Sekarang",
+        "start": 19.658,
+        "end": 20.081
+      },
+      {
+        "text": "buka",
+        "start": 20.081,
+        "end": 20.292
+      },
+      {
+        "text": "tab",
+        "start": 20.292,
+        "end": 20.45
+      },
+      {
+        "text": "Audit",
+        "start": 20.45,
+        "end": 20.714
+      },
+      {
+        "text": "untuk",
+        "start": 20.714,
+        "end": 20.978
+      },
+      {
+        "text": "melihat",
+        "start": 20.978,
+        "end": 21.348
+      },
+      {
+        "text": "seluruh",
+        "start": 21.348,
+        "end": 21.717
+      },
+      {
+        "text": "jejak",
+        "start": 21.717,
+        "end": 21.981
+      },
+      {
+        "text": "transaksi",
+        "start": 21.981,
+        "end": 22.457
+      },
+      {
+        "text": "secara",
+        "start": 22.457,
+        "end": 22.773
+      },
+      {
+        "text": "permanen.",
+        "start": 22.773,
+        "end": 23.387
+      },
+      {
+        "text": "Nama",
+        "start": 23.387,
+        "end": 23.598
+      },
+      {
+        "text": "kasir,",
+        "start": 23.598,
+        "end": 23.957
+      },
+      {
+        "text": "jam",
+        "start": 23.957,
+        "end": 24.115
+      },
+      {
+        "text": "kejadian,",
+        "start": 24.115,
+        "end": 24.633
+      },
+      {
+        "text": "hingga",
+        "start": 24.633,
+        "end": 24.95
+      },
+      {
+        "text": "alasan",
+        "start": 24.95,
+        "end": 25.267
+      },
+      {
+        "text": "pembatalan",
+        "start": 25.267,
+        "end": 25.795
+      },
+      {
+        "text": "semuanya",
+        "start": 25.795,
+        "end": 26.217
+      },
+      {
+        "text": "tercatat",
+        "start": 26.217,
+        "end": 26.64
+      },
+      {
+        "text": "rapi",
+        "start": 26.64,
+        "end": 26.851
+      },
+      {
+        "text": "tanpa",
+        "start": 26.851,
+        "end": 27.115
+      },
+      {
+        "text": "ada",
+        "start": 27.115,
+        "end": 27.273
+      },
+      {
+        "text": "data",
+        "start": 27.273,
+        "end": 27.484
+      },
+      {
+        "text": "yang",
+        "start": 27.484,
+        "end": 27.696
+      },
+      {
+        "text": "hilang.",
+        "start": 27.696,
+        "end": 28.203
+      }
+    ]
+  },
+  "ep03-stok-fefo-harga": {
+    "id": "ep03-stok-fefo-harga",
+    "code": "EP 03 / 05",
+    "title": "Stok, Expired Date (FEFO) & Barang Masuk",
+    "audioFile": "../assets/vo/ep03-stok-fefo-harga.wav",
+    "srtFile": "../assets/captions/ep03-stok-fefo-harga.srt",
+    "audioDuration": 37.36,
+    "compositionDuration": 38.5,
+    "segments": [
+      {
+        "index": 0,
+        "text": "Pantau stok dan tanggal expired obat kini jauh lebih rapi di tab Stok.",
+        "start": 0.08,
+        "end": 4.007
+      },
+      {
+        "index": 1,
+        "text": "Obat yang stoknya menipis atau mendekati kadaluarsa langsung ditandai jelas, tinggal klik filter Dekat ED.",
+        "start": 4.007,
+        "end": 10.181
+      },
+      {
+        "index": 2,
+        "text": "Barang baru datang dari distributor? Pindah ke sub-tab Barang Masuk.",
+        "start": 10.181,
+        "end": 14.277
+      },
+      {
+        "index": 3,
+        "text": "Isi nomor nota, nama supplier, jumlah, tanggal expired, dan harga beli, lalu simpan.",
+        "start": 14.277,
+        "end": 19.353
+      },
+      {
+        "index": 4,
+        "text": "Stok otomatis bertambah tepat pada batch tanggal expired yang sesuai.",
+        "start": 19.353,
+        "end": 23.395
+      },
+      {
+        "index": 5,
+        "text": "Ada penyesuaian harga jual? Klik Edit Harga pada AMLODIPINE 10MG HJ, lalu masukkan harga baru.",
+        "start": 23.395,
+        "end": 28.963
+      },
+      {
+        "index": 6,
+        "text": "Buka Riwayat Harga untuk melihat jejak perubahannya, sementara nota lama tetap mengunci harga lama.",
+        "start": 28.963,
+        "end": 34.735
+      }
+    ],
+    "phrases": [
+      {
+        "start": 0.08,
+        "end": 1.823,
+        "text": "Pantau stok dan tanggal expired",
+        "words": [
+          {
+            "text": "Pantau",
+            "start": 0.08,
+            "end": 0.467
+          },
+          {
+            "text": "stok",
+            "start": 0.467,
+            "end": 0.726
+          },
+          {
+            "text": "dan",
+            "start": 0.726,
+            "end": 0.919
+          },
+          {
+            "text": "tanggal",
+            "start": 0.919,
+            "end": 1.371
+          },
+          {
+            "text": "expired",
+            "start": 1.371,
+            "end": 1.823
+          }
+        ]
+      },
+      {
+        "start": 1.823,
+        "end": 3.179,
+        "text": "obat kini jauh lebih rapi",
+        "words": [
+          {
+            "text": "obat",
+            "start": 1.823,
+            "end": 2.081
+          },
+          {
+            "text": "kini",
+            "start": 2.081,
+            "end": 2.339
+          },
+          {
+            "text": "jauh",
+            "start": 2.339,
+            "end": 2.598
+          },
+          {
+            "text": "lebih",
+            "start": 2.598,
+            "end": 2.92
+          },
+          {
+            "text": "rapi",
+            "start": 2.92,
+            "end": 3.179
+          }
+        ]
+      },
+      {
+        "start": 3.179,
+        "end": 4.007,
+        "text": "di tab Stok.",
+        "words": [
+          {
+            "text": "di",
+            "start": 3.179,
+            "end": 3.322
+          },
+          {
+            "text": "tab",
+            "start": 3.322,
+            "end": 3.516
+          },
+          {
+            "text": "Stok.",
+            "start": 3.516,
+            "end": 4.007
+          }
+        ]
+      },
+      {
+        "start": 4.007,
+        "end": 5.685,
+        "text": "Obat yang stoknya menipis atau",
+        "words": [
+          {
+            "text": "Obat",
+            "start": 4.007,
+            "end": 4.265
+          },
+          {
+            "text": "yang",
+            "start": 4.265,
+            "end": 4.524
+          },
+          {
+            "text": "stoknya",
+            "start": 4.524,
+            "end": 4.975
+          },
+          {
+            "text": "menipis",
+            "start": 4.975,
+            "end": 5.427
+          },
+          {
+            "text": "atau",
+            "start": 5.427,
+            "end": 5.685
+          }
+        ]
+      },
+      {
+        "start": 5.685,
+        "end": 8.384,
+        "text": "mendekati kadaluarsa langsung ditandai jelas,",
+        "words": [
+          {
+            "text": "mendekati",
+            "start": 5.685,
+            "end": 6.266
+          },
+          {
+            "text": "kadaluarsa",
+            "start": 6.266,
+            "end": 6.912
+          },
+          {
+            "text": "langsung",
+            "start": 6.912,
+            "end": 7.428
+          },
+          {
+            "text": "ditandai",
+            "start": 7.428,
+            "end": 7.945
+          },
+          {
+            "text": "jelas,",
+            "start": 7.945,
+            "end": 8.384
+          }
+        ]
+      },
+      {
+        "start": 8.384,
+        "end": 10.181,
+        "text": "tinggal klik filter Dekat ED.",
+        "words": [
+          {
+            "text": "tinggal",
+            "start": 8.384,
+            "end": 8.836
+          },
+          {
+            "text": "klik",
+            "start": 8.836,
+            "end": 9.094
+          },
+          {
+            "text": "filter",
+            "start": 9.094,
+            "end": 9.482
+          },
+          {
+            "text": "Dekat",
+            "start": 9.482,
+            "end": 9.804
+          },
+          {
+            "text": "ED.",
+            "start": 9.804,
+            "end": 10.181
+          }
+        ]
+      },
+      {
+        "start": 10.181,
+        "end": 12.415,
+        "text": "Barang baru datang dari distributor?",
+        "words": [
+          {
+            "text": "Barang",
+            "start": 10.181,
+            "end": 10.568
+          },
+          {
+            "text": "baru",
+            "start": 10.568,
+            "end": 10.827
+          },
+          {
+            "text": "datang",
+            "start": 10.827,
+            "end": 11.214
+          },
+          {
+            "text": "dari",
+            "start": 11.214,
+            "end": 11.472
+          },
+          {
+            "text": "distributor?",
+            "start": 11.472,
+            "end": 12.415
+          }
+        ]
+      },
+      {
+        "start": 12.415,
+        "end": 14.277,
+        "text": "Pindah ke sub-tab Barang Masuk.",
+        "words": [
+          {
+            "text": "Pindah",
+            "start": 12.415,
+            "end": 12.803
+          },
+          {
+            "text": "ke",
+            "start": 12.803,
+            "end": 12.946
+          },
+          {
+            "text": "sub-tab",
+            "start": 12.946,
+            "end": 13.333
+          },
+          {
+            "text": "Barang",
+            "start": 13.333,
+            "end": 13.721
+          },
+          {
+            "text": "Masuk.",
+            "start": 13.721,
+            "end": 14.277
+          }
+        ]
+      },
+      {
+        "start": 14.277,
+        "end": 15.168,
+        "text": "Isi nomor nota,",
+        "words": [
+          {
+            "text": "Isi",
+            "start": 14.277,
+            "end": 14.47
+          },
+          {
+            "text": "nomor",
+            "start": 14.47,
+            "end": 14.793
+          },
+          {
+            "text": "nota,",
+            "start": 14.793,
+            "end": 15.168
+          }
+        ]
+      },
+      {
+        "start": 15.168,
+        "end": 16.059,
+        "text": "nama supplier,",
+        "words": [
+          {
+            "text": "nama",
+            "start": 15.168,
+            "end": 15.426
+          },
+          {
+            "text": "supplier,",
+            "start": 15.426,
+            "end": 16.059
+          }
+        ]
+      },
+      {
+        "start": 16.059,
+        "end": 17.583,
+        "text": "jumlah, tanggal expired,",
+        "words": [
+          {
+            "text": "jumlah,",
+            "start": 16.059,
+            "end": 16.563
+          },
+          {
+            "text": "tanggal",
+            "start": 16.563,
+            "end": 17.015
+          },
+          {
+            "text": "expired,",
+            "start": 17.015,
+            "end": 17.583
+          }
+        ]
+      },
+      {
+        "start": 17.583,
+        "end": 18.474,
+        "text": "dan harga beli,",
+        "words": [
+          {
+            "text": "dan",
+            "start": 17.583,
+            "end": 17.777
+          },
+          {
+            "text": "harga",
+            "start": 17.777,
+            "end": 18.1
+          },
+          {
+            "text": "beli,",
+            "start": 18.1,
+            "end": 18.474
+          }
+        ]
+      },
+      {
+        "start": 18.474,
+        "end": 19.353,
+        "text": "lalu simpan.",
+        "words": [
+          {
+            "text": "lalu",
+            "start": 18.474,
+            "end": 18.733
+          },
+          {
+            "text": "simpan.",
+            "start": 18.733,
+            "end": 19.353
+          }
+        ]
+      },
+      {
+        "start": 19.353,
+        "end": 21.29,
+        "text": "Stok otomatis bertambah tepat pada",
+        "words": [
+          {
+            "text": "Stok",
+            "start": 19.353,
+            "end": 19.611
+          },
+          {
+            "text": "otomatis",
+            "start": 19.611,
+            "end": 20.128
+          },
+          {
+            "text": "bertambah",
+            "start": 20.128,
+            "end": 20.709
+          },
+          {
+            "text": "tepat",
+            "start": 20.709,
+            "end": 21.032
+          },
+          {
+            "text": "pada",
+            "start": 21.032,
+            "end": 21.29
+          }
+        ]
+      },
+      {
+        "start": 21.29,
+        "end": 23.395,
+        "text": "batch tanggal expired yang sesuai.",
+        "words": [
+          {
+            "text": "batch",
+            "start": 21.29,
+            "end": 21.613
+          },
+          {
+            "text": "tanggal",
+            "start": 21.613,
+            "end": 22.064
+          },
+          {
+            "text": "expired",
+            "start": 22.064,
+            "end": 22.516
+          },
+          {
+            "text": "yang",
+            "start": 22.516,
+            "end": 22.774
+          },
+          {
+            "text": "sesuai.",
+            "start": 22.774,
+            "end": 23.395
+          }
+        ]
+      },
+      {
+        "start": 23.395,
+        "end": 25.113,
+        "text": "Ada penyesuaian harga jual?",
+        "words": [
+          {
+            "text": "Ada",
+            "start": 23.395,
+            "end": 23.589
+          },
+          {
+            "text": "penyesuaian",
+            "start": 23.589,
+            "end": 24.299
+          },
+          {
+            "text": "harga",
+            "start": 24.299,
+            "end": 24.621
+          },
+          {
+            "text": "jual?",
+            "start": 24.621,
+            "end": 25.113
+          }
+        ]
+      },
+      {
+        "start": 25.113,
+        "end": 26.856,
+        "text": "Klik Edit Harga pada AMLODIPINE",
+        "words": [
+          {
+            "text": "Klik",
+            "start": 25.113,
+            "end": 25.371
+          },
+          {
+            "text": "Edit",
+            "start": 25.371,
+            "end": 25.629
+          },
+          {
+            "text": "Harga",
+            "start": 25.629,
+            "end": 25.952
+          },
+          {
+            "text": "pada",
+            "start": 25.952,
+            "end": 26.21
+          },
+          {
+            "text": "AMLODIPINE",
+            "start": 26.21,
+            "end": 26.856
+          }
+        ]
+      },
+      {
+        "start": 26.856,
+        "end": 27.374,
+        "text": "10MG HJ,",
+        "words": [
+          {
+            "text": "10MG",
+            "start": 26.856,
+            "end": 27.114
+          },
+          {
+            "text": "HJ,",
+            "start": 27.114,
+            "end": 27.374
+          }
+        ]
+      },
+      {
+        "start": 27.374,
+        "end": 28.963,
+        "text": "lalu masukkan harga baru.",
+        "words": [
+          {
+            "text": "lalu",
+            "start": 27.374,
+            "end": 27.632
+          },
+          {
+            "text": "masukkan",
+            "start": 27.632,
+            "end": 28.149
+          },
+          {
+            "text": "harga",
+            "start": 28.149,
+            "end": 28.471
+          },
+          {
+            "text": "baru.",
+            "start": 28.471,
+            "end": 28.963
+          }
+        ]
+      },
+      {
+        "start": 28.963,
+        "end": 30.77,
+        "text": "Buka Riwayat Harga untuk melihat",
+        "words": [
+          {
+            "text": "Buka",
+            "start": 28.963,
+            "end": 29.221
+          },
+          {
+            "text": "Riwayat",
+            "start": 29.221,
+            "end": 29.673
+          },
+          {
+            "text": "Harga",
+            "start": 29.673,
+            "end": 29.996
+          },
+          {
+            "text": "untuk",
+            "start": 29.996,
+            "end": 30.318
+          },
+          {
+            "text": "melihat",
+            "start": 30.318,
+            "end": 30.77
+          }
+        ]
+      },
+      {
+        "start": 30.77,
+        "end": 31.984,
+        "text": "jejak perubahannya,",
+        "words": [
+          {
+            "text": "jejak",
+            "start": 30.77,
+            "end": 31.093
+          },
+          {
+            "text": "perubahannya,",
+            "start": 31.093,
+            "end": 31.984
+          }
+        ]
+      },
+      {
+        "start": 31.984,
+        "end": 33.921,
+        "text": "sementara nota lama tetap mengunci",
+        "words": [
+          {
+            "text": "sementara",
+            "start": 31.984,
+            "end": 32.565
+          },
+          {
+            "text": "nota",
+            "start": 32.565,
+            "end": 32.823
+          },
+          {
+            "text": "lama",
+            "start": 32.823,
+            "end": 33.082
+          },
+          {
+            "text": "tetap",
+            "start": 33.082,
+            "end": 33.404
+          },
+          {
+            "text": "mengunci",
+            "start": 33.404,
+            "end": 33.921
+          }
+        ]
+      },
+      {
+        "start": 33.921,
+        "end": 34.735,
+        "text": "harga lama.",
+        "words": [
+          {
+            "text": "harga",
+            "start": 33.921,
+            "end": 34.244
+          },
+          {
+            "text": "lama.",
+            "start": 34.244,
+            "end": 34.735
+          }
+        ]
+      }
+    ],
+    "words": [
+      {
+        "text": "Pantau",
+        "start": 0.08,
+        "end": 0.467
+      },
+      {
+        "text": "stok",
+        "start": 0.467,
+        "end": 0.726
+      },
+      {
+        "text": "dan",
+        "start": 0.726,
+        "end": 0.919
+      },
+      {
+        "text": "tanggal",
+        "start": 0.919,
+        "end": 1.371
+      },
+      {
+        "text": "expired",
+        "start": 1.371,
+        "end": 1.823
+      },
+      {
+        "text": "obat",
+        "start": 1.823,
+        "end": 2.081
+      },
+      {
+        "text": "kini",
+        "start": 2.081,
+        "end": 2.339
+      },
+      {
+        "text": "jauh",
+        "start": 2.339,
+        "end": 2.598
+      },
+      {
+        "text": "lebih",
+        "start": 2.598,
+        "end": 2.92
+      },
+      {
+        "text": "rapi",
+        "start": 2.92,
+        "end": 3.179
+      },
+      {
+        "text": "di",
+        "start": 3.179,
+        "end": 3.322
+      },
+      {
+        "text": "tab",
+        "start": 3.322,
+        "end": 3.516
+      },
+      {
+        "text": "Stok.",
+        "start": 3.516,
+        "end": 4.007
+      },
+      {
+        "text": "Obat",
+        "start": 4.007,
+        "end": 4.265
+      },
+      {
+        "text": "yang",
+        "start": 4.265,
+        "end": 4.524
+      },
+      {
+        "text": "stoknya",
+        "start": 4.524,
+        "end": 4.975
+      },
+      {
+        "text": "menipis",
+        "start": 4.975,
+        "end": 5.427
+      },
+      {
+        "text": "atau",
+        "start": 5.427,
+        "end": 5.685
+      },
+      {
+        "text": "mendekati",
+        "start": 5.685,
+        "end": 6.266
+      },
+      {
+        "text": "kadaluarsa",
+        "start": 6.266,
+        "end": 6.912
+      },
+      {
+        "text": "langsung",
+        "start": 6.912,
+        "end": 7.428
+      },
+      {
+        "text": "ditandai",
+        "start": 7.428,
+        "end": 7.945
+      },
+      {
+        "text": "jelas,",
+        "start": 7.945,
+        "end": 8.384
+      },
+      {
+        "text": "tinggal",
+        "start": 8.384,
+        "end": 8.836
+      },
+      {
+        "text": "klik",
+        "start": 8.836,
+        "end": 9.094
+      },
+      {
+        "text": "filter",
+        "start": 9.094,
+        "end": 9.482
+      },
+      {
+        "text": "Dekat",
+        "start": 9.482,
+        "end": 9.804
+      },
+      {
+        "text": "ED.",
+        "start": 9.804,
+        "end": 10.181
+      },
+      {
+        "text": "Barang",
+        "start": 10.181,
+        "end": 10.568
+      },
+      {
+        "text": "baru",
+        "start": 10.568,
+        "end": 10.827
+      },
+      {
+        "text": "datang",
+        "start": 10.827,
+        "end": 11.214
+      },
+      {
+        "text": "dari",
+        "start": 11.214,
+        "end": 11.472
+      },
+      {
+        "text": "distributor?",
+        "start": 11.472,
+        "end": 12.415
+      },
+      {
+        "text": "Pindah",
+        "start": 12.415,
+        "end": 12.803
+      },
+      {
+        "text": "ke",
+        "start": 12.803,
+        "end": 12.946
+      },
+      {
+        "text": "sub-tab",
+        "start": 12.946,
+        "end": 13.333
+      },
+      {
+        "text": "Barang",
+        "start": 13.333,
+        "end": 13.721
+      },
+      {
+        "text": "Masuk.",
+        "start": 13.721,
+        "end": 14.277
+      },
+      {
+        "text": "Isi",
+        "start": 14.277,
+        "end": 14.47
+      },
+      {
+        "text": "nomor",
+        "start": 14.47,
+        "end": 14.793
+      },
+      {
+        "text": "nota,",
+        "start": 14.793,
+        "end": 15.168
+      },
+      {
+        "text": "nama",
+        "start": 15.168,
+        "end": 15.426
+      },
+      {
+        "text": "supplier,",
+        "start": 15.426,
+        "end": 16.059
+      },
+      {
+        "text": "jumlah,",
+        "start": 16.059,
+        "end": 16.563
+      },
+      {
+        "text": "tanggal",
+        "start": 16.563,
+        "end": 17.015
+      },
+      {
+        "text": "expired,",
+        "start": 17.015,
+        "end": 17.583
+      },
+      {
+        "text": "dan",
+        "start": 17.583,
+        "end": 17.777
+      },
+      {
+        "text": "harga",
+        "start": 17.777,
+        "end": 18.1
+      },
+      {
+        "text": "beli,",
+        "start": 18.1,
+        "end": 18.474
+      },
+      {
+        "text": "lalu",
+        "start": 18.474,
+        "end": 18.733
+      },
+      {
+        "text": "simpan.",
+        "start": 18.733,
+        "end": 19.353
+      },
+      {
+        "text": "Stok",
+        "start": 19.353,
+        "end": 19.611
+      },
+      {
+        "text": "otomatis",
+        "start": 19.611,
+        "end": 20.128
+      },
+      {
+        "text": "bertambah",
+        "start": 20.128,
+        "end": 20.709
+      },
+      {
+        "text": "tepat",
+        "start": 20.709,
+        "end": 21.032
+      },
+      {
+        "text": "pada",
+        "start": 21.032,
+        "end": 21.29
+      },
+      {
+        "text": "batch",
+        "start": 21.29,
+        "end": 21.613
+      },
+      {
+        "text": "tanggal",
+        "start": 21.613,
+        "end": 22.064
+      },
+      {
+        "text": "expired",
+        "start": 22.064,
+        "end": 22.516
+      },
+      {
+        "text": "yang",
+        "start": 22.516,
+        "end": 22.774
+      },
+      {
+        "text": "sesuai.",
+        "start": 22.774,
+        "end": 23.395
+      },
+      {
+        "text": "Ada",
+        "start": 23.395,
+        "end": 23.589
+      },
+      {
+        "text": "penyesuaian",
+        "start": 23.589,
+        "end": 24.299
+      },
+      {
+        "text": "harga",
+        "start": 24.299,
+        "end": 24.621
+      },
+      {
+        "text": "jual?",
+        "start": 24.621,
+        "end": 25.113
+      },
+      {
+        "text": "Klik",
+        "start": 25.113,
+        "end": 25.371
+      },
+      {
+        "text": "Edit",
+        "start": 25.371,
+        "end": 25.629
+      },
+      {
+        "text": "Harga",
+        "start": 25.629,
+        "end": 25.952
+      },
+      {
+        "text": "pada",
+        "start": 25.952,
+        "end": 26.21
+      },
+      {
+        "text": "AMLODIPINE",
+        "start": 26.21,
+        "end": 26.856
+      },
+      {
+        "text": "10MG",
+        "start": 26.856,
+        "end": 27.114
+      },
+      {
+        "text": "HJ,",
+        "start": 27.114,
+        "end": 27.374
+      },
+      {
+        "text": "lalu",
+        "start": 27.374,
+        "end": 27.632
+      },
+      {
+        "text": "masukkan",
+        "start": 27.632,
+        "end": 28.149
+      },
+      {
+        "text": "harga",
+        "start": 28.149,
+        "end": 28.471
+      },
+      {
+        "text": "baru.",
+        "start": 28.471,
+        "end": 28.963
+      },
+      {
+        "text": "Buka",
+        "start": 28.963,
+        "end": 29.221
+      },
+      {
+        "text": "Riwayat",
+        "start": 29.221,
+        "end": 29.673
+      },
+      {
+        "text": "Harga",
+        "start": 29.673,
+        "end": 29.996
+      },
+      {
+        "text": "untuk",
+        "start": 29.996,
+        "end": 30.318
+      },
+      {
+        "text": "melihat",
+        "start": 30.318,
+        "end": 30.77
+      },
+      {
+        "text": "jejak",
+        "start": 30.77,
+        "end": 31.093
+      },
+      {
+        "text": "perubahannya,",
+        "start": 31.093,
+        "end": 31.984
+      },
+      {
+        "text": "sementara",
+        "start": 31.984,
+        "end": 32.565
+      },
+      {
+        "text": "nota",
+        "start": 32.565,
+        "end": 32.823
+      },
+      {
+        "text": "lama",
+        "start": 32.823,
+        "end": 33.082
+      },
+      {
+        "text": "tetap",
+        "start": 33.082,
+        "end": 33.404
+      },
+      {
+        "text": "mengunci",
+        "start": 33.404,
+        "end": 33.921
+      },
+      {
+        "text": "harga",
+        "start": 33.921,
+        "end": 34.244
+      },
+      {
+        "text": "lama.",
+        "start": 34.244,
+        "end": 34.735
+      }
+    ]
+  },
+  "ep04-keluar-rekap-excel": {
+    "id": "ep04-keluar-rekap-excel",
+    "code": "EP 04 / 05",
+    "title": "Pengeluaran, Rekap & Export Excel Rapi",
+    "audioFile": "../assets/vo/ep04-keluar-rekap-excel.wav",
+    "srtFile": "../assets/captions/ep04-keluar-rekap-excel.srt",
+    "audioDuration": 33.58,
+    "compositionDuration": 34.7,
+    "segments": [
+      {
+        "index": 0,
+        "text": "Catat pengeluaran harian sampai tutup kas kini selesai dalam hitungan detik.",
+        "start": 0.08,
+        "end": 4.13
+      },
+      {
+        "index": 1,
+        "text": "Di tab Pengeluaran, pilih kategori yang sudah familiar: Investor, Belanja Uang Icha, Sales, Bensin, atau Makan.",
+        "start": 4.13,
+        "end": 10.25
+      },
+      {
+        "index": 2,
+        "text": "Ketik keterangan dan nominal pengeluaran, lalu tekan simpan.",
+        "start": 10.25,
+        "end": 13.58
+      },
+      {
+        "index": 3,
+        "text": "Sekarang pindah ke tab Laporan, lalu pilih tampilan Harian atau Bulanan.",
+        "start": 13.58,
+        "end": 17.455
+      },
+      {
+        "index": 4,
+        "text": "Lima ringkasan kas langsung terhitung otomatis: Cash, Transfer, Diskon, Pengeluaran, dan Sisa Bersih.",
+        "start": 17.455,
+        "end": 23.1
+      },
+      {
+        "index": 5,
+        "text": "Tinggal klik Export Excel untuk mengunduh laporan siap kirim dengan tiga sheet terformat rapi:",
+        "start": 23.1,
+        "end": 27.929
+      },
+      {
+        "index": 6,
+        "text": "Ringkasan Arus Kas, Detail Penjualan, dan Detail Pengeluaran.",
+        "start": 27.929,
+        "end": 31.366
+      }
+    ],
+    "phrases": [
+      {
+        "start": 0.08,
+        "end": 2.028,
+        "text": "Catat pengeluaran harian sampai tutup",
+        "words": [
+          {
+            "text": "Catat",
+            "start": 0.08,
+            "end": 0.375
+          },
+          {
+            "text": "pengeluaran",
+            "start": 0.375,
+            "end": 1.024
+          },
+          {
+            "text": "harian",
+            "start": 1.024,
+            "end": 1.379
+          },
+          {
+            "text": "sampai",
+            "start": 1.379,
+            "end": 1.733
+          },
+          {
+            "text": "tutup",
+            "start": 1.733,
+            "end": 2.028
+          }
+        ]
+      },
+      {
+        "start": 2.028,
+        "end": 3.622,
+        "text": "kas kini selesai dalam hitungan",
+        "words": [
+          {
+            "text": "kas",
+            "start": 2.028,
+            "end": 2.205
+          },
+          {
+            "text": "kini",
+            "start": 2.205,
+            "end": 2.441
+          },
+          {
+            "text": "selesai",
+            "start": 2.441,
+            "end": 2.854
+          },
+          {
+            "text": "dalam",
+            "start": 2.854,
+            "end": 3.15
+          },
+          {
+            "text": "hitungan",
+            "start": 3.15,
+            "end": 3.622
+          }
+        ]
+      },
+      {
+        "start": 3.622,
+        "end": 5.194,
+        "text": "detik. Di tab Pengeluaran,",
+        "words": [
+          {
+            "text": "detik.",
+            "start": 3.622,
+            "end": 4.13
+          },
+          {
+            "text": "Di",
+            "start": 4.13,
+            "end": 4.261
+          },
+          {
+            "text": "tab",
+            "start": 4.261,
+            "end": 4.438
+          },
+          {
+            "text": "Pengeluaran,",
+            "start": 4.438,
+            "end": 5.194
+          }
+        ]
+      },
+      {
+        "start": 5.194,
+        "end": 7.072,
+        "text": "pilih kategori yang sudah familiar:",
+        "words": [
+          {
+            "text": "pilih",
+            "start": 5.194,
+            "end": 5.489
+          },
+          {
+            "text": "kategori",
+            "start": 5.489,
+            "end": 5.962
+          },
+          {
+            "text": "yang",
+            "start": 5.962,
+            "end": 6.198
+          },
+          {
+            "text": "sudah",
+            "start": 6.198,
+            "end": 6.493
+          },
+          {
+            "text": "familiar:",
+            "start": 6.493,
+            "end": 7.072
+          }
+        ]
+      },
+      {
+        "start": 7.072,
+        "end": 8.643,
+        "text": "Investor, Belanja Uang Icha,",
+        "words": [
+          {
+            "text": "Investor,",
+            "start": 7.072,
+            "end": 7.651
+          },
+          {
+            "text": "Belanja",
+            "start": 7.651,
+            "end": 8.064
+          },
+          {
+            "text": "Uang",
+            "start": 8.064,
+            "end": 8.3
+          },
+          {
+            "text": "Icha,",
+            "start": 8.3,
+            "end": 8.643
+          }
+        ]
+      },
+      {
+        "start": 8.643,
+        "end": 9.505,
+        "text": "Sales, Bensin,",
+        "words": [
+          {
+            "text": "Sales,",
+            "start": 8.643,
+            "end": 9.044
+          },
+          {
+            "text": "Bensin,",
+            "start": 9.044,
+            "end": 9.505
+          }
+        ]
+      },
+      {
+        "start": 9.505,
+        "end": 10.25,
+        "text": "atau Makan.",
+        "words": [
+          {
+            "text": "atau",
+            "start": 9.505,
+            "end": 9.741
+          },
+          {
+            "text": "Makan.",
+            "start": 9.741,
+            "end": 10.25
+          }
+        ]
+      },
+      {
+        "start": 10.25,
+        "end": 12.481,
+        "text": "Ketik keterangan dan nominal pengeluaran,",
+        "words": [
+          {
+            "text": "Ketik",
+            "start": 10.25,
+            "end": 10.545
+          },
+          {
+            "text": "keterangan",
+            "start": 10.545,
+            "end": 11.135
+          },
+          {
+            "text": "dan",
+            "start": 11.135,
+            "end": 11.312
+          },
+          {
+            "text": "nominal",
+            "start": 11.312,
+            "end": 11.725
+          },
+          {
+            "text": "pengeluaran,",
+            "start": 11.725,
+            "end": 12.481
+          }
+        ]
+      },
+      {
+        "start": 12.481,
+        "end": 13.58,
+        "text": "lalu tekan simpan.",
+        "words": [
+          {
+            "text": "lalu",
+            "start": 12.481,
+            "end": 12.717
+          },
+          {
+            "text": "tekan",
+            "start": 12.717,
+            "end": 13.013
+          },
+          {
+            "text": "simpan.",
+            "start": 13.013,
+            "end": 13.58
+          }
+        ]
+      },
+      {
+        "start": 13.58,
+        "end": 15.234,
+        "text": "Sekarang pindah ke tab Laporan,",
+        "words": [
+          {
+            "text": "Sekarang",
+            "start": 13.58,
+            "end": 14.052
+          },
+          {
+            "text": "pindah",
+            "start": 14.052,
+            "end": 14.406
+          },
+          {
+            "text": "ke",
+            "start": 14.406,
+            "end": 14.537
+          },
+          {
+            "text": "tab",
+            "start": 14.537,
+            "end": 14.715
+          },
+          {
+            "text": "Laporan,",
+            "start": 14.715,
+            "end": 15.234
+          }
+        ]
+      },
+      {
+        "start": 15.234,
+        "end": 16.828,
+        "text": "lalu pilih tampilan Harian atau",
+        "words": [
+          {
+            "text": "lalu",
+            "start": 15.234,
+            "end": 15.47
+          },
+          {
+            "text": "pilih",
+            "start": 15.47,
+            "end": 15.766
+          },
+          {
+            "text": "tampilan",
+            "start": 15.766,
+            "end": 16.238
+          },
+          {
+            "text": "Harian",
+            "start": 16.238,
+            "end": 16.592
+          },
+          {
+            "text": "atau",
+            "start": 16.592,
+            "end": 16.828
+          }
+        ]
+      },
+      {
+        "start": 16.828,
+        "end": 18.871,
+        "text": "Bulanan. Lima ringkasan kas langsung",
+        "words": [
+          {
+            "text": "Bulanan.",
+            "start": 16.828,
+            "end": 17.455
+          },
+          {
+            "text": "Lima",
+            "start": 17.455,
+            "end": 17.691
+          },
+          {
+            "text": "ringkasan",
+            "start": 17.691,
+            "end": 18.222
+          },
+          {
+            "text": "kas",
+            "start": 18.222,
+            "end": 18.399
+          },
+          {
+            "text": "langsung",
+            "start": 18.399,
+            "end": 18.871
+          }
+        ]
+      },
+      {
+        "start": 18.871,
+        "end": 19.981,
+        "text": "terhitung otomatis:",
+        "words": [
+          {
+            "text": "terhitung",
+            "start": 18.871,
+            "end": 19.403
+          },
+          {
+            "text": "otomatis:",
+            "start": 19.403,
+            "end": 19.981
+          }
+        ]
+      },
+      {
+        "start": 19.981,
+        "end": 20.903,
+        "text": "Cash, Transfer,",
+        "words": [
+          {
+            "text": "Cash,",
+            "start": 19.981,
+            "end": 20.324
+          },
+          {
+            "text": "Transfer,",
+            "start": 20.324,
+            "end": 20.903
+          }
+        ]
+      },
+      {
+        "start": 20.903,
+        "end": 22.12,
+        "text": "Diskon, Pengeluaran,",
+        "words": [
+          {
+            "text": "Diskon,",
+            "start": 20.903,
+            "end": 21.364
+          },
+          {
+            "text": "Pengeluaran,",
+            "start": 21.364,
+            "end": 22.12
+          }
+        ]
+      },
+      {
+        "start": 22.12,
+        "end": 23.1,
+        "text": "dan Sisa Bersih.",
+        "words": [
+          {
+            "text": "dan",
+            "start": 22.12,
+            "end": 22.297
+          },
+          {
+            "text": "Sisa",
+            "start": 22.297,
+            "end": 22.533
+          },
+          {
+            "text": "Bersih.",
+            "start": 22.533,
+            "end": 23.1
+          }
+        ]
+      },
+      {
+        "start": 23.1,
+        "end": 24.694,
+        "text": "Tinggal klik Export Excel untuk",
+        "words": [
+          {
+            "text": "Tinggal",
+            "start": 23.1,
+            "end": 23.513
+          },
+          {
+            "text": "klik",
+            "start": 23.513,
+            "end": 23.749
+          },
+          {
+            "text": "Export",
+            "start": 23.749,
+            "end": 24.104
+          },
+          {
+            "text": "Excel",
+            "start": 24.104,
+            "end": 24.399
+          },
+          {
+            "text": "untuk",
+            "start": 24.399,
+            "end": 24.694
+          }
+        ]
+      },
+      {
+        "start": 24.694,
+        "end": 26.524,
+        "text": "mengunduh laporan siap kirim dengan",
+        "words": [
+          {
+            "text": "mengunduh",
+            "start": 24.694,
+            "end": 25.225
+          },
+          {
+            "text": "laporan",
+            "start": 25.225,
+            "end": 25.638
+          },
+          {
+            "text": "siap",
+            "start": 25.638,
+            "end": 25.875
+          },
+          {
+            "text": "kirim",
+            "start": 25.875,
+            "end": 26.17
+          },
+          {
+            "text": "dengan",
+            "start": 26.17,
+            "end": 26.524
+          }
+        ]
+      },
+      {
+        "start": 26.524,
+        "end": 27.929,
+        "text": "tiga sheet terformat rapi:",
+        "words": [
+          {
+            "text": "tiga",
+            "start": 26.524,
+            "end": 26.76
+          },
+          {
+            "text": "sheet",
+            "start": 26.76,
+            "end": 27.055
+          },
+          {
+            "text": "terformat",
+            "start": 27.055,
+            "end": 27.586
+          },
+          {
+            "text": "rapi:",
+            "start": 27.586,
+            "end": 27.929
+          }
+        ]
+      },
+      {
+        "start": 27.929,
+        "end": 28.98,
+        "text": "Ringkasan Arus Kas,",
+        "words": [
+          {
+            "text": "Ringkasan",
+            "start": 27.929,
+            "end": 28.46
+          },
+          {
+            "text": "Arus",
+            "start": 28.46,
+            "end": 28.697
+          },
+          {
+            "text": "Kas,",
+            "start": 28.697,
+            "end": 28.98
+          }
+        ]
+      },
+      {
+        "start": 28.98,
+        "end": 29.972,
+        "text": "Detail Penjualan,",
+        "words": [
+          {
+            "text": "Detail",
+            "start": 28.98,
+            "end": 29.334
+          },
+          {
+            "text": "Penjualan,",
+            "start": 29.334,
+            "end": 29.972
+          }
+        ]
+      },
+      {
+        "start": 29.972,
+        "end": 31.366,
+        "text": "dan Detail Pengeluaran.",
+        "words": [
+          {
+            "text": "dan",
+            "start": 29.972,
+            "end": 30.149
+          },
+          {
+            "text": "Detail",
+            "start": 30.149,
+            "end": 30.504
+          },
+          {
+            "text": "Pengeluaran.",
+            "start": 30.504,
+            "end": 31.366
+          }
+        ]
+      }
+    ],
+    "words": [
+      {
+        "text": "Catat",
+        "start": 0.08,
+        "end": 0.375
+      },
+      {
+        "text": "pengeluaran",
+        "start": 0.375,
+        "end": 1.024
+      },
+      {
+        "text": "harian",
+        "start": 1.024,
+        "end": 1.379
+      },
+      {
+        "text": "sampai",
+        "start": 1.379,
+        "end": 1.733
+      },
+      {
+        "text": "tutup",
+        "start": 1.733,
+        "end": 2.028
+      },
+      {
+        "text": "kas",
+        "start": 2.028,
+        "end": 2.205
+      },
+      {
+        "text": "kini",
+        "start": 2.205,
+        "end": 2.441
+      },
+      {
+        "text": "selesai",
+        "start": 2.441,
+        "end": 2.854
+      },
+      {
+        "text": "dalam",
+        "start": 2.854,
+        "end": 3.15
+      },
+      {
+        "text": "hitungan",
+        "start": 3.15,
+        "end": 3.622
+      },
+      {
+        "text": "detik.",
+        "start": 3.622,
+        "end": 4.13
+      },
+      {
+        "text": "Di",
+        "start": 4.13,
+        "end": 4.261
+      },
+      {
+        "text": "tab",
+        "start": 4.261,
+        "end": 4.438
+      },
+      {
+        "text": "Pengeluaran,",
+        "start": 4.438,
+        "end": 5.194
+      },
+      {
+        "text": "pilih",
+        "start": 5.194,
+        "end": 5.489
+      },
+      {
+        "text": "kategori",
+        "start": 5.489,
+        "end": 5.962
+      },
+      {
+        "text": "yang",
+        "start": 5.962,
+        "end": 6.198
+      },
+      {
+        "text": "sudah",
+        "start": 6.198,
+        "end": 6.493
+      },
+      {
+        "text": "familiar:",
+        "start": 6.493,
+        "end": 7.072
+      },
+      {
+        "text": "Investor,",
+        "start": 7.072,
+        "end": 7.651
+      },
+      {
+        "text": "Belanja",
+        "start": 7.651,
+        "end": 8.064
+      },
+      {
+        "text": "Uang",
+        "start": 8.064,
+        "end": 8.3
+      },
+      {
+        "text": "Icha,",
+        "start": 8.3,
+        "end": 8.643
+      },
+      {
+        "text": "Sales,",
+        "start": 8.643,
+        "end": 9.044
+      },
+      {
+        "text": "Bensin,",
+        "start": 9.044,
+        "end": 9.505
+      },
+      {
+        "text": "atau",
+        "start": 9.505,
+        "end": 9.741
+      },
+      {
+        "text": "Makan.",
+        "start": 9.741,
+        "end": 10.25
+      },
+      {
+        "text": "Ketik",
+        "start": 10.25,
+        "end": 10.545
+      },
+      {
+        "text": "keterangan",
+        "start": 10.545,
+        "end": 11.135
+      },
+      {
+        "text": "dan",
+        "start": 11.135,
+        "end": 11.312
+      },
+      {
+        "text": "nominal",
+        "start": 11.312,
+        "end": 11.725
+      },
+      {
+        "text": "pengeluaran,",
+        "start": 11.725,
+        "end": 12.481
+      },
+      {
+        "text": "lalu",
+        "start": 12.481,
+        "end": 12.717
+      },
+      {
+        "text": "tekan",
+        "start": 12.717,
+        "end": 13.013
+      },
+      {
+        "text": "simpan.",
+        "start": 13.013,
+        "end": 13.58
+      },
+      {
+        "text": "Sekarang",
+        "start": 13.58,
+        "end": 14.052
+      },
+      {
+        "text": "pindah",
+        "start": 14.052,
+        "end": 14.406
+      },
+      {
+        "text": "ke",
+        "start": 14.406,
+        "end": 14.537
+      },
+      {
+        "text": "tab",
+        "start": 14.537,
+        "end": 14.715
+      },
+      {
+        "text": "Laporan,",
+        "start": 14.715,
+        "end": 15.234
+      },
+      {
+        "text": "lalu",
+        "start": 15.234,
+        "end": 15.47
+      },
+      {
+        "text": "pilih",
+        "start": 15.47,
+        "end": 15.766
+      },
+      {
+        "text": "tampilan",
+        "start": 15.766,
+        "end": 16.238
+      },
+      {
+        "text": "Harian",
+        "start": 16.238,
+        "end": 16.592
+      },
+      {
+        "text": "atau",
+        "start": 16.592,
+        "end": 16.828
+      },
+      {
+        "text": "Bulanan.",
+        "start": 16.828,
+        "end": 17.455
+      },
+      {
+        "text": "Lima",
+        "start": 17.455,
+        "end": 17.691
+      },
+      {
+        "text": "ringkasan",
+        "start": 17.691,
+        "end": 18.222
+      },
+      {
+        "text": "kas",
+        "start": 18.222,
+        "end": 18.399
+      },
+      {
+        "text": "langsung",
+        "start": 18.399,
+        "end": 18.871
+      },
+      {
+        "text": "terhitung",
+        "start": 18.871,
+        "end": 19.403
+      },
+      {
+        "text": "otomatis:",
+        "start": 19.403,
+        "end": 19.981
+      },
+      {
+        "text": "Cash,",
+        "start": 19.981,
+        "end": 20.324
+      },
+      {
+        "text": "Transfer,",
+        "start": 20.324,
+        "end": 20.903
+      },
+      {
+        "text": "Diskon,",
+        "start": 20.903,
+        "end": 21.364
+      },
+      {
+        "text": "Pengeluaran,",
+        "start": 21.364,
+        "end": 22.12
+      },
+      {
+        "text": "dan",
+        "start": 22.12,
+        "end": 22.297
+      },
+      {
+        "text": "Sisa",
+        "start": 22.297,
+        "end": 22.533
+      },
+      {
+        "text": "Bersih.",
+        "start": 22.533,
+        "end": 23.1
+      },
+      {
+        "text": "Tinggal",
+        "start": 23.1,
+        "end": 23.513
+      },
+      {
+        "text": "klik",
+        "start": 23.513,
+        "end": 23.749
+      },
+      {
+        "text": "Export",
+        "start": 23.749,
+        "end": 24.104
+      },
+      {
+        "text": "Excel",
+        "start": 24.104,
+        "end": 24.399
+      },
+      {
+        "text": "untuk",
+        "start": 24.399,
+        "end": 24.694
+      },
+      {
+        "text": "mengunduh",
+        "start": 24.694,
+        "end": 25.225
+      },
+      {
+        "text": "laporan",
+        "start": 25.225,
+        "end": 25.638
+      },
+      {
+        "text": "siap",
+        "start": 25.638,
+        "end": 25.875
+      },
+      {
+        "text": "kirim",
+        "start": 25.875,
+        "end": 26.17
+      },
+      {
+        "text": "dengan",
+        "start": 26.17,
+        "end": 26.524
+      },
+      {
+        "text": "tiga",
+        "start": 26.524,
+        "end": 26.76
+      },
+      {
+        "text": "sheet",
+        "start": 26.76,
+        "end": 27.055
+      },
+      {
+        "text": "terformat",
+        "start": 27.055,
+        "end": 27.586
+      },
+      {
+        "text": "rapi:",
+        "start": 27.586,
+        "end": 27.929
+      },
+      {
+        "text": "Ringkasan",
+        "start": 27.929,
+        "end": 28.46
+      },
+      {
+        "text": "Arus",
+        "start": 28.46,
+        "end": 28.697
+      },
+      {
+        "text": "Kas,",
+        "start": 28.697,
+        "end": 28.98
+      },
+      {
+        "text": "Detail",
+        "start": 28.98,
+        "end": 29.334
+      },
+      {
+        "text": "Penjualan,",
+        "start": 29.334,
+        "end": 29.972
+      },
+      {
+        "text": "dan",
+        "start": 29.972,
+        "end": 30.149
+      },
+      {
+        "text": "Detail",
+        "start": 30.149,
+        "end": 30.504
+      },
+      {
+        "text": "Pengeluaran.",
+        "start": 30.504,
+        "end": 31.366
+      }
+    ]
+  },
+  "ep05-master-soft-delete": {
+    "id": "ep05-master-soft-delete",
+    "code": "EP 05 / 05",
+    "title": "Kelola Master Data & Hapus Aman",
+    "audioFile": "../assets/vo/ep05-master-soft-delete.wav",
+    "srtFile": "../assets/captions/ep05-master-soft-delete.srt",
+    "audioDuration": 30.25,
+    "compositionDuration": 31.4,
+    "segments": [
+      {
+        "index": 0,
+        "text": "Kelola master obat, daftar resep, hingga akun kasir dengan rapi tanpa merusak riwayat lama.",
+        "start": 0.08,
+        "end": 4.754
+      },
+      {
+        "index": 1,
+        "text": "Di tab Stok, klik tambah Obat untuk mendaftarkan barang baru kapan saja.",
+        "start": 4.754,
+        "end": 8.429
+      },
+      {
+        "index": 2,
+        "text": "Pindah ke sub-tab Resep untuk menambah atau mengubah nama dan harga resep dengan praktis.",
+        "start": 8.429,
+        "end": 12.854
+      },
+      {
+        "index": 3,
+        "text": "Perlu menghapus data yang tidak dipakai? Klik Hapus, sistem memakai soft delete agar nota lama tetap utuh.",
+        "start": 12.854,
+        "end": 18.313
+      },
+      {
+        "index": 4,
+        "text": "Ingin mengaktifkannya lagi? Cukup centang Tampilkan terhapus, lalu klik Pulihkan.",
+        "start": 18.313,
+        "end": 22.748
+      },
+      {
+        "index": 5,
+        "text": "Terakhir, buka menu Pengguna Aktif lalu klik Kelola untuk menambah atau menonaktifkan akun kasir.",
+        "start": 22.748,
+        "end": 27.718
+      }
+    ],
+    "phrases": [
+      {
+        "start": 0.08,
+        "end": 1.092,
+        "text": "Kelola master obat,",
+        "words": [
+          {
+            "text": "Kelola",
+            "start": 0.08,
+            "end": 0.421
+          },
+          {
+            "text": "master",
+            "start": 0.421,
+            "end": 0.762
+          },
+          {
+            "text": "obat,",
+            "start": 0.762,
+            "end": 1.092
+          }
+        ]
+      },
+      {
+        "start": 1.092,
+        "end": 1.82,
+        "text": "daftar resep,",
+        "words": [
+          {
+            "text": "daftar",
+            "start": 1.092,
+            "end": 1.433
+          },
+          {
+            "text": "resep,",
+            "start": 1.433,
+            "end": 1.82
+          }
+        ]
+      },
+      {
+        "start": 1.82,
+        "end": 3.241,
+        "text": "hingga akun kasir dengan rapi",
+        "words": [
+          {
+            "text": "hingga",
+            "start": 1.82,
+            "end": 2.161
+          },
+          {
+            "text": "akun",
+            "start": 2.161,
+            "end": 2.389
+          },
+          {
+            "text": "kasir",
+            "start": 2.389,
+            "end": 2.673
+          },
+          {
+            "text": "dengan",
+            "start": 2.673,
+            "end": 3.014
+          },
+          {
+            "text": "rapi",
+            "start": 3.014,
+            "end": 3.241
+          }
+        ]
+      },
+      {
+        "start": 3.241,
+        "end": 4.754,
+        "text": "tanpa merusak riwayat lama.",
+        "words": [
+          {
+            "text": "tanpa",
+            "start": 3.241,
+            "end": 3.526
+          },
+          {
+            "text": "merusak",
+            "start": 3.526,
+            "end": 3.924
+          },
+          {
+            "text": "riwayat",
+            "start": 3.924,
+            "end": 4.322
+          },
+          {
+            "text": "lama.",
+            "start": 4.322,
+            "end": 4.754
+          }
+        ]
+      },
+      {
+        "start": 4.754,
+        "end": 5.381,
+        "text": "Di tab Stok,",
+        "words": [
+          {
+            "text": "Di",
+            "start": 4.754,
+            "end": 4.881
+          },
+          {
+            "text": "tab",
+            "start": 4.881,
+            "end": 5.051
+          },
+          {
+            "text": "Stok,",
+            "start": 5.051,
+            "end": 5.381
+          }
+        ]
+      },
+      {
+        "start": 5.381,
+        "end": 7.143,
+        "text": "klik tambah Obat untuk mendaftarkan",
+        "words": [
+          {
+            "text": "klik",
+            "start": 5.381,
+            "end": 5.609
+          },
+          {
+            "text": "tambah",
+            "start": 5.609,
+            "end": 5.95
+          },
+          {
+            "text": "Obat",
+            "start": 5.95,
+            "end": 6.177
+          },
+          {
+            "text": "untuk",
+            "start": 6.177,
+            "end": 6.461
+          },
+          {
+            "text": "mendaftarkan",
+            "start": 6.461,
+            "end": 7.143
+          }
+        ]
+      },
+      {
+        "start": 7.143,
+        "end": 8.429,
+        "text": "barang baru kapan saja.",
+        "words": [
+          {
+            "text": "barang",
+            "start": 7.143,
+            "end": 7.485
+          },
+          {
+            "text": "baru",
+            "start": 7.485,
+            "end": 7.712
+          },
+          {
+            "text": "kapan",
+            "start": 7.712,
+            "end": 7.996
+          },
+          {
+            "text": "saja.",
+            "start": 7.996,
+            "end": 8.429
+          }
+        ]
+      },
+      {
+        "start": 8.429,
+        "end": 9.806,
+        "text": "Pindah ke sub-tab Resep untuk",
+        "words": [
+          {
+            "text": "Pindah",
+            "start": 8.429,
+            "end": 8.77
+          },
+          {
+            "text": "ke",
+            "start": 8.77,
+            "end": 8.896
+          },
+          {
+            "text": "sub-tab",
+            "start": 8.896,
+            "end": 9.237
+          },
+          {
+            "text": "Resep",
+            "start": 9.237,
+            "end": 9.522
+          },
+          {
+            "text": "untuk",
+            "start": 9.522,
+            "end": 9.806
+          }
+        ]
+      },
+      {
+        "start": 9.806,
+        "end": 11.341,
+        "text": "menambah atau mengubah nama dan",
+        "words": [
+          {
+            "text": "menambah",
+            "start": 9.806,
+            "end": 10.261
+          },
+          {
+            "text": "atau",
+            "start": 10.261,
+            "end": 10.488
+          },
+          {
+            "text": "mengubah",
+            "start": 10.488,
+            "end": 10.943
+          },
+          {
+            "text": "nama",
+            "start": 10.943,
+            "end": 11.17
+          },
+          {
+            "text": "dan",
+            "start": 11.17,
+            "end": 11.341
+          }
+        ]
+      },
+      {
+        "start": 11.341,
+        "end": 12.854,
+        "text": "harga resep dengan praktis.",
+        "words": [
+          {
+            "text": "harga",
+            "start": 11.341,
+            "end": 11.625
+          },
+          {
+            "text": "resep",
+            "start": 11.625,
+            "end": 11.909
+          },
+          {
+            "text": "dengan",
+            "start": 11.909,
+            "end": 12.25
+          },
+          {
+            "text": "praktis.",
+            "start": 12.25,
+            "end": 12.854
+          }
+        ]
+      },
+      {
+        "start": 12.854,
+        "end": 14.389,
+        "text": "Perlu menghapus data yang tidak",
+        "words": [
+          {
+            "text": "Perlu",
+            "start": 12.854,
+            "end": 13.138
+          },
+          {
+            "text": "menghapus",
+            "start": 13.138,
+            "end": 13.649
+          },
+          {
+            "text": "data",
+            "start": 13.649,
+            "end": 13.877
+          },
+          {
+            "text": "yang",
+            "start": 13.877,
+            "end": 14.104
+          },
+          {
+            "text": "tidak",
+            "start": 14.104,
+            "end": 14.389
+          }
+        ]
+      },
+      {
+        "start": 14.389,
+        "end": 15.606,
+        "text": "dipakai? Klik Hapus,",
+        "words": [
+          {
+            "text": "dipakai?",
+            "start": 14.389,
+            "end": 14.992
+          },
+          {
+            "text": "Klik",
+            "start": 14.992,
+            "end": 15.219
+          },
+          {
+            "text": "Hapus,",
+            "start": 15.219,
+            "end": 15.606
+          }
+        ]
+      },
+      {
+        "start": 15.606,
+        "end": 17.141,
+        "text": "sistem memakai soft delete agar",
+        "words": [
+          {
+            "text": "sistem",
+            "start": 15.606,
+            "end": 15.947
+          },
+          {
+            "text": "memakai",
+            "start": 15.947,
+            "end": 16.345
+          },
+          {
+            "text": "soft",
+            "start": 16.345,
+            "end": 16.572
+          },
+          {
+            "text": "delete",
+            "start": 16.572,
+            "end": 16.914
+          },
+          {
+            "text": "agar",
+            "start": 16.914,
+            "end": 17.141
+          }
+        ]
+      },
+      {
+        "start": 17.141,
+        "end": 18.313,
+        "text": "nota lama tetap utuh.",
+        "words": [
+          {
+            "text": "nota",
+            "start": 17.141,
+            "end": 17.368
+          },
+          {
+            "text": "lama",
+            "start": 17.368,
+            "end": 17.596
+          },
+          {
+            "text": "tetap",
+            "start": 17.596,
+            "end": 17.88
+          },
+          {
+            "text": "utuh.",
+            "start": 17.88,
+            "end": 18.313
+          }
+        ]
+      },
+      {
+        "start": 18.313,
+        "end": 19.882,
+        "text": "Ingin mengaktifkannya lagi?",
+        "words": [
+          {
+            "text": "Ingin",
+            "start": 18.313,
+            "end": 18.597
+          },
+          {
+            "text": "mengaktifkannya",
+            "start": 18.597,
+            "end": 19.45
+          },
+          {
+            "text": "lagi?",
+            "start": 19.45,
+            "end": 19.882
+          }
+        ]
+      },
+      {
+        "start": 19.882,
+        "end": 21.634,
+        "text": "Cukup centang Tampilkan terhapus,",
+        "words": [
+          {
+            "text": "Cukup",
+            "start": 19.882,
+            "end": 20.167
+          },
+          {
+            "text": "centang",
+            "start": 20.167,
+            "end": 20.565
+          },
+          {
+            "text": "Tampilkan",
+            "start": 20.565,
+            "end": 21.076
+          },
+          {
+            "text": "terhapus,",
+            "start": 21.076,
+            "end": 21.634
+          }
+        ]
+      },
+      {
+        "start": 21.634,
+        "end": 22.748,
+        "text": "lalu klik Pulihkan.",
+        "words": [
+          {
+            "text": "lalu",
+            "start": 21.634,
+            "end": 21.861
+          },
+          {
+            "text": "klik",
+            "start": 21.861,
+            "end": 22.088
+          },
+          {
+            "text": "Pulihkan.",
+            "start": 22.088,
+            "end": 22.748
+          }
+        ]
+      },
+      {
+        "start": 22.748,
+        "end": 24.5,
+        "text": "Terakhir, buka menu Pengguna Aktif",
+        "words": [
+          {
+            "text": "Terakhir,",
+            "start": 22.748,
+            "end": 23.306
+          },
+          {
+            "text": "buka",
+            "start": 23.306,
+            "end": 23.533
+          },
+          {
+            "text": "menu",
+            "start": 23.533,
+            "end": 23.761
+          },
+          {
+            "text": "Pengguna",
+            "start": 23.761,
+            "end": 24.215
+          },
+          {
+            "text": "Aktif",
+            "start": 24.215,
+            "end": 24.5
+          }
+        ]
+      },
+      {
+        "start": 24.5,
+        "end": 26.035,
+        "text": "lalu klik Kelola untuk menambah",
+        "words": [
+          {
+            "text": "lalu",
+            "start": 24.5,
+            "end": 24.727
+          },
+          {
+            "text": "klik",
+            "start": 24.727,
+            "end": 24.955
+          },
+          {
+            "text": "Kelola",
+            "start": 24.955,
+            "end": 25.296
+          },
+          {
+            "text": "untuk",
+            "start": 25.296,
+            "end": 25.58
+          },
+          {
+            "text": "menambah",
+            "start": 25.58,
+            "end": 26.035
+          }
+        ]
+      },
+      {
+        "start": 26.035,
+        "end": 27.718,
+        "text": "atau menonaktifkan akun kasir.",
+        "words": [
+          {
+            "text": "atau",
+            "start": 26.035,
+            "end": 26.262
+          },
+          {
+            "text": "menonaktifkan",
+            "start": 26.262,
+            "end": 27.001
+          },
+          {
+            "text": "akun",
+            "start": 27.001,
+            "end": 27.228
+          },
+          {
+            "text": "kasir.",
+            "start": 27.228,
+            "end": 27.718
+          }
+        ]
+      }
+    ],
+    "words": [
+      {
+        "text": "Kelola",
+        "start": 0.08,
+        "end": 0.421
+      },
+      {
+        "text": "master",
+        "start": 0.421,
+        "end": 0.762
+      },
+      {
+        "text": "obat,",
+        "start": 0.762,
+        "end": 1.092
+      },
+      {
+        "text": "daftar",
+        "start": 1.092,
+        "end": 1.433
+      },
+      {
+        "text": "resep,",
+        "start": 1.433,
+        "end": 1.82
+      },
+      {
+        "text": "hingga",
+        "start": 1.82,
+        "end": 2.161
+      },
+      {
+        "text": "akun",
+        "start": 2.161,
+        "end": 2.389
+      },
+      {
+        "text": "kasir",
+        "start": 2.389,
+        "end": 2.673
+      },
+      {
+        "text": "dengan",
+        "start": 2.673,
+        "end": 3.014
+      },
+      {
+        "text": "rapi",
+        "start": 3.014,
+        "end": 3.241
+      },
+      {
+        "text": "tanpa",
+        "start": 3.241,
+        "end": 3.526
+      },
+      {
+        "text": "merusak",
+        "start": 3.526,
+        "end": 3.924
+      },
+      {
+        "text": "riwayat",
+        "start": 3.924,
+        "end": 4.322
+      },
+      {
+        "text": "lama.",
+        "start": 4.322,
+        "end": 4.754
+      },
+      {
+        "text": "Di",
+        "start": 4.754,
+        "end": 4.881
+      },
+      {
+        "text": "tab",
+        "start": 4.881,
+        "end": 5.051
+      },
+      {
+        "text": "Stok,",
+        "start": 5.051,
+        "end": 5.381
+      },
+      {
+        "text": "klik",
+        "start": 5.381,
+        "end": 5.609
+      },
+      {
+        "text": "tambah",
+        "start": 5.609,
+        "end": 5.95
+      },
+      {
+        "text": "Obat",
+        "start": 5.95,
+        "end": 6.177
+      },
+      {
+        "text": "untuk",
+        "start": 6.177,
+        "end": 6.461
+      },
+      {
+        "text": "mendaftarkan",
+        "start": 6.461,
+        "end": 7.143
+      },
+      {
+        "text": "barang",
+        "start": 7.143,
+        "end": 7.485
+      },
+      {
+        "text": "baru",
+        "start": 7.485,
+        "end": 7.712
+      },
+      {
+        "text": "kapan",
+        "start": 7.712,
+        "end": 7.996
+      },
+      {
+        "text": "saja.",
+        "start": 7.996,
+        "end": 8.429
+      },
+      {
+        "text": "Pindah",
+        "start": 8.429,
+        "end": 8.77
+      },
+      {
+        "text": "ke",
+        "start": 8.77,
+        "end": 8.896
+      },
+      {
+        "text": "sub-tab",
+        "start": 8.896,
+        "end": 9.237
+      },
+      {
+        "text": "Resep",
+        "start": 9.237,
+        "end": 9.522
+      },
+      {
+        "text": "untuk",
+        "start": 9.522,
+        "end": 9.806
+      },
+      {
+        "text": "menambah",
+        "start": 9.806,
+        "end": 10.261
+      },
+      {
+        "text": "atau",
+        "start": 10.261,
+        "end": 10.488
+      },
+      {
+        "text": "mengubah",
+        "start": 10.488,
+        "end": 10.943
+      },
+      {
+        "text": "nama",
+        "start": 10.943,
+        "end": 11.17
+      },
+      {
+        "text": "dan",
+        "start": 11.17,
+        "end": 11.341
+      },
+      {
+        "text": "harga",
+        "start": 11.341,
+        "end": 11.625
+      },
+      {
+        "text": "resep",
+        "start": 11.625,
+        "end": 11.909
+      },
+      {
+        "text": "dengan",
+        "start": 11.909,
+        "end": 12.25
+      },
+      {
+        "text": "praktis.",
+        "start": 12.25,
+        "end": 12.854
+      },
+      {
+        "text": "Perlu",
+        "start": 12.854,
+        "end": 13.138
+      },
+      {
+        "text": "menghapus",
+        "start": 13.138,
+        "end": 13.649
+      },
+      {
+        "text": "data",
+        "start": 13.649,
+        "end": 13.877
+      },
+      {
+        "text": "yang",
+        "start": 13.877,
+        "end": 14.104
+      },
+      {
+        "text": "tidak",
+        "start": 14.104,
+        "end": 14.389
+      },
+      {
+        "text": "dipakai?",
+        "start": 14.389,
+        "end": 14.992
+      },
+      {
+        "text": "Klik",
+        "start": 14.992,
+        "end": 15.219
+      },
+      {
+        "text": "Hapus,",
+        "start": 15.219,
+        "end": 15.606
+      },
+      {
+        "text": "sistem",
+        "start": 15.606,
+        "end": 15.947
+      },
+      {
+        "text": "memakai",
+        "start": 15.947,
+        "end": 16.345
+      },
+      {
+        "text": "soft",
+        "start": 16.345,
+        "end": 16.572
+      },
+      {
+        "text": "delete",
+        "start": 16.572,
+        "end": 16.914
+      },
+      {
+        "text": "agar",
+        "start": 16.914,
+        "end": 17.141
+      },
+      {
+        "text": "nota",
+        "start": 17.141,
+        "end": 17.368
+      },
+      {
+        "text": "lama",
+        "start": 17.368,
+        "end": 17.596
+      },
+      {
+        "text": "tetap",
+        "start": 17.596,
+        "end": 17.88
+      },
+      {
+        "text": "utuh.",
+        "start": 17.88,
+        "end": 18.313
+      },
+      {
+        "text": "Ingin",
+        "start": 18.313,
+        "end": 18.597
+      },
+      {
+        "text": "mengaktifkannya",
+        "start": 18.597,
+        "end": 19.45
+      },
+      {
+        "text": "lagi?",
+        "start": 19.45,
+        "end": 19.882
+      },
+      {
+        "text": "Cukup",
+        "start": 19.882,
+        "end": 20.167
+      },
+      {
+        "text": "centang",
+        "start": 20.167,
+        "end": 20.565
+      },
+      {
+        "text": "Tampilkan",
+        "start": 20.565,
+        "end": 21.076
+      },
+      {
+        "text": "terhapus,",
+        "start": 21.076,
+        "end": 21.634
+      },
+      {
+        "text": "lalu",
+        "start": 21.634,
+        "end": 21.861
+      },
+      {
+        "text": "klik",
+        "start": 21.861,
+        "end": 22.088
+      },
+      {
+        "text": "Pulihkan.",
+        "start": 22.088,
+        "end": 22.748
+      },
+      {
+        "text": "Terakhir,",
+        "start": 22.748,
+        "end": 23.306
+      },
+      {
+        "text": "buka",
+        "start": 23.306,
+        "end": 23.533
+      },
+      {
+        "text": "menu",
+        "start": 23.533,
+        "end": 23.761
+      },
+      {
+        "text": "Pengguna",
+        "start": 23.761,
+        "end": 24.215
+      },
+      {
+        "text": "Aktif",
+        "start": 24.215,
+        "end": 24.5
+      },
+      {
+        "text": "lalu",
+        "start": 24.5,
+        "end": 24.727
+      },
+      {
+        "text": "klik",
+        "start": 24.727,
+        "end": 24.955
+      },
+      {
+        "text": "Kelola",
+        "start": 24.955,
+        "end": 25.296
+      },
+      {
+        "text": "untuk",
+        "start": 25.296,
+        "end": 25.58
+      },
+      {
+        "text": "menambah",
+        "start": 25.58,
+        "end": 26.035
+      },
+      {
+        "text": "atau",
+        "start": 26.035,
+        "end": 26.262
+      },
+      {
+        "text": "menonaktifkan",
+        "start": 26.262,
+        "end": 27.001
+      },
+      {
+        "text": "akun",
+        "start": 27.001,
+        "end": 27.228
+      },
+      {
+        "text": "kasir.",
+        "start": 27.228,
+        "end": 27.718
+      }
+    ]
+  }
+}

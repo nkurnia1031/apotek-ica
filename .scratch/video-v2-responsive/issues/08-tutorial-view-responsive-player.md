@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] Membuka `/tutorial` pada viewport desktop (`>= 1024px`) otomatis memuat video versi `desktop` (`16:9`) dengan kontainer `aspect-video`.
-- [ ] Membuka `/tutorial` pada viewport mobile (`< 1024px`) otomatis memuat video versi `mobile` (`9:16`) dengan kontainer `aspect-[9/16]` tanpa horizontal overflow di `360px`.
-- [ ] Pengguna dapat mengganti mode `Desktop (16:9)` / `Mobile (9:16)` secara manual dan video langsung berganti mulus.
-- [ ] Metadata 5 episode (judul, durasi, highlight, target route) 100% sesuai dengan seri v2 terbaru.
-- [ ] `npm run web:build` lulus 0 error tanpa console warning/error.
+- [x] Membuka `/tutorial` pada viewport desktop (`>= 1024px`) otomatis memuat video versi `desktop` (`16:9`) dengan kontainer `aspect-video`.
+- [x] Membuka `/tutorial` pada viewport mobile (`< 1024px`) otomatis memuat video versi `mobile` (`9:16`) dengan kontainer `aspect-[9/16]` tanpa horizontal overflow di `360px`.
+- [x] Pengguna dapat mengganti mode `Desktop (16:9)` / `Mobile (9:16)` secara manual dan video langsung berganti mulus.
+- [x] Metadata 5 episode (judul, durasi, highlight, target route) 100% sesuai dengan seri v2 terbaru.
+- [x] `npm run web:build` lulus 0 error tanpa console warning/error.

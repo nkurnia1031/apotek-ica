@@ -1,0 +1,91 @@
+1
+00:00:00,080 --> 00:00:01,823
+Pantau stok dan tanggal expired
+
+2
+00:00:01,823 --> 00:00:03,179
+obat kini jauh lebih rapi
+
+3
+00:00:03,179 --> 00:00:04,007
+di tab Stok.
+
+4
+00:00:04,007 --> 00:00:05,685
+Obat yang stoknya menipis atau
+
+5
+00:00:05,685 --> 00:00:08,384
+mendekati kadaluarsa langsung ditandai jelas,
+
+6
+00:00:08,384 --> 00:00:10,181
+tinggal klik filter Dekat ED.
+
+7
+00:00:10,181 --> 00:00:12,415
+Barang baru datang dari distributor?
+
+8
+00:00:12,415 --> 00:00:14,277
+Pindah ke sub-tab Barang Masuk.
+
+9
+00:00:14,277 --> 00:00:15,168
+Isi nomor nota,
+
+10
+00:00:15,168 --> 00:00:16,059
+nama supplier,
+
+11
+00:00:16,059 --> 00:00:17,583
+jumlah, tanggal expired,
+
+12
+00:00:17,583 --> 00:00:18,474
+dan harga beli,
+
+13
+00:00:18,474 --> 00:00:19,353
+lalu simpan.
+
+14
+00:00:19,353 --> 00:00:21,290
+Stok otomatis bertambah tepat pada
+
+15
+00:00:21,290 --> 00:00:23,395
+batch tanggal expired yang sesuai.
+
+16
+00:00:23,395 --> 00:00:25,113
+Ada penyesuaian harga jual?
+
+17
+00:00:25,113 --> 00:00:26,856
+Klik Edit Harga pada AMLODIPINE
+
+18
+00:00:26,856 --> 00:00:27,374
+10MG HJ,
+
+19
+00:00:27,374 --> 00:00:28,963
+lalu masukkan harga baru.
+
+20
+00:00:28,963 --> 00:00:30,770
+Buka Riwayat Harga untuk melihat
+
+21
+00:00:30,770 --> 00:00:31,984
+jejak perubahannya,
+
+22
+00:00:31,984 --> 00:00:33,921
+sementara nota lama tetap mengunci
+
+23
+00:00:33,921 --> 00:00:34,735
+harga lama.
