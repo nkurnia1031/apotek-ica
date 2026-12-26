@@ -17,3 +17,11 @@ Domain vocabulary for **Apotek Ica** (POS, Inventory, and Operational Audit).
 - **Batch ED (FEFO)**: Kelompok stok produk berdasarkan tanggal kedaluwarsa (Expired Date) yang diturunkan dari buku besar stok append-only, diprioritaskan keluar dari tanggal terdekat yang belum kedaluwarsa (First Expired, First Out).
 - **Buku Besar Stok (Stock Ledger)**: Catatan mutasi stok bersifat append-only; setiap koreksi atau pembatalan wajib membuat entri pembalik (reversal) pada batch tanggal kedaluwarsa yang sama.
 - **Nota Supplier (Penerimaan Barang)**: Dokumen pemasukan stok baru dari PBF atau supplier yang mencatat tanggal, nomor nota, nama supplier, daftar obat, kuantitas, tanggal kedaluwarsa, dan harga beli.
+
+## Video Tutorial & Audit Visual-Audio
+
+- **Segmen VO**: Satu satuan kalimat atau gagasan utama dalam narasi suara (voice-over) pada satu episode tutorial yang memiliki waktu mulai dan waktu selesai sesuai rekaman audio asli.
+- **Cue Aksi Visual**: Momen perubahan tampilan atau interaksi UI di dalam komposisi video (seperti pengetikan pencarian, klik tombol, pembukaan laci keranjang, atau perpindahan tab) yang dipicu oleh kata atau frasa tertentu pada Segmen VO.
+- **Triad Sinkronisasi (VO-Caption-Aksi)**: Keselarasan serentak antara tiga unsur pada setiap titik waktu video: suara narasi yang diucapkan, teks caption yang tampil di layar, dan Cue Aksi Visual yang sedang berjalan.
+- **Drift Sinkronisasi**: Selisih waktu antara jadwal timestamp pada metadata/animasi terhadap kemunculan suara asli pada rekaman VO.
+- **Audit Visual-Audio**: Proses verifikasi otomatis dan inspeksi frame visual pada komposisi Desktop dan Mobile untuk memastikan Triad Sinkronisasi terpenuhi tanpa drift melampaui ambang batas, tanpa overlap caption, dan tanpa cacat tata letak.

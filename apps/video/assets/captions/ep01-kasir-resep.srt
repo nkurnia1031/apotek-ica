@@ -1,99 +1,111 @@
 1
-00:00:00,080 --> 00:00:01,275
+00:00:00,000 --> 00:00:01,282
 Di Aplikasi Apotek,
 
 2
-00:00:01,275 --> 00:00:02,997
+00:00:01,282 --> 00:00:03,132
 katalog obat berfoto dan resep
 
 3
-00:00:02,997 --> 00:00:04,720
+00:00:03,132 --> 00:00:04,981
 tampil satu layar tanpa pindah
 
 4
-00:00:04,720 --> 00:00:06,285
-tab. Ketik nama obat atau
+00:00:04,981 --> 00:00:05,451
+tab.
 
 5
-00:00:06,285 --> 00:00:07,943
-resep di pencarian terpadu,
+00:00:06,008 --> 00:00:07,566
+Ketik nama obat atau resep
 
 6
-00:00:07,943 --> 00:00:10,038
-lalu klik tambah pada Amlodipine.
+00:00:07,566 --> 00:00:08,984
+di pencarian terpadu,
 
 7
-00:00:10,038 --> 00:00:12,291
-Tanggal expired langsung terpilih dari
+00:00:08,984 --> 00:00:11,222
+lalu klik tambah pada Amlodipine.
 
 8
-00:00:12,291 --> 00:00:14,146
-batch paling dekat sesuai aturan
+00:00:11,707 --> 00:00:13,795
+Tanggal expired langsung terpilih dari
 
 9
-00:00:14,146 --> 00:00:15,818
-FEFO. Mau tambah resep?
+00:00:13,795 --> 00:00:15,514
+batch paling dekat sesuai aturan
 
 10
-00:00:15,818 --> 00:00:17,091
-Cukup satu klik pada R
+00:00:15,514 --> 00:00:15,981
+FEFO.
 
 11
-00:00:17,091 --> 00:00:18,352
-Demam di bagian atas,
+00:00:16,537 --> 00:00:17,745
+Mau tambah resep?
 
 12
-00:00:18,352 --> 00:00:20,579
-langsung masuk tanpa memotong stok.
+00:00:17,745 --> 00:00:19,063
+Cukup satu klik pada R
 
 13
-00:00:20,579 --> 00:00:22,516
-Lihat shortcut keranjang di pojok
+00:00:19,063 --> 00:00:20,369
+Demam di bagian atas,
 
 14
-00:00:22,516 --> 00:00:24,305
-kanan atas yang selalu menempel
+00:00:20,369 --> 00:00:22,674
+langsung masuk tanpa memotong stok.
 
 15
-00:00:24,305 --> 00:00:25,870
-dengan angka item aktif.
+00:00:23,174 --> 00:00:24,994
+Lihat shortcut keranjang di pojok
 
 16
-00:00:25,870 --> 00:00:28,056
-Klik shortcut keranjang untuk membuka
+00:00:24,994 --> 00:00:26,676
+kanan atas yang selalu menempel
 
 17
-00:00:28,056 --> 00:00:29,037
-laci keranjang,
+00:00:26,676 --> 00:00:28,146
+dengan angka item aktif.
 
 18
-00:00:29,037 --> 00:00:29,820
-atur jumlah,
+00:00:28,736 --> 00:00:31,070
+Klik shortcut keranjang untuk membuka
 
 19
-00:00:29,820 --> 00:00:31,611
-harga, atau diskon langsung di
+00:00:31,070 --> 00:00:32,117
+laci keranjang,
 
 20
-00:00:31,611 --> 00:00:33,626
-sana. Pilih Cash atau Transfer,
+00:00:32,117 --> 00:00:32,951
+atur jumlah,
 
 21
-00:00:33,626 --> 00:00:35,548
-lalu tekan Simpan Transaksi untuk
+00:00:32,951 --> 00:00:34,863
+harga, atau diskon langsung di
 
 22
-00:00:35,548 --> 00:00:37,510
-mencatat nota secara otomatis.
+00:00:34,863 --> 00:00:35,401
+sana.
 
 23
-00:00:37,510 --> 00:00:39,485
-Terakhir, klik Export Excel untuk
+00:00:35,692 --> 00:00:37,259
+Pilih Cash atau Transfer,
 
 24
-00:00:39,485 --> 00:00:41,672
-mengunduh rekap penjualan harian yang
+00:00:37,259 --> 00:00:39,253
+lalu tekan Simpan Transaksi untuk
 
 25
-00:00:41,672 --> 00:00:42,176
+00:00:39,253 --> 00:00:41,288
+mencatat nota secara otomatis.
+
+26
+00:00:41,736 --> 00:00:43,795
+Terakhir, klik Export Excel untuk
+
+27
+00:00:43,795 --> 00:00:46,074
+mengunduh rekap penjualan harian yang
+
+28
+00:00:46,074 --> 00:00:46,600
 rapi.

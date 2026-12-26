@@ -92,7 +92,7 @@ window.initEp02 = function (mode) {
     <div class="stamp stamp-green" id="stamp-stok-balik" style="right:40px;top:36px;">STOK KEMBALI</div>
   `;
 
-  const { tl, S, svg } = MK.createEpisode({
+  const { tl, S, svg, atWord, atWordEnd } = MK.createEpisode({
     epId: "ep02-edit-hapus-audit",
     mode,
     chromeOptions: {
@@ -113,18 +113,18 @@ window.initEp02 = function (mode) {
 
   // Beat 1: Highlight Edit + Click Hapus on TRX-20261222-002
   MK.setStep(tl, "LANGKAH 1 / 3", 'KLIK <span class="hl-verm">EDIT / HAPUS</span>', "Tombol familiar, tanpa istilah teknis yang membingungkan.", S[1].start);
-  MK.showDashRing(tl, "#ring-edit", S[1].start + 0.15, 0.55);
-  MK.showDashRing(tl, "#ring-hapus", S[1].start + 0.65, 1.6);
-  MK.clickAt(tl, mode, "#btn-hapus-nota", S[1].start + 1.4);
-  tl.to("#modal-hapus", { opacity: 1, duration: 0.25 }, S[1].start + 1.6);
+  MK.showDashRing(tl, "#ring-edit", atWord(1, "Edit", -0.08), 0.7);
+  MK.showDashRing(tl, "#ring-hapus", atWord(1, "Hapus", -0.08), 1.6);
+  MK.clickAt(tl, mode, "#btn-hapus-nota", atWord(1, "Hapus", 0.05));
+  tl.to("#modal-hapus", { opacity: 1, duration: 0.25 }, atWord(1, "familiar"));
 
   // Beat 2: Type cancellation reason & confirm
   MK.setStep(tl, "LANGKAH 2 / 3", 'ISI ALASAN &amp; <span class="hl-green">SIMPAN</span>', "Alasan singkat dicatat atas nama kasir yang bertugas.", S[2].start);
-  tl.to("#reason-caret", { opacity: 1, duration: 0.1 }, S[2].start);
-  MK.typeText(tl, "#reason-text", "Salah input jumlah obat", S[2].start + 0.15, 1.6);
-  MK.showDashRing(tl, "#ring-confirm", S[2].start + 1.9, 1.1);
-  MK.clickAt(tl, mode, "#btn-confirm-hapus", S[2].start + 2.3);
-  tl.to("#modal-hapus", { opacity: 0, duration: 0.22 }, S[2].start + 2.5);
+  tl.to("#reason-caret", { opacity: 1, duration: 0.1 }, atWord(2, "Ketik"));
+  MK.typeText(tl, "#reason-text", "Salah input jumlah obat", atWord(2, "Ketik", 0.08), 1.5);
+  MK.showDashRing(tl, "#ring-confirm", atWord(2, "tekan", -0.10), 1.1);
+  MK.clickAt(tl, mode, "#btn-confirm-hapus", atWord(2, "simpan", -0.08));
+  tl.to("#modal-hapus", { opacity: 0, duration: 0.22 }, atWordEnd(2, "simpan"));
 
   // Beat 3: Struck-through BATAL + Stock returns to exact batch ED + curved arrow
   tl.call(() => {
@@ -138,16 +138,16 @@ window.initEp02 = function (mode) {
     document.getElementById("kpi-stok").textContent = "99 (ED 2027-09-30)";
     document.getElementById("kpi-nota").textContent = "4";
     document.getElementById("topbar-masuk").textContent = "Rp400.000";
-  }, null, S[3].start + 0.3);
-  MK.showToast(tl, "TRX-20261222-002 dibatalkan. Stok kembali.", S[3].start + 0.4, 2.8);
-  MK.showArrow(tl, arrStok, S[4].start + 0.2, 2.5);
-  MK.showStamp(tl, "#stamp-stok-balik", S[4].start + 0.4, 2.6);
+  }, null, atWord(3, "BATAL", -0.10));
+  MK.showToast(tl, "TRX-20261222-002 dibatalkan. Stok kembali.", atWord(3, "BATAL"), 2.8);
+  MK.showArrow(tl, arrStok, atWord(4, "kembali"), 2.5);
+  MK.showStamp(tl, "#stamp-stok-balik", atWord(4, "utuh"), 2.6);
 
   // Beat 4: Switch to Audit Log tab
   MK.setStep(tl, "LANGKAH 3 / 3", 'CEK <span class="hl-green">AUDIT LOG</span>', "Semua aksi, aktor, jam, dan alasan tercatat permanen.", S[5].start);
-  MK.clickAt(tl, mode, "#nav-audit", S[5].start + 0.4);
-  MK.switchNav(tl, "audit", "Audit Log", S[5].start + 0.55);
-  MK.hide(tl, "#scene-kasir", S[5].start + 0.6);
-  MK.show(tl, "#scene-audit", S[5].start + 0.6, "block");
-  MK.showDashRing(tl, "#ring-audit-row", S[5].start + 1.0, 4.2);
+  MK.clickAt(tl, mode, "#nav-audit", atWord(5, "buka", -0.08));
+  MK.switchNav(tl, "audit", "Audit Log", atWord(5, "Audit"));
+  MK.hide(tl, "#scene-kasir", atWord(5, "Audit"));
+  MK.show(tl, "#scene-audit", atWord(5, "Audit"), "block");
+  MK.showDashRing(tl, "#ring-audit-row", atWord(5, "melihat"), 4.2);
 };

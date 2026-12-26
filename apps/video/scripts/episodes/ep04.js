@@ -90,7 +90,7 @@ window.initEp04 = function (mode) {
 
   const overlayHtml = `<div class="stamp stamp-green" id="stamp-excel" style="right:40px;top:36px;">EXCEL SIAP</div>`;
 
-  const { tl, S, svg } = MK.createEpisode({
+  const { tl, S, svg, atWord, atWordEnd } = MK.createEpisode({
     epId: "ep04-keluar-rekap-excel",
     mode,
     chromeOptions: {
@@ -111,34 +111,34 @@ window.initEp04 = function (mode) {
 
   // Beat 1: Select familiar category & type expense
   MK.setStep(tl, "LANGKAH 1 / 3", 'INPUT <span class="hl-verm">PENGELUARAN</span>', "Kategori familiar: Investor, Sales, Bensin, Makan.", S[1].start);
-  MK.showDashRing(tl, "#ring-cat-sales", S[1].start + 1.5, 1.5);
-  MK.clickAt(tl, mode, "#cat-sales", S[1].start + 2.2);
+  MK.showDashRing(tl, "#ring-cat-sales", atWord(1, "pilih", -0.08), 1.8);
+  MK.clickAt(tl, mode, "#cat-sales", atWord(1, "Sales", -0.08));
   tl.call(() => {
     document.getElementById("cat-sales").className = "badge badge-green";
-  }, null, S[1].start + 2.35);
+  }, null, atWord(1, "Sales", 0.08));
 
-  MK.typeText(tl, "#exp-ket", "Sales Madu Enak", S[2].start + 0.15, 1.2);
-  MK.typeText(tl, "#exp-nom", "237000", S[2].start + 1.4, 0.8);
-  MK.showDashRing(tl, "#ring-simpan-exp", S[2].start + 2.2, 0.9);
-  MK.clickAt(tl, mode, "#btn-simpan-exp", S[2].start + 2.6);
-  MK.show(tl, "#exp-new-row", S[2].start + 2.75, "flex");
-  MK.showToast(tl, "Pengeluaran Sales Madu Enak tercatat", S[2].start + 2.8, 2.0);
+  MK.typeText(tl, "#exp-ket", "Sales Madu Enak", atWord(2, "keterangan"), 0.85);
+  MK.typeText(tl, "#exp-nom", "237000", atWord(2, "nominal"), 0.65);
+  MK.showDashRing(tl, "#ring-simpan-exp", atWord(2, "tekan", -0.10), 0.9);
+  MK.clickAt(tl, mode, "#btn-simpan-exp", atWord(2, "simpan", -0.08));
+  MK.show(tl, "#exp-new-row", atWordEnd(2, "simpan", -0.05), "flex");
+  MK.showToast(tl, "Pengeluaran Sales Madu Enak tercatat", atWordEnd(2, "simpan"), 2.0);
 
   // Beat 2: Switch to Laporan & 5 KPI strip
   MK.setStep(tl, "LANGKAH 2 / 3", 'REKAP <span class="hl-green">5 KPI OTOMATIS</span>', "Pilih Harian atau Bulanan, Sisa Bersih langsung jadi.", S[3].start);
-  MK.clickAt(tl, mode, "#nav-laporan", S[3].start + 0.3);
-  MK.switchNav(tl, "laporan", "Laporan & Rekap", S[3].start + 0.45);
-  MK.hide(tl, "#scene-keluar", S[3].start + 0.5);
-  MK.show(tl, "#scene-laporan", S[3].start + 0.5, "block");
-  MK.showDashRing(tl, "#ring-bulanan", S[3].start + 1.4, 1.3);
-  MK.showDashRing(tl, "#ring-kpi-lap", S[4].start + 0.3, 3.6);
+  MK.clickAt(tl, mode, "#nav-laporan", atWord(3, "pindah", -0.08));
+  MK.switchNav(tl, "laporan", "Laporan & Rekap", atWord(3, "Laporan"));
+  MK.hide(tl, "#scene-keluar", atWord(3, "Laporan"));
+  MK.show(tl, "#scene-laporan", atWord(3, "Laporan"), "block");
+  MK.showDashRing(tl, "#ring-bulanan", atWord(3, "Harian"), 1.3);
+  MK.showDashRing(tl, "#ring-kpi-lap", atWord(4, "ringkasan"), 3.6);
 
   // Beat 3: Export Excel + curved arrow + 3 Sheet Preview
   MK.setStep(tl, "LANGKAH 3 / 3", 'EXPORT <span class="hl-verm">3 SHEET EXCEL</span>', "Ringkasan Arus Kas, Detail Penjualan, Detail Pengeluaran.", S[5].start);
-  MK.showArrow(tl, arrExcel, S[5].start + 0.15, 2.2);
-  MK.showDashRing(tl, "#ring-lap-excel", S[5].start + 0.3, 1.3);
-  MK.clickAt(tl, mode, "#btn-lap-excel", S[5].start + 0.9);
-  tl.to("#excel-preview", { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, S[5].start + 1.1);
-  MK.showStamp(tl, "#stamp-excel", S[5].start + 1.3, 3.4);
-  MK.showToast(tl, "Laporan_Apotek_2026-12-22.xlsx siap!", S[6].start + 0.2, 2.6);
+  MK.showArrow(tl, arrExcel, atWord(5, "Tinggal"), 2.2);
+  MK.showDashRing(tl, "#ring-lap-excel", atWord(5, "klik", -0.08), 1.3);
+  MK.clickAt(tl, mode, "#btn-lap-excel", atWord(5, "Export Excel", -0.08));
+  tl.to("#excel-preview", { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, atWord(5, "mengunduh"));
+  MK.showStamp(tl, "#stamp-excel", atWord(5, "tiga sheet"), 3.4);
+  MK.showToast(tl, "Laporan_Apotek_2026-12-22.xlsx siap!", atWord(6, "Ringkasan"), 2.6);
 };

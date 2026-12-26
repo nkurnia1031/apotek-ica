@@ -103,7 +103,7 @@ window.initEp05 = function (mode) {
     <div class="stamp stamp-green" id="stamp-pulih" style="right:40px;top:36px;">DIPULIHKAN</div>
   `;
 
-  const { tl, S, svg } = MK.createEpisode({
+  const { tl, S, svg, atWord, atWordEnd } = MK.createEpisode({
     epId: "ep05-master-soft-delete",
     mode,
     chromeOptions: {
@@ -124,28 +124,28 @@ window.initEp05 = function (mode) {
 
   // Beat 1: + Obat
   MK.setStep(tl, "LANGKAH 1 / 4", 'TAMBAH <span class="hl-green">OBAT BARU</span>', "Daftar master obat rapi dengan kode otomatis.", S[1].start);
-  MK.showDashRing(tl, "#ring-add-obat", S[1].start + 0.4, 1.2);
-  MK.clickAt(tl, mode, "#btn-add-obat", S[1].start + 1.0);
-  MK.show(tl, "#row-new-obat", S[1].start + 1.2, "table-row");
-  MK.showToast(tl, "PARACETAMOL 500MG (A0020) ditambah", S[1].start + 1.25, 2.0);
+  MK.showDashRing(tl, "#ring-add-obat", atWord(1, "klik", -0.10), 1.2);
+  MK.clickAt(tl, mode, "#btn-add-obat", atWord(1, "tambah Obat", -0.08));
+  MK.show(tl, "#row-new-obat", atWord(1, "mendaftarkan"), "table-row");
+  MK.showToast(tl, "PARACETAMOL 500MG (A0020) ditambah", atWord(1, "barang baru"), 2.0);
 
   // Beat 2: Switch to Resep / Racikan (nama & harga saja)
   MK.setStep(tl, "LANGKAH 2 / 4", 'KELOLA <span class="hl-verm">RESEP / RACIKAN</span>', "Cukup atur nama & harga resep, praktis tanpa bahan.", S[2].start);
-  MK.showDashRing(tl, "#ring-m-resep", S[2].start + 0.3, 1.1);
-  MK.clickAt(tl, mode, "#m-tab-resep", S[2].start + 0.8);
-  MK.hide(tl, "#m-view-obat", S[2].start + 0.95);
-  MK.show(tl, "#m-view-resep", S[2].start + 0.95, "block");
+  MK.showDashRing(tl, "#ring-m-resep", atWord(2, "Pindah", -0.05), 1.1);
+  MK.clickAt(tl, mode, "#m-tab-resep", atWord(2, "Resep", -0.08));
+  MK.hide(tl, "#m-view-obat", atWord(2, "Resep", 0.08));
+  MK.show(tl, "#m-view-resep", atWord(2, "Resep", 0.08), "block");
   tl.call(() => {
     document.getElementById("m-tab-obat").classList.remove("active-ink");
     document.getElementById("m-tab-resep").classList.add("active-racik");
-  }, null, S[2].start + 0.95);
+  }, null, atWord(2, "Resep", 0.08));
 
   // Beat 3: Soft Delete (Hapus -> [TERHAPUS])
   MK.setStep(tl, "LANGKAH 3 / 4", 'HAPUS AMAN &amp; <span class="hl-green">PULIHKAN</span>', "Soft delete menjaga riwayat nota lama tetap utuh.", S[3].start);
-  MK.showDashRing(tl, "#ring-hapus-salep", S[3].start + 0.5, 1.4);
-  MK.clickAt(tl, mode, "#btn-hapus-salep", S[3].start + 1.2);
-  MK.hide(tl, "#btn-hapus-salep", S[3].start + 1.35);
-  MK.show(tl, "#btn-pulihkan-salep", S[3].start + 1.35, "inline-flex");
+  MK.showDashRing(tl, "#ring-hapus-salep", atWord(3, "Klik", -0.10), 1.4);
+  MK.clickAt(tl, mode, "#btn-hapus-salep", atWord(3, "Hapus", -0.08));
+  MK.hide(tl, "#btn-hapus-salep", atWord(3, "sistem"));
+  MK.show(tl, "#btn-pulihkan-salep", atWord(3, "sistem"), "inline-flex");
   tl.call(() => {
     const card = document.getElementById("card-salep");
     card.style.opacity = "0.55";
@@ -154,23 +154,23 @@ window.initEp05 = function (mode) {
     const b = document.getElementById("salep-badge");
     b.className = "badge badge-red";
     b.textContent = "TERHAPUS";
-  }, null, S[3].start + 1.35);
-  MK.showToast(tl, "Salep Racik dihapus (soft delete, riwayat aman)", S[3].start + 1.4, 2.2);
+  }, null, atWord(3, "sistem"));
+  MK.showToast(tl, "Salep Racik dihapus (soft delete, riwayat aman)", atWord(3, "soft delete"), 2.2);
 
   // Beat 4: Toggle Tampilkan terhapus + Pulihkan + curved arrow
-  MK.showDashRing(tl, "#ring-tampilkan", S[4].start + 0.3, 1.0);
-  MK.clickAt(tl, mode, "#toggle-deleted", S[4].start + 0.8);
+  MK.showDashRing(tl, "#ring-tampilkan", atWord(4, "centang", -0.10), 1.0);
+  MK.clickAt(tl, mode, "#toggle-deleted", atWord(4, "Tampilkan terhapus", -0.08));
   tl.call(() => {
     const chk = document.getElementById("chk-del-box");
     chk.textContent = "✓";
     chk.style.background = "var(--apotek)";
     chk.style.color = "#fff";
-  }, null, S[4].start + 0.95);
-  MK.showArrow(tl, arrPulih, S[4].start + 1.2, 1.9);
-  MK.showDashRing(tl, "#ring-pulihkan", S[4].start + 1.5, 1.1);
-  MK.clickAt(tl, mode, "#btn-pulihkan-salep", S[4].start + 2.0);
-  MK.hide(tl, "#btn-pulihkan-salep", S[4].start + 2.15);
-  MK.show(tl, "#btn-hapus-salep", S[4].start + 2.15, "inline-flex");
+  }, null, atWordEnd(4, "terhapus"));
+  MK.showArrow(tl, arrPulih, atWord(4, "lalu", -0.08), 1.9);
+  MK.showDashRing(tl, "#ring-pulihkan", atWord(4, "klik", -0.08), 1.1);
+  MK.clickAt(tl, mode, "#btn-pulihkan-salep", atWord(4, "Pulihkan", -0.08));
+  MK.hide(tl, "#btn-pulihkan-salep", atWordEnd(4, "Pulihkan", -0.05));
+  MK.show(tl, "#btn-hapus-salep", atWordEnd(4, "Pulihkan", -0.05), "inline-flex");
   tl.call(() => {
     const card = document.getElementById("card-salep");
     card.style.opacity = "1";
@@ -179,17 +179,17 @@ window.initEp05 = function (mode) {
     const b = document.getElementById("salep-badge");
     b.className = "badge badge-racik";
     b.textContent = "RESEP";
-  }, null, S[4].start + 2.15);
-  MK.showStamp(tl, "#stamp-pulih", S[4].start + 2.2, 2.0);
+  }, null, atWordEnd(4, "Pulihkan", -0.05));
+  MK.showStamp(tl, "#stamp-pulih", atWordEnd(4, "Pulihkan"), 2.0);
 
   // Beat 5: Pengguna Aktif -> Kelola -> Animate adding Dina
   MK.setStep(tl, "LANGKAH 4 / 4", 'KELOLA <span class="hl-verm">PENGGUNA AKTIF</span>', "Tambah atau nonaktifkan akun kasir dari sidebar.", S[5].start);
   const kelolaSel = isDesktop ? "#btn-kelola-aktor" : "#btn-kelola-aktor-mob";
-  MK.showDashRing(tl, "#ring-kelola-aktor", S[5].start + 0.3, 1.0);
-  MK.clickAt(tl, mode, kelolaSel, S[5].start + 0.85);
-  tl.to("#modal-aktor", { opacity: 1, duration: 0.25 }, S[5].start + 1.05);
-  MK.showDashRing(tl, "#ring-tambah-kasir", S[5].start + 1.55, 0.9);
-  MK.clickAt(tl, mode, "#btn-tambah-kasir", S[5].start + 2.0);
-  MK.show(tl, "#row-aktor-dina", S[5].start + 2.15, "flex");
-  MK.showToast(tl, "Kasir Dina berhasil ditambahkan", S[5].start + 2.2, 2.2);
+  MK.showDashRing(tl, "#ring-kelola-aktor", atWord(5, "Pengguna Aktif", -0.08), 1.0);
+  MK.clickAt(tl, mode, kelolaSel, atWord(5, "Kelola", -0.08));
+  tl.to("#modal-aktor", { opacity: 1, duration: 0.25 }, atWord(5, "untuk"));
+  MK.showDashRing(tl, "#ring-tambah-kasir", atWord(5, "menambah", -0.08), 0.9);
+  MK.clickAt(tl, mode, "#btn-tambah-kasir", atWord(5, "menambah", 0.08));
+  MK.show(tl, "#row-aktor-dina", atWord(5, "atau"), "flex");
+  MK.showToast(tl, "Kasir Dina berhasil ditambahkan", atWord(5, "akun kasir"), 2.2);
 };

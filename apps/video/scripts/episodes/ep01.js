@@ -225,7 +225,7 @@ window.initEp01 = function (mode) {
     <div class="stamp stamp-green" id="stamp-saved" style="right:40px;top:36px;">TERSIMPAN</div>
   `;
 
-  const { tl, S, svg } = MK.createEpisode({
+  const { tl, S, svg, atWord, atWordEnd } = MK.createEpisode({
     epId: "ep01-kasir-resep",
     mode,
     chromeOptions: {
@@ -247,80 +247,80 @@ window.initEp01 = function (mode) {
 
   // Beat 1 (S[1]): Unified search & add AMLODIPINE photo card
   MK.setStep(tl, "LANGKAH 1 / 4", 'KATALOG FOTO + <span class="hl-green">AUTO FEFO</span>', "Cari obat atau resep di satu pencarian, klik tambah.", S[1].start);
-  tl.to("#search-caret", { opacity: 1, duration: 0.1 }, S[1].start);
-  MK.typeText(tl, "#search-text", "AMLODIPINE", S[1].start + 0.15, 1.3);
-  tl.to("#card-gratheos, #card-telon", { opacity: 0.25, duration: 0.25 }, S[1].start + 1.1);
-  MK.showDashRing(tl, "#ring-add-amlo", S[1].start + 1.8, 1.4);
-  MK.clickAt(tl, mode, "#btn-add-amlo", S[1].start + 2.3);
+  tl.to("#search-caret", { opacity: 1, duration: 0.1 }, atWord(1, "Ketik"));
+  MK.typeText(tl, "#search-text", "AMLODIPINE", atWord(1, "Ketik", 0.08), 1.3);
+  tl.to("#card-gratheos, #card-telon", { opacity: 0.25, duration: 0.25 }, atWord(1, "pencarian"));
+  MK.showDashRing(tl, "#ring-add-amlo", atWord(1, "klik", -0.10), 1.4);
+  MK.clickAt(tl, mode, "#btn-add-amlo", atWord(1, "tambah"));
   const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
   tl.call(() => {
     const card = document.getElementById("card-amlo");
     if (card) card.classList.add("in-cart");
     setText("btn-add-amlo-label", "−  1  +");
     setText("sticky-cart-badge", "1");
-  }, null, S[1].start + 2.75);
-  MK.showToast(tl, "AMLODIPINE 10MG HJ +1 (ED 2027-09-30)", S[1].start + 2.85, 1.8);
+  }, null, atWord(1, "Amlodipine"));
+  MK.showToast(tl, "AMLODIPINE 10MG HJ +1 (ED 2027-09-30)", atWord(1, "Amlodipine", 0.05), 1.8);
 
   // Beat 2 (S[2]): Highlight FEFO badge on photo card
-  tl.to("#amlo-ed", { scale: 1.08, backgroundColor: "#E3EFE9", duration: 0.35, yoyo: true, repeat: 3, ease: "power1.inOut" }, S[2].start + 0.5);
-  tl.to("#card-gratheos, #card-telon", { opacity: 1, duration: 0.3 }, S[2].end - 0.5);
+  tl.to("#amlo-ed", { scale: 1.08, backgroundColor: "#E3EFE9", duration: 0.35, yoyo: true, repeat: 3, ease: "power1.inOut" }, atWord(2, "expired"));
+  tl.to("#card-gratheos, #card-telon", { opacity: 1, duration: 0.3 }, atWord(2, "aturan"));
   tl.call(() => {
     document.getElementById("search-text").textContent = "";
-  }, null, S[2].end - 0.3);
+  }, null, atWordEnd(2, "FEFO", -0.10));
 
   // Beat 3 (S[3]): 1-click R Demam on the same screen (no tab switch!)
   MK.setStep(tl, "LANGKAH 2 / 4", '<span class="hl-verm">RESEP 1-KLIK</span> TANPA PINDAH TAB', "Bagian Resep tampil terpisah di atas, tanpa potong stok.", S[3].start);
-  MK.showDashRing(tl, "#ring-rdemam", S[3].start + 0.8, 1.6);
-  MK.clickAt(tl, mode, "#chip-rdemam", S[3].start + 1.4);
+  MK.showDashRing(tl, "#ring-rdemam", atWord(3, "satu", -0.10), 1.6);
+  MK.clickAt(tl, mode, "#chip-rdemam", atWord(3, "R Demam", -0.08));
   tl.call(() => {
     setText("badge-rdemam-qty", "1x");
     setText("sticky-cart-badge", "2");
-  }, null, S[3].start + 1.85);
-  MK.showToast(tl, "R Demam +1 masuk keranjang", S[3].start + 1.95, 1.8);
+  }, null, atWord(3, "langsung"));
+  MK.showToast(tl, "R Demam +1 masuk keranjang", atWord(3, "masuk"), 1.8);
 
   // Beat 4 (S[4]): Spotlight sticky top-right Cart Shortcut
   MK.setStep(tl, "LANGKAH 3 / 4", 'SHORTCUT KERANJANG <span class="hl-green">STICKY</span>', "Selalu terlihat di pojok kanan atas di seluruh halaman.", S[4].start);
-  MK.showArrow(tl, arrCart, S[4].start + 0.4, 3.8);
-  MK.showDashRing(tl, "#ring-sticky-cart", S[4].start + 0.8, 2.6);
+  MK.showArrow(tl, arrCart, atWord(4, "shortcut"), 3.8);
+  MK.showDashRing(tl, "#ring-sticky-cart", atWord(4, "pojok"), 2.6);
 
   // Beat 5 (S[5]): Click sticky shortcut -> open Slide-Over Cart Drawer + full CRUD (qty +1, diskon -Rp5.000)
-  MK.clickAt(tl, mode, "#btn-sticky-cart", S[5].start + 0.3);
-  tl.to("#cart-drawer-backdrop", { opacity: 1, duration: 0.25 }, S[5].start + 0.65);
-  tl.to("#cart-drawer-panel", { x: 0, duration: 0.35, ease: "power2.out" }, S[5].start + 0.65);
+  MK.clickAt(tl, mode, "#btn-sticky-cart", atWord(5, "Klik", -0.05));
+  tl.to("#cart-drawer-backdrop", { opacity: 1, duration: 0.25 }, atWord(5, "membuka"));
+  tl.to("#cart-drawer-panel", { x: 0, duration: 0.35, ease: "power2.out" }, atWord(5, "membuka"));
 
-  MK.showDashRing(tl, "#ring-drawer-plus", S[5].start + 1.6, 1.0);
-  MK.clickAt(tl, mode, "#btn-drawer-plus", S[5].start + 1.9);
+  MK.showDashRing(tl, "#ring-drawer-plus", atWord(5, "atur", -0.08), 1.0);
+  MK.clickAt(tl, mode, "#btn-drawer-plus", atWord(5, "jumlah", -0.08));
   tl.call(() => {
     setText("drawer-amlo-qty", "2");
     setText("drawer-amlo-sub", "Rp16.000");
     setText("drawer-count-badge", "3 ITEM");
     setText("sticky-cart-badge", "3");
     setText("cart-total", "Rp65.000");
-  }, null, S[5].start + 2.3);
+  }, null, atWordEnd(5, "jumlah"));
 
-  MK.showDashRing(tl, "#ring-diskon", S[5].start + 3.2, 1.1);
-  MK.clickAt(tl, mode, "#btn-diskon", S[5].start + 3.5);
-  tl.set("#diskon-row", { display: "flex" }, S[5].start + 3.9);
+  MK.showDashRing(tl, "#ring-diskon", atWord(5, "atau", -0.08), 1.1);
+  MK.clickAt(tl, mode, "#btn-diskon", atWord(5, "diskon", -0.08));
+  tl.set("#diskon-row", { display: "flex" }, atWord(5, "langsung"));
   tl.call(() => {
     document.getElementById("cart-total").textContent = "Rp60.000";
-  }, null, S[5].start + 3.9);
+  }, null, atWord(5, "langsung"));
 
   // Beat 6 (S[6]): Save transaction from Cart Drawer
   MK.setStep(tl, "LANGKAH 4 / 4", 'SIMPAN + <span class="hl-green">EXPORT EXCEL</span>', "Nota langsung tercatat dan stok terpotong otomatis.", S[6].start);
-  MK.showDashRing(tl, "#ring-simpan", S[6].start + 0.7, 1.4);
-  MK.clickAt(tl, mode, "#btn-simpan-trx", S[6].start + 1.2);
-  tl.to("#cart-drawer-panel", { x: "100%", duration: 0.3, ease: "power2.in" }, S[6].start + 1.65);
-  tl.to("#cart-drawer-backdrop", { opacity: 0, duration: 0.25 }, S[6].start + 1.75);
+  MK.showDashRing(tl, "#ring-simpan", atWord(6, "tekan", -0.10), 1.4);
+  MK.clickAt(tl, mode, "#btn-simpan-trx", atWord(6, "Simpan Transaksi", -0.08));
+  tl.to("#cart-drawer-panel", { x: "100%", duration: 0.3, ease: "power2.in" }, atWord(6, "mencatat"));
+  tl.to("#cart-drawer-backdrop", { opacity: 0, duration: 0.25 }, atWord(6, "mencatat", 0.08));
   tl.call(() => {
     setText("sticky-cart-badge", "0");
     setText("topbar-masuk", "Rp468.000");
-  }, null, S[6].start + 1.85);
-  tl.set("#row-new-trx", { display: "table-row" }, S[6].start + 1.9);
-  MK.showStamp(tl, "#stamp-saved", S[6].start + 1.95, 1.9);
+  }, null, atWord(6, "nota"));
+  tl.set("#row-new-trx", { display: "table-row" }, atWord(6, "nota"));
+  MK.showStamp(tl, "#stamp-saved", atWord(6, "otomatis", -0.10), 1.9);
 
   // Beat 7 (S[7]): Scroll to Penjualan & Export Excel
-  MK.scrollInner(tl, isDesktop ? -160 : -240, S[7].start + 0.2, 0.55);
-  MK.showDashRing(tl, "#ring-export", S[7].start + 0.85, 1.6);
-  MK.clickAt(tl, mode, "#btn-export-xlsx", S[7].start + 1.35, isDesktop ? -160 : -240);
-  MK.showToast(tl, "Export Excel penjualan 2026-12-22 berhasil.", S[7].start + 1.8, 2.2);
+  MK.scrollInner(tl, isDesktop ? -160 : -240, atWord(7, "Terakhir"), 0.55);
+  MK.showDashRing(tl, "#ring-export", atWord(7, "klik", -0.08), 1.6);
+  MK.clickAt(tl, mode, "#btn-export-xlsx", atWord(7, "Export Excel", -0.08), isDesktop ? -160 : -240);
+  MK.showToast(tl, "Export Excel penjualan 2026-12-22 berhasil.", atWord(7, "mengunduh"), 2.2);
 };

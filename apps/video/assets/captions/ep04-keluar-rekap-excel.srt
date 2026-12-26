@@ -1,87 +1,91 @@
 1
-00:00:00,080 --> 00:00:02,028
+00:00:00,000 --> 00:00:01,696
 Catat pengeluaran harian sampai tutup
 
 2
-00:00:02,028 --> 00:00:03,622
+00:00:01,696 --> 00:00:03,084
 kas kini selesai dalam hitungan
 
 3
-00:00:03,622 --> 00:00:05,194
-detik. Di tab Pengeluaran,
+00:00:03,084 --> 00:00:03,527
+detik.
 
 4
-00:00:05,194 --> 00:00:07,072
-pilih kategori yang sudah familiar:
+00:00:03,907 --> 00:00:05,121
+Di tab Pengeluaran,
 
 5
-00:00:07,072 --> 00:00:08,643
-Investor, Belanja Uang Icha,
+00:00:05,121 --> 00:00:07,262
+pilih kategori yang sudah familiar:
 
 6
-00:00:08,643 --> 00:00:09,505
-Sales, Bensin,
+00:00:07,262 --> 00:00:09,054
+Investor, Belanja Uang Icha,
 
 7
-00:00:09,505 --> 00:00:10,250
-atau Makan.
+00:00:09,054 --> 00:00:10,038
+Sales, Bensin,
 
 8
-00:00:10,250 --> 00:00:12,481
-Ketik keterangan dan nominal pengeluaran,
+00:00:10,038 --> 00:00:10,887
+atau Makan.
 
 9
-00:00:12,481 --> 00:00:13,580
-lalu tekan simpan.
+00:00:11,350 --> 00:00:13,195
+Ketik keterangan dan nominal pengeluaran,
 
 10
-00:00:13,580 --> 00:00:15,234
-Sekarang pindah ke tab Laporan,
+00:00:13,195 --> 00:00:14,103
+lalu tekan simpan.
 
 11
-00:00:15,234 --> 00:00:16,828
-lalu pilih tampilan Harian atau
+00:00:14,578 --> 00:00:16,078
+Sekarang pindah ke tab Laporan,
 
 12
-00:00:16,828 --> 00:00:18,871
-Bulanan. Lima ringkasan kas langsung
+00:00:16,078 --> 00:00:17,524
+lalu pilih tampilan Harian atau
 
 13
-00:00:18,871 --> 00:00:19,981
-terhitung otomatis:
+00:00:17,524 --> 00:00:18,092
+Bulanan.
 
 14
-00:00:19,981 --> 00:00:20,903
-Cash, Transfer,
+00:00:18,468 --> 00:00:20,670
+Lima ringkasan kas langsung terhitung
 
 15
-00:00:20,903 --> 00:00:22,120
-Diskon, Pengeluaran,
+00:00:20,670 --> 00:00:21,712
+otomatis: Cash,
 
 16
-00:00:22,120 --> 00:00:23,100
-dan Sisa Bersih.
+00:00:21,712 --> 00:00:22,887
+Transfer, Diskon,
 
 17
-00:00:23,100 --> 00:00:24,694
-Tinggal klik Export Excel untuk
+00:00:22,887 --> 00:00:24,850
+Pengeluaran, dan Sisa Bersih.
 
 18
-00:00:24,694 --> 00:00:26,524
-mengunduh laporan siap kirim dengan
+00:00:25,333 --> 00:00:26,846
+Tinggal klik Export Excel untuk
 
 19
-00:00:26,524 --> 00:00:27,929
-tiga sheet terformat rapi:
+00:00:26,846 --> 00:00:28,582
+mengunduh laporan siap kirim dengan
 
 20
-00:00:27,929 --> 00:00:28,980
-Ringkasan Arus Kas,
+00:00:28,582 --> 00:00:29,916
+tiga sheet terformat rapi:
 
 21
-00:00:28,980 --> 00:00:29,972
-Detail Penjualan,
+00:00:30,354 --> 00:00:31,286
+Ringkasan Arus Kas,
 
 22
-00:00:29,972 --> 00:00:31,366
+00:00:31,286 --> 00:00:32,165
+Detail Penjualan,
+
+23
+00:00:32,165 --> 00:00:33,400
 dan Detail Pengeluaran.

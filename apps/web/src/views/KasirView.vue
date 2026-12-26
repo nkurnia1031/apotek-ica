@@ -1,10 +1,12 @@
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useApotekStore } from '@/stores/apotek'
 import { formatRp, formatDateTime } from '@/utils/format'
 import { getFallbackProductSvg, handleProductImgError } from '@/utils/image'
+import { getCatalogPageSize, paginateItems } from '@/utils/pagination'
 import ReverseModal from '@/components/ReverseModal.vue'
 import IconSvg from '@/components/IconSvg.vue'
+import CatalogPagination from '@/components/CatalogPagination.vue'
 
 const store = useApotekStore()
 
@@ -50,6 +52,35 @@ const noSearchMatches = computed(() =>
   Boolean(searchQuery.value) && !showResepSection.value && !showObatSection.value
 )
 
+const viewportWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1280)
+const resepPage = ref(1)
+const obatPage = ref(1)
+
+const resepPagination = computed(() =>
+  paginateItems(filteredResep.value, resepPage.value, getCatalogPageSize(viewportWidth.value, 'resep'))
+)
+
+const obatPagination = computed(() =>
+  paginateItems(filteredProducts.value, obatPage.value, getCatalogPageSize(viewportWidth.value, 'obat'))
+)
+
+watch([searchQuery, filterScope], () => {
+  resepPage.value = 1
+  obatPage.value = 1
+})
+
+watch(() => resepPagination.value.totalPages, (total) => {
+  if (resepPage.value > total) resepPage.value = total
+})
+
+watch(() => obatPagination.value.totalPages, (total) => {
+  if (obatPage.value > total) obatPage.value = total
+})
+
+function onResize() {
+  viewportWidth.value = window.innerWidth
+}
+
 function getResepCartQty(templateId) {
   return store.cart
     .filter(it => it.tipe === 'racikan' && it.racikanTemplateId === templateId)
@@ -66,8 +97,14 @@ function onKeydown(e) {
   }
 }
 
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  window.addEventListener('resize', onResize)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('resize', onResize)
+})
 
 function startEditFromTable(sale) {
   detailSale.value = null
@@ -194,7 +231,7 @@ async function handleExportSalesExcel() {
         </div>
         <div v-else class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
           <button
-            v-for="t in filteredResep"
+            v-for="t in resepPagination.items"
             :key="t.id"
             type="button"
             @click="store.addToCartRacikanPreset(t)"
@@ -215,6 +252,14 @@ async function handleExportSalesExcel() {
             <div class="font-mono text-xs font-bold text-apotek tabular-nums">{{ formatRp(t.hargaDefault) }}</div>
           </button>
         </div>
+
+        <CatalogPagination
+          :pagination="resepPagination"
+          item-label="resep"
+          aria-label="Pagination Resep / Racikan"
+          variant="racik"
+          @update:page="resepPage = $event"
+        />
       </div>
     </section>
 
@@ -251,7 +296,7 @@ async function handleExportSalesExcel() {
 
         <div v-else class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3">
           <article
-            v-for="p in filteredProducts"
+            v-for="p in obatPagination.items"
             :key="p.id"
             class="border rounded-[6px] bg-white overflow-hidden flex flex-col justify-between transition-colors"
             :class="store.getProductCartQty(p.id) > 0 ? 'border-apotek ring-1 ring-apotek/20' : 'border-line hover:border-line-strong'"
@@ -335,6 +380,14 @@ async function handleExportSalesExcel() {
             </div>
           </article>
         </div>
+
+        <CatalogPagination
+          :pagination="obatPagination"
+          item-label="obat"
+          aria-label="Pagination Katalog Obat & Produk"
+          variant="apotek"
+          @update:page="obatPage = $event"
+        />
       </div>
     </section>
 

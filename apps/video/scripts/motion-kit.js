@@ -162,6 +162,73 @@
     `;
   }
 
+  function normalizeCueToken(tok) {
+    return String(tok || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  }
+
+  function createCueResolver(epId, timing) {
+    window.__cueManifest = window.__cueManifest || {};
+    const manifest = [];
+    window.__cueManifest[epId] = manifest;
+
+    function resolve(segIdx, keyword, offsetSec, useEnd) {
+      const segs = (timing && timing.segments) || [];
+      const seg = segs[segIdx];
+      if (!seg) {
+        throw new Error(`[MotionKit] Invalid segment index ${segIdx} for ${epId}`);
+      }
+      const segWords = ((timing && timing.words) || []).filter(
+        (w) => w.start >= seg.start - 0.02 && w.end <= seg.end + 0.02
+      );
+      const targetToks = String(keyword || "")
+        .split(/\s+/)
+        .map(normalizeCueToken)
+        .filter(Boolean);
+      const normWords = segWords.map((w) => normalizeCueToken(w.text));
+      let baseTime = null;
+      for (let i = 0; i <= normWords.length - targetToks.length; i++) {
+        let ok = true;
+        for (let j = 0; j < targetToks.length; j++) {
+          if (normWords[i + j] !== targetToks[j] && !normWords[i + j].startsWith(targetToks[j])) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) {
+          baseTime = useEnd ? segWords[i + targetToks.length - 1].end : segWords[i].start;
+          break;
+        }
+      }
+      if (baseTime === null) {
+        throw new Error(`[MotionKit] Keyword "${keyword}" not found in ${epId} segment ${segIdx}`);
+      }
+      const off = Number(offsetSec || 0);
+      const maxT = Number(timing.audioDuration || timing.compositionDuration || 60);
+      const rawTime = Number((baseTime + off).toFixed(3));
+      const outOfRange = rawTime < 0 || rawTime > maxT;
+      const resolved = Math.max(0, Math.min(maxT, rawTime));
+      manifest.push({
+        epId,
+        segIdx,
+        keyword,
+        offsetSec: off,
+        useEnd: Boolean(useEnd),
+        rawTime,
+        time: resolved,
+        outOfRange,
+        segStart: seg.start,
+        segEnd: seg.end,
+      });
+      return resolved;
+    }
+
+    return {
+      atWord: (segIdx, keyword, offsetSec = 0) => resolve(segIdx, keyword, offsetSec, false),
+      atWordEnd: (segIdx, keyword, offsetSec = 0) => resolve(segIdx, keyword, offsetSec, true),
+      manifest,
+    };
+  }
+
   function createEpisode({ epId, mode, chromeOptions }) {
     const compId = `${epId}-${mode}`;
     const root = document.getElementById("root");
@@ -173,12 +240,16 @@
     mountCapCutCaptions(tl, epId, document.getElementById("capcut-box"));
     window.__timelines = window.__timelines || {};
     window.__timelines[compId] = tl;
+    const cueResolver = createCueResolver(epId, timing);
     return {
       compId,
       tl,
       timing,
       S: timing.segments,
       svg: document.getElementById("annot-layer"),
+      atWord: cueResolver.atWord,
+      atWordEnd: cueResolver.atWordEnd,
+      cueManifest: cueResolver.manifest,
     };
   }
 
@@ -382,6 +453,7 @@
   window.MotionKit = {
     buildChromeHTML,
     createEpisode,
+    createCueResolver,
     mountCapCutCaptions,
     typeText,
     clickAt,

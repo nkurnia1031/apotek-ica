@@ -127,7 +127,7 @@ window.initEp03 = function (mode) {
     <div class="stamp stamp-green" id="stamp-batch" style="right:40px;top:36px;">BATCH ED MASUK</div>
   `;
 
-  const { tl, S, svg } = MK.createEpisode({
+  const { tl, S, svg, atWord, atWordEnd } = MK.createEpisode({
     epId: "ep03-stok-fefo-harga",
     mode,
     chromeOptions: {
@@ -148,59 +148,59 @@ window.initEp03 = function (mode) {
 
   // Beat 1: Filter Dekat ED + curved arrow
   MK.setStep(tl, "LANGKAH 1 / 3", 'FILTER <span class="hl-verm">DEKAT ED</span>', "Stok tipis & tanggal expired terdekat langsung terlihat.", S[1].start);
-  MK.showDashRing(tl, "#ring-flt-ed", S[1].start + 1.2, 1.8);
-  MK.clickAt(tl, mode, "#flt-ed", S[1].start + 2.0);
+  MK.showDashRing(tl, "#ring-flt-ed", atWord(1, "klik", -0.10), 1.8);
+  MK.clickAt(tl, mode, "#flt-ed", atWord(1, "filter", -0.05));
   tl.call(() => {
     document.getElementById("flt-all").classList.remove("active-ink");
     document.getElementById("flt-ed").classList.add("active-apotek");
-  }, null, S[1].start + 2.15);
-  tl.to("#row-amlo-stok", { opacity: 0.28, duration: 0.2 }, S[1].start + 2.15);
-  MK.showArrow(tl, arrEd, S[1].start + 2.35, 2.0);
+  }, null, atWord(1, "Dekat ED"));
+  tl.to("#row-amlo-stok", { opacity: 0.28, duration: 0.2 }, atWord(1, "Dekat ED"));
+  MK.showArrow(tl, arrEd, atWord(1, "Dekat ED", 0.12), 2.0);
 
   // Beat 2: Barang Masuk (Nota Supplier)
   MK.setStep(tl, "LANGKAH 2 / 3", 'NOTA <span class="hl-green">BARANG MASUK</span>', "Input No. Nota, Supplier, Qty, Tgl Expired & Harga Beli.", S[2].start);
-  MK.showDashRing(tl, "#ring-sub-masuk", S[2].start + 0.5, 1.2);
-  MK.clickAt(tl, mode, "#sub-masuk", S[2].start + 1.1);
-  MK.hide(tl, "#view-stok", S[2].start + 1.25);
-  MK.show(tl, "#view-masuk", S[2].start + 1.25, isDesktop ? "grid" : "block");
-  tl.set("#stok-filters", { opacity: 0 }, S[2].start + 1.25);
+  MK.showDashRing(tl, "#ring-sub-masuk", atWord(2, "Pindah", -0.10), 1.2);
+  MK.clickAt(tl, mode, "#sub-masuk", atWord(2, "Barang Masuk", -0.08));
+  MK.hide(tl, "#view-stok", atWord(2, "Barang Masuk", 0.08));
+  MK.show(tl, "#view-masuk", atWord(2, "Barang Masuk", 0.08), isDesktop ? "grid" : "block");
+  tl.set("#stok-filters", { opacity: 0 }, atWord(2, "Barang Masuk", 0.08));
   tl.call(() => {
     document.getElementById("sub-stok").classList.remove("active-ink");
     document.getElementById("sub-masuk").classList.add("active-apotek");
-  }, null, S[2].start + 1.25);
+  }, null, atWord(2, "Barang Masuk", 0.08));
 
-  MK.typeText(tl, "#rcv-nota", "FAK-KF-1226", S[3].start + 0.2, 1.1);
-  MK.typeText(tl, "#rcv-sup", "PBF Kimia Farma", S[3].start + 1.4, 1.3);
-  MK.showDashRing(tl, "#ring-simpan-masuk", S[3].start + 3.0, 1.2);
-  MK.clickAt(tl, mode, "#btn-simpan-masuk", S[3].start + 3.6);
-  MK.show(tl, "#rcv-new-row", S[3].start + 3.75, "flex");
+  MK.typeText(tl, "#rcv-nota", "FAK-KF-1226", atWord(3, "nomor nota"), 1.0);
+  MK.typeText(tl, "#rcv-sup", "PBF Kimia Farma", atWord(3, "nama supplier"), 1.2);
+  MK.showDashRing(tl, "#ring-simpan-masuk", atWord(3, "lalu", -0.10), 1.2);
+  MK.clickAt(tl, mode, "#btn-simpan-masuk", atWord(3, "simpan", -0.08));
+  MK.show(tl, "#rcv-new-row", atWordEnd(3, "simpan", -0.05), "flex");
   tl.call(() => {
     document.getElementById("gratheos-stok-cell").textContent = "61";
-  }, null, S[3].start + 3.75);
-  MK.showStamp(tl, "#stamp-batch", S[4].start + 0.2, 2.2);
-  MK.showToast(tl, "Nota FAK-KF-1226 tersimpan (+20 ED 2028-09-30)", S[4].start + 0.25, 2.6);
+  }, null, atWordEnd(3, "simpan", -0.05));
+  MK.showStamp(tl, "#stamp-batch", atWord(4, "bertambah"), 2.2);
+  MK.showToast(tl, "Nota FAK-KF-1226 tersimpan (+20 ED 2028-09-30)", atWord(4, "batch"), 2.6);
 
   // Beat 3: Edit Harga AMLODIPINE 10MG HJ + Riwayat Harga drawer
   MK.setStep(tl, "LANGKAH 3 / 3", 'EDIT HARGA &amp; <span class="hl-verm">RIWAYAT</span>', "Nota lama tetap mengunci harga saat transaksi.", S[5].start);
-  MK.hide(tl, "#view-masuk", S[5].start + 0.15);
-  MK.show(tl, "#view-stok", S[5].start + 0.15, "block");
-  tl.set("#row-amlo-stok", { opacity: 1 }, S[5].start + 0.15);
+  MK.hide(tl, "#view-masuk", atWord(5, "Ada"));
+  MK.show(tl, "#view-stok", atWord(5, "Ada"), "block");
+  tl.set("#row-amlo-stok", { opacity: 1 }, atWord(5, "Ada"));
   tl.call(() => {
     document.getElementById("sub-masuk").classList.remove("active-apotek");
     document.getElementById("sub-stok").classList.add("active-ink");
-  }, null, S[5].start + 0.15);
-  MK.showDashRing(tl, "#ring-edit-harga", S[5].start + 0.5, 1.1);
-  MK.clickAt(tl, mode, "#btn-edit-harga", S[5].start + 1.0);
-  tl.to("#modal-harga", { opacity: 1, duration: 0.22 }, S[5].start + 1.15);
-  MK.typeText(tl, "#price-new-text", "9500", S[5].start + 1.5, 0.9);
-  MK.showDashRing(tl, "#ring-save-price", S[5].start + 2.6, 0.9);
-  MK.clickAt(tl, mode, "#btn-save-price", S[5].start + 3.0);
-  tl.to("#modal-harga", { opacity: 0, duration: 0.2 }, S[5].start + 3.15);
+  }, null, atWord(5, "Ada"));
+  MK.showDashRing(tl, "#ring-edit-harga", atWord(5, "Klik", -0.10), 1.1);
+  MK.clickAt(tl, mode, "#btn-edit-harga", atWord(5, "Edit Harga", -0.08));
+  tl.to("#modal-harga", { opacity: 1, duration: 0.22 }, atWord(5, "AMLODIPINE"));
+  MK.typeText(tl, "#price-new-text", "9500", atWord(5, "masukkan"), 0.7);
+  MK.showDashRing(tl, "#ring-save-price", atWord(5, "harga baru", -0.10), 0.9);
+  MK.clickAt(tl, mode, "#btn-save-price", atWord(5, "baru", -0.08));
+  tl.to("#modal-harga", { opacity: 0, duration: 0.2 }, atWordEnd(5, "baru", -0.05));
   tl.call(() => {
     document.getElementById("amlo-price-cell").textContent = "Rp9.500";
     document.getElementById("amlo-price-cell").style.color = "var(--apotek)";
-  }, null, S[5].start + 3.2);
+  }, null, atWordEnd(5, "baru"));
 
-  tl.to("#drawer-harga", { opacity: 1, duration: 0.22 }, S[6].start + 0.2);
-  tl.to("#drawer-harga-panel", { x: 0, duration: 0.38, ease: "power3.out" }, S[6].start + 0.25);
+  tl.to("#drawer-harga", { opacity: 1, duration: 0.22 }, atWord(6, "Riwayat Harga"));
+  tl.to("#drawer-harga-panel", { x: 0, duration: 0.38, ease: "power3.out" }, atWord(6, "Riwayat Harga", 0.05));
 };
