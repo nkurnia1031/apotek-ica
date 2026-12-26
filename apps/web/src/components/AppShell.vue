@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { useApotekStore } from '@/stores/apotek'
 import { formatRp, formatDateLong } from '@/utils/format'
 import IconSvg from './IconSvg.vue'
+import CartDrawer from './CartDrawer.vue'
 
 const route = useRoute()
 const store = useApotekStore()
@@ -118,9 +119,25 @@ function saveActor() {
             >
               <span class="tabular-nums">{{ formatRp(store.dailySummary.totalPemasukan) }}</span>
             </router-link>
-            <button @click="openActorModal" class="btn-ghost px-2 py-1 text-[11px]" title="Kelola Pengguna">Staf</button>
-            <button @click="showResetConfirm = true" class="btn-ghost px-2 py-1" title="Reset Demo" aria-label="Reset Demo">
-              <IconSvg name="reset" cls="w-3.5 h-3.5" />
+            <button @click="openActorModal" class="btn-ghost px-2 min-h-[44px] text-[11px]" title="Kelola Pengguna">Staf</button>
+            <button @click="showResetConfirm = true" class="btn-ghost px-2.5 min-h-[44px] min-w-[44px]" title="Reset Demo" aria-label="Reset Demo">
+              <IconSvg name="reset" cls="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              @click="store.toggleCartDrawer()"
+              class="relative inline-flex items-center gap-1.5 px-2.5 min-h-[44px] rounded-[4px] border text-xs font-semibold transition-colors whitespace-nowrap"
+              :class="store.cartCount > 0 ? 'bg-apotek text-white border-apotek hover:bg-apotek-hover' : 'bg-white text-ink border-line hover:border-ink'"
+              aria-label="Buka Keranjang Kasir"
+            >
+              <IconSvg name="cart" cls="w-4 h-4 shrink-0" />
+              <span
+                class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-[4px] tabular-nums leading-none"
+                :class="store.cartCount > 0 ? 'bg-[#B83B0B] text-white' : 'bg-paper text-muted'"
+              >{{ store.cartCount }}</span>
+              <span v-if="store.cartTotal > 0" class="font-mono text-[10px] font-bold tabular-nums border-l border-white/25 pl-1.5">
+                {{ formatRp(store.cartTotal) }}
+              </span>
             </button>
           </div>
         </div>
@@ -142,11 +159,28 @@ function saveActor() {
           </select>
           <router-link
             to="/laporan"
-            class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-apotek/30 bg-apotek-soft text-apotek text-xs font-mono font-semibold whitespace-nowrap"
+            class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] border border-apotek/30 bg-apotek-soft text-apotek text-xs font-mono font-semibold whitespace-nowrap"
           >
             <span>MASUK</span>
             <span class="tabular-nums">{{ formatRp(store.dailySummary.totalPemasukan) }}</span>
           </router-link>
+          <button
+            type="button"
+            @click="store.toggleCartDrawer()"
+            class="hidden md:inline-flex items-center gap-2 px-3 min-h-[44px] rounded-[4px] border text-xs font-semibold whitespace-nowrap transition-colors"
+            :class="store.cartCount > 0 ? 'bg-apotek text-white border-apotek hover:bg-apotek-hover' : 'bg-white text-ink border-line hover:border-ink'"
+            aria-label="Buka Keranjang Kasir"
+          >
+            <IconSvg name="cart" cls="w-4 h-4 shrink-0" />
+            <span>Keranjang</span>
+            <span
+              class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-[4px] tabular-nums leading-none"
+              :class="store.cartCount > 0 ? 'bg-[#B83B0B] text-white' : 'bg-paper text-muted'"
+            >{{ store.cartCount }}</span>
+            <span v-if="store.cartTotal > 0" class="font-mono text-[11px] font-bold tabular-nums border-l border-white/25 pl-2">
+              {{ formatRp(store.cartTotal) }}
+            </span>
+          </button>
         </div>
       </header>
 
@@ -222,5 +256,6 @@ function saveActor() {
         </div>
       </div>
     </div>
+    <CartDrawer />
   </div>
 </template>

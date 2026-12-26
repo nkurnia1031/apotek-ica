@@ -38,16 +38,16 @@ EPISODES = [
         "id": "ep01-kasir-resep",
         "src_name": "ep01_kasir_resep.wav",
         "code": "EP 01 / 05",
-        "title": "Kasir Cepat: Barang & Resep 1-Klik",
+        "title": "Kasir Terpadu: Katalog Foto & Keranjang Sticky",
         "segments": [
-            "Di Aplikasi Apotek, transaksi kasir cukup beberapa klik saja.",
-            "Ketik nama obat di kotak cari, misalnya Amlodipine, lalu tekan tambah.",
-            "Tanggal expired otomatis dipilih dari batch paling dekat sesuai aturan FEFO.",
-            "Mau jual resep? Pindah ke tab Resep, lalu cukup satu klik pada R Demam.",
-            "Langsung masuk keranjang, tanpa ketik ulang dan tanpa memotong stok obat.",
-            "Perlu resep baru? Buka Resep Lain, lalu centang simpan ke daftar resep biar besok tinggal klik.",
-            "Pilih Cash atau Transfer, tambahkan diskon bila perlu, lalu tekan Simpan Transaksi.",
-            "Terakhir, klik Export Excel untuk langsung mengunduh rekap penjualan harian yang rapi."
+            "Di Aplikasi Apotek, katalog obat berfoto dan resep tampil satu layar tanpa pindah tab.",
+            "Ketik nama obat atau resep di pencarian terpadu, lalu klik tambah pada Amlodipine.",
+            "Tanggal expired langsung terpilih dari batch paling dekat sesuai aturan FEFO.",
+            "Mau tambah resep? Cukup satu klik pada R Demam di bagian atas, langsung masuk tanpa memotong stok.",
+            "Lihat shortcut keranjang di pojok kanan atas yang selalu menempel dengan angka item aktif.",
+            "Klik shortcut keranjang untuk membuka laci keranjang, atur jumlah, harga, atau diskon langsung di sana.",
+            "Pilih Cash atau Transfer, lalu tekan Simpan Transaksi untuk mencatat nota secara otomatis.",
+            "Terakhir, klik Export Excel untuk mengunduh rekap penjualan harian yang rapi."
         ],
     },
     {

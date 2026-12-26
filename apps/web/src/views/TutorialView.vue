@@ -14,17 +14,17 @@ const episodes = [
     id: 'ep01',
     baseSlug: 'ep01-kasir-resep',
     code: 'EP 01 / 05',
-    durationSec: 38.7,
-    duration: '38.7s',
-    title: 'Kasir Cepat: Barang & Resep 1-Klik',
-    subtitle: 'Cari obat (auto-FEFO), 1-klik Resep tanpa ketik ulang, tambah diskon, simpan transaksi, dan Export Excel harian.',
+    durationSec: 47.8,
+    duration: '47.8s',
+    title: 'Kasir Terpadu: Katalog Foto & Keranjang Sticky',
+    subtitle: 'Katalog obat berfoto dan Resep tampil satu layar tanpa pindah tab, plus shortcut keranjang sticky kanan atas dengan CRUD lengkap.',
     targetRoute: '/kasir',
     targetLabel: 'Buka Kasir',
     moduleLabel: 'KasirView',
     highlights: [
-      'Ketik nama obat di kotak cari lalu klik +, batch tanggal expired terdekat dipilih otomatis (FEFO).',
-      'Pindah tab Resep / Racikan lalu 1-klik R Demam langsung masuk keranjang tanpa potong stok obat.',
-      'Tambahkan resep baru via + Resep Lain (centang simpan ke daftar), atur diskon, dan Export Excel (.xlsx).'
+      'Cari obat maupun resep sekaligus lewat satu kolom pencarian terpadu tanpa perlu pindah tab.',
+      'Pilih obat dari kartu katalog berfoto (auto-FEFO) atau 1-klik kartu Resep / Racikan di bagian atas.',
+      'Klik shortcut keranjang sticky di pojok kanan atas untuk CRUD lengkap (qty, harga resep, batch ED, diskon) lalu Simpan & Export Excel.'
     ]
   },
   {

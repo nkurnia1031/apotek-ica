@@ -1,99 +1,99 @@
 1
-00:00:00,080 --> 00:00:01,152
+00:00:00,080 --> 00:00:01,275
 Di Aplikasi Apotek,
 
 2
-00:00:01,152 --> 00:00:02,996
-transaksi kasir cukup beberapa klik
+00:00:01,275 --> 00:00:02,997
+katalog obat berfoto dan resep
 
 3
-00:00:02,996 --> 00:00:04,354
-saja. Ketik nama obat di
+00:00:02,997 --> 00:00:04,720
+tampil satu layar tanpa pindah
 
 4
-00:00:04,354 --> 00:00:04,996
-kotak cari,
+00:00:04,720 --> 00:00:06,285
+tab. Ketik nama obat atau
 
 5
-00:00:04,996 --> 00:00:06,174
-misalnya Amlodipine,
+00:00:06,285 --> 00:00:07,943
+resep di pencarian terpadu,
 
 6
-00:00:06,174 --> 00:00:07,281
-lalu tekan tambah.
+00:00:07,943 --> 00:00:10,038
+lalu klik tambah pada Amlodipine.
 
 7
-00:00:07,281 --> 00:00:09,244
-Tanggal expired otomatis dipilih dari
+00:00:10,038 --> 00:00:12,291
+Tanggal expired langsung terpilih dari
 
 8
-00:00:09,244 --> 00:00:10,909
+00:00:12,291 --> 00:00:14,146
 batch paling dekat sesuai aturan
 
 9
-00:00:10,909 --> 00:00:12,290
-FEFO. Mau jual resep?
+00:00:14,146 --> 00:00:15,818
+FEFO. Mau tambah resep?
 
 10
-00:00:12,290 --> 00:00:13,362
-Pindah ke tab Resep,
+00:00:15,818 --> 00:00:17,091
+Cukup satu klik pada R
 
 11
-00:00:13,362 --> 00:00:14,611
-lalu cukup satu klik pada
+00:00:17,091 --> 00:00:18,352
+Demam di bagian atas,
 
 12
-00:00:14,611 --> 00:00:15,255
-R Demam.
+00:00:18,352 --> 00:00:20,579
+langsung masuk tanpa memotong stok.
 
 13
-00:00:15,255 --> 00:00:16,671
-Langsung masuk keranjang,
+00:00:20,579 --> 00:00:22,516
+Lihat shortcut keranjang di pojok
 
 14
-00:00:16,671 --> 00:00:18,039
-tanpa ketik ulang dan tanpa
+00:00:22,516 --> 00:00:24,305
+kanan atas yang selalu menempel
 
 15
-00:00:18,039 --> 00:00:19,205
-memotong stok obat.
+00:00:24,305 --> 00:00:25,870
+dengan angka item aktif.
 
 16
-00:00:19,205 --> 00:00:20,252
-Perlu resep baru?
+00:00:25,870 --> 00:00:28,056
+Klik shortcut keranjang untuk membuka
 
 17
-00:00:20,252 --> 00:00:21,133
-Buka Resep Lain,
+00:00:28,056 --> 00:00:29,037
+laci keranjang,
 
 18
-00:00:21,133 --> 00:00:22,633
-lalu centang simpan ke daftar
+00:00:29,037 --> 00:00:29,820
+atur jumlah,
 
 19
-00:00:22,633 --> 00:00:24,334
-resep biar besok tinggal klik.
+00:00:29,820 --> 00:00:31,611
+harga, atau diskon langsung di
 
 20
-00:00:24,334 --> 00:00:25,691
-Pilih Cash atau Transfer,
+00:00:31,611 --> 00:00:33,626
+sana. Pilih Cash atau Transfer,
 
 21
-00:00:25,691 --> 00:00:27,225
-tambahkan diskon bila perlu,
+00:00:33,626 --> 00:00:35,548
+lalu tekan Simpan Transaksi untuk
 
 22
-00:00:27,225 --> 00:00:28,867
-lalu tekan Simpan Transaksi.
+00:00:35,548 --> 00:00:37,510
+mencatat nota secara otomatis.
 
 23
-00:00:28,867 --> 00:00:30,640
+00:00:37,510 --> 00:00:39,485
 Terakhir, klik Export Excel untuk
 
 24
-00:00:30,640 --> 00:00:32,840
-langsung mengunduh rekap penjualan harian
+00:00:39,485 --> 00:00:41,672
+mengunduh rekap penjualan harian yang
 
 25
-00:00:32,840 --> 00:00:33,531
-yang rapi.
+00:00:41,672 --> 00:00:42,176
+rapi.

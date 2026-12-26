@@ -48,5 +48,25 @@ defineProps({
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <polygon points="10 9 15 12 10 15 10 9" />
     </template>
+    <template v-else-if="name === 'cart'">
+      <circle cx="9" cy="20" r="1.5" />
+      <circle cx="18" cy="20" r="1.5" />
+      <path d="M2.5 4h2.5l2.2 11h11.3l2-8H6.2" />
+    </template>
+    <template v-else-if="name === 'resep'">
+      <path d="M6 4h12v16H6z" />
+      <path d="M9 9h4a2 2 0 0 1 0 4H9V9Z" />
+      <path d="M11 13l4 4" />
+      <path d="M15 13l-4 4" />
+    </template>
+    <template v-else-if="name === 'search'">
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-3.5-3.5" />
+    </template>
+    <template v-else-if="name === 'trash'">
+      <path d="M4 7h16" />
+      <path d="M9 7V5h6v2" />
+      <path d="M7 7l1 12h8l1-12" />
+    </template>
   </svg>
 </template>

@@ -9,7 +9,12 @@ const STORAGE_KEY = 'apotek_ica_vue3_v6'
 function normalizeState(raw) {
   const base = createSeedState()
   const actors = (raw.actors || base.actors).map(a => ({ aktif: true, ...a }))
-  const products = (raw.products || base.products).map(p => ({ aktif: true, ...p }))
+  const seedPhotoById = new Map(base.products.map(p => [p.id, p.foto || '']))
+  const products = (raw.products || base.products).map(p => ({
+    aktif: true,
+    foto: p.foto !== undefined ? p.foto : (seedPhotoById.get(p.id) || ''),
+    ...p
+  }))
   const racikanTemplates = (raw.racikanTemplates || base.racikanTemplates).map(t => ({
     id: t.id,
     nama: t.nama,
@@ -77,6 +82,267 @@ export const useApotekStore = defineStore('apotek', () => {
     toast.value = { show: true, message, kind }
     if (toastTimer) clearTimeout(toastTimer)
     toastTimer = setTimeout(() => { toast.value.show = false }, 2600)
+  }
+
+  // Global Kasir Cart state (persists across route navigation)
+  const cart = ref([])
+  const cartDrawerOpen = ref(false)
+  const showCustomResepModal = ref(false)
+  const paymentMethod = ref('cash')
+  const diskonTipe = ref('rp')
+  const diskonNilai = ref(0)
+  const showDiskon = ref(false)
+  const editSaleId = ref(null)
+
+  const cartCount = computed(() => cart.value.reduce((s, it) => s + (Number(it.qty) || 0), 0))
+  const cartSubtotal = computed(() => cart.value.reduce((s, it) => s + (Number(it.hargaSatuan) || 0) * (Number(it.qty) || 0), 0))
+  const cartDiskonNominal = computed(() => {
+    const v = Math.max(0, Number(diskonNilai.value) || 0)
+    if (diskonTipe.value === 'pct') {
+      return Math.min(cartSubtotal.value, Math.round(cartSubtotal.value * Math.min(100, v) / 100))
+    }
+    return Math.min(cartSubtotal.value, v)
+  })
+  const cartTotal = computed(() => Math.max(0, cartSubtotal.value - cartDiskonNominal.value))
+
+  const cartStockWarnings = computed(() => {
+    const need = {}
+    for (const it of cart.value) {
+      if (it.tipe === 'racikan') continue
+      for (const c of (it.komponen || [])) need[c.productId] = (need[c.productId] || 0) + c.qty * it.qty
+    }
+    const returned = {}
+    if (editSaleId.value) {
+      const origSale = sales.value.find(s => s.id === editSaleId.value && s.status === RECORD_STATUS.ACTIVE)
+      if (origSale) {
+        for (const it of origSale.items) {
+          if (it.tipe === 'racikan') continue
+          for (const c of (it.komponen || [])) returned[c.productId] = (returned[c.productId] || 0) + c.qty * it.qty
+        }
+      }
+    }
+    return Object.entries(need)
+      .filter(([pid, q]) => q > (getProductStock(pid) + (returned[pid] || 0)))
+      .map(([pid, q]) => ({
+        nama: products.value.find(x => x.id === pid)?.nama || pid,
+        butuh: q,
+        sisa: getProductStock(pid) + (returned[pid] || 0)
+      }))
+  })
+
+  const cartExpiredWarnings = computed(() => {
+    const list = []
+    for (const it of cart.value) {
+      if (it.tipe === 'racikan') continue
+      for (const c of (it.komponen || [])) {
+        if (!c.expiredDate) continue
+        const st = getExpiryStatus(c.expiredDate, activeDate.value)
+        if (st.status === 'expired') {
+          list.push(`${c.namaProduk} (ED ${c.expiredDate})`)
+        }
+      }
+    }
+    return list
+  })
+
+  function openCartDrawer() { cartDrawerOpen.value = true }
+  function closeCartDrawer() { cartDrawerOpen.value = false }
+  function toggleCartDrawer() { cartDrawerOpen.value = !cartDrawerOpen.value }
+
+  function getProductCartQty(productId) {
+    return cart.value
+      .filter(it => it.tipe === 'produk' && it.productId === productId)
+      .reduce((s, it) => s + (Number(it.qty) || 0), 0)
+  }
+
+  function addToCartProduct(p) {
+    if (!p) return
+    const defaultEd = getDefaultFefoDate(p.id)
+    const ex = cart.value.find(c => c.tipe === 'produk' && c.productId === p.id && (c.komponen[0]?.expiredDate || '') === (defaultEd || ''))
+    if (ex) {
+      ex.qty += 1
+    } else {
+      cart.value.push({
+        key: uid('C'),
+        tipe: 'produk',
+        productId: p.id,
+        nama: p.nama,
+        foto: p.foto || '',
+        sediaan: p.sediaan || 'STRIP',
+        kode: p.kode || '',
+        qty: 1,
+        hargaSatuan: p.hargaJual,
+        komponen: [{ productId: p.id, kodeProduk: p.kode, namaProduk: p.nama, qty: 1, expiredDate: defaultEd }]
+      })
+    }
+    notify(`${p.nama} +1`)
+  }
+
+  function decrementCartProduct(productId) {
+    const defaultEd = getDefaultFefoDate(productId) || ''
+    let idx = cart.value.findIndex(
+      c => c.tipe === 'produk' && c.productId === productId && (c.komponen[0]?.expiredDate || '') === defaultEd
+    )
+    if (idx === -1) {
+      for (let i = cart.value.length - 1; i >= 0; i--) {
+        if (cart.value[i].tipe === 'produk' && cart.value[i].productId === productId) {
+          idx = i
+          break
+        }
+      }
+    }
+    if (idx === -1) return
+    cart.value[idx].qty -= 1
+    if (cart.value[idx].qty <= 0) cart.value.splice(idx, 1)
+  }
+
+  function addToCartRacikanPreset(t) {
+    if (!t) return
+    const ex = cart.value.find(c => c.tipe === 'racikan' && c.racikanTemplateId === t.id && c.hargaSatuan === t.hargaDefault)
+    if (ex) {
+      ex.qty += 1
+    } else {
+      cart.value.push({
+        key: uid('R'),
+        tipe: 'racikan',
+        racikanTemplateId: t.id,
+        nama: t.nama,
+        qty: 1,
+        hargaSatuan: t.hargaDefault,
+        komponen: []
+      })
+    }
+    notify(`${t.nama} +1`)
+  }
+
+  function addToCartCustomResep({ nama, hargaSatuan, qty = 1, simpanPreset = true }) {
+    const cleanNama = (nama || '').trim()
+    const cleanPrice = Number(hargaSatuan)
+    if (!cleanNama) {
+      notify('Isi nama resep / racikan', 'error')
+      return false
+    }
+    if (!cleanPrice || cleanPrice <= 0) {
+      notify('Harga harus > 0', 'error')
+      return false
+    }
+    let templateId
+    if (simpanPreset) {
+      const existing = racikanTemplates.value.find(t => t.aktif !== false && t.nama.toLowerCase() === cleanNama.toLowerCase())
+      if (existing) {
+        templateId = existing.id
+      } else {
+        const created = addRacikanTemplate({ nama: cleanNama, hargaDefault: cleanPrice })
+        templateId = created?.id
+      }
+    }
+    cart.value.push({
+      key: uid('R'),
+      tipe: 'racikan',
+      racikanTemplateId: templateId,
+      nama: cleanNama,
+      qty: Math.max(1, Number(qty) || 1),
+      hargaSatuan: cleanPrice,
+      komponen: []
+    })
+    notify(`Resep ${cleanNama} masuk keranjang`)
+    return true
+  }
+
+  function stepCartQty(idx, delta) {
+    const item = cart.value[idx]
+    if (!item) return
+    item.qty = (Number(item.qty) || 0) + delta
+    if (item.qty <= 0) cart.value.splice(idx, 1)
+  }
+
+  function setCartQty(idx, nextQty) {
+    const item = cart.value[idx]
+    if (!item) return
+    const parsed = Math.floor(Number(nextQty))
+    if (!Number.isFinite(parsed) || parsed <= 0) {
+      cart.value.splice(idx, 1)
+    } else {
+      item.qty = parsed
+    }
+  }
+
+  function setCartItemPrice(idx, nextPrice) {
+    const item = cart.value[idx]
+    if (!item || item.tipe !== 'racikan') return
+    const parsed = Math.max(0, Math.floor(Number(nextPrice) || 0))
+    item.hargaSatuan = parsed
+  }
+
+  function setCartItemBatch(idx, expiredDate) {
+    const item = cart.value[idx]
+    if (!item || !item.komponen || !item.komponen[0]) return
+    item.komponen[0].expiredDate = expiredDate || ''
+  }
+
+  function removeCartItem(idx) {
+    if (idx < 0 || idx >= cart.value.length) return
+    cart.value.splice(idx, 1)
+  }
+
+  function clearCartDiskon() {
+    diskonNilai.value = 0
+    diskonTipe.value = 'rp'
+    showDiskon.value = false
+  }
+
+  function resetCart() {
+    cart.value = []
+    editSaleId.value = null
+    diskonTipe.value = 'rp'
+    diskonNilai.value = 0
+    showDiskon.value = false
+    paymentMethod.value = 'cash'
+  }
+
+  function startEditSale(sale) {
+    if (!sale) return
+    editSaleId.value = sale.id
+    cart.value = sale.items.map(it => {
+      const prod = it.productId ? products.value.find(x => x.id === it.productId) : null
+      return {
+        key: uid('E'),
+        tipe: it.tipe,
+        productId: it.productId,
+        racikanTemplateId: it.racikanTemplateId,
+        nama: it.nama,
+        foto: prod?.foto || '',
+        sediaan: prod?.sediaan || 'STRIP',
+        kode: prod?.kode || '',
+        qty: it.qty,
+        hargaSatuan: it.hargaSatuan,
+        komponen: it.tipe === 'racikan' ? [] : (it.komponen || []).map(c => ({ ...c, expiredDate: c.expiredDate || '' }))
+      }
+    })
+    paymentMethod.value = sale.metode === 'transfer' ? 'transfer' : 'cash'
+    diskonTipe.value = sale.diskonTipe || 'rp'
+    diskonNilai.value = sale.diskonNilai || 0
+    showDiskon.value = (sale.diskonNilai || 0) > 0
+    cartDrawerOpen.value = true
+    notify(`Mode edit ${sale.id}. Nota lama otomatis di-reverse saat simpan.`)
+  }
+
+  function commitCartSale() {
+    if (!cart.value.length) return null
+    if (cartExpiredWarnings.value.length) {
+      notify('Transaksi diblokir: ada batch produk yang sudah EXPIRED. Pilih batch ED lain dulu.', 'error')
+      return null
+    }
+    if (editSaleId.value) {
+      reverseSale(editSaleId.value, 'Diedit menjadi nota baru')
+    }
+    const saleId = createSale(cart.value, paymentMethod.value, {
+      diskonTipe: diskonTipe.value,
+      diskonNilai: diskonNilai.value
+    })
+    resetCart()
+    cartDrawerOpen.value = false
+    return saleId
   }
 
   watch(
@@ -643,7 +909,7 @@ export const useApotekStore = defineStore('apotek', () => {
     return true
   }
 
-  function addProduct({ kode, nama, sediaan, satuan, hargaJual, hargaBeli, stokAwal, stokMin, expiredDate = '' }) {
+  function addProduct({ kode, nama, sediaan, satuan, hargaJual, hargaBeli, stokAwal, stokMin, expiredDate = '', foto = '' }) {
     const cleanKode = kode.trim().toUpperCase()
     const cleanNama = nama.trim().toUpperCase()
     if (products.value.some(x => x.kode.toUpperCase() === cleanKode)) {
@@ -662,6 +928,7 @@ export const useApotekStore = defineStore('apotek', () => {
       hargaBeli: hargaBeli ? Number(hargaBeli) : undefined,
       stokMin: Number(stokMin) >= 0 ? Number(stokMin) : 10,
       aktif: true,
+      foto: (foto || '').trim(),
       updatedAt: ts,
       updatedBy: currentActorId.value
     })
@@ -685,7 +952,7 @@ export const useApotekStore = defineStore('apotek', () => {
     return true
   }
 
-  function updateProduct(productId, { kode, nama, sediaan, satuan, hargaJual, stokMin, catatanHarga }) {
+  function updateProduct(productId, { kode, nama, sediaan, satuan, hargaJual, stokMin, catatanHarga, foto }) {
     const p = products.value.find(x => x.id === productId)
     if (!p) return false
     const cleanKode = kode.trim().toUpperCase()
@@ -715,6 +982,7 @@ export const useApotekStore = defineStore('apotek', () => {
     p.sediaan = sediaan
     p.satuan = satuan
     p.stokMin = Math.max(0, Number(stokMin) || 0)
+    if (foto !== undefined) p.foto = (foto || '').trim()
     p.updatedAt = ts
     p.updatedBy = currentActorId.value
     notify(`Obat ${p.kode} diperbarui.`)
@@ -727,7 +995,7 @@ export const useApotekStore = defineStore('apotek', () => {
     p.aktif = false
     p.updatedAt = new Date().toISOString()
     p.updatedBy = currentActorId.value
-    notify(`${p.nama} dihapus (soft delete — riwayat nota tetap aman).`)
+    notify(`${p.nama} dihapus (soft delete, riwayat nota tetap aman).`)
   }
 
   function restoreProduct(productId) {
@@ -854,6 +1122,8 @@ export const useApotekStore = defineStore('apotek', () => {
     expenses.value = fresh.expenses
     priceHistory.value = fresh.priceHistory
     activeDate.value = '2026-12-22'
+    resetCart()
+    cartDrawerOpen.value = false
     notify('Data demo direset.')
   }
 
@@ -862,6 +1132,13 @@ export const useApotekStore = defineStore('apotek', () => {
     products, activeProducts, racikanTemplates, activeRacikanTemplates,
     stockLedger, stockReceipts, sortedReceipts, sales, expenses, priceHistory,
     activeDate, activeMonth, blockOnLowStock, toast, notify,
+    cart, cartDrawerOpen, showCustomResepModal, paymentMethod, diskonTipe, diskonNilai, showDiskon, editSaleId,
+    cartCount, cartSubtotal, cartDiskonNominal, cartTotal, cartStockWarnings, cartExpiredWarnings,
+    openCartDrawer, closeCartDrawer, toggleCartDrawer,
+    getProductCartQty, addToCartProduct, decrementCartProduct,
+    addToCartRacikanPreset, addToCartCustomResep,
+    stepCartQty, setCartQty, setCartItemPrice, setCartItemBatch, removeCartItem,
+    clearCartDiskon, resetCart, startEditSale, commitCartSale,
     getProductStock, getProductBatches, getDefaultFefoDate, getNearestExpiry,
     getProductLedger, getProductPriceHistory, isEntryReversed,
     stockRows, lowStockCount, nearExpiryCount,

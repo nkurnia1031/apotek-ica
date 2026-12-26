@@ -2,170 +2,223 @@ window.initEp01 = function (mode) {
   const isDesktop = mode === "desktop";
   const MK = window.MotionKit;
 
-  const catalogHtml = `
-    <div class="panel" style="padding:14px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
-        <div class="seg-tabs">
-          <div class="seg-tab active-ink" id="tab-barang">Barang</div>
-          <div class="seg-tab" id="tab-resep">Resep / Racikan<span class="dash-ring" id="ring-tab-resep"></span></div>
-        </div>
-        <div class="field-box" id="search-box" style="max-width:260px;min-height:36px;padding:6px 10px;font-size:14px;">
+  const pillSvg = (code, color = "#14533C") => `
+    <svg width="64" height="52" viewBox="0 0 64 52" fill="none">
+      <rect x="6" y="6" width="52" height="40" rx="6" fill="#FFFFFF" stroke="${color}" stroke-width="2"/>
+      <circle cx="22" cy="20" r="5" fill="#E3EFE9" stroke="${color}" stroke-width="1.8"/>
+      <circle cx="42" cy="20" r="5" fill="#E3EFE9" stroke="${color}" stroke-width="1.8"/>
+      <circle cx="22" cy="34" r="5" fill="#E3EFE9" stroke="${color}" stroke-width="1.8"/>
+      <circle cx="42" cy="34" r="5" fill="#E3EFE9" stroke="${color}" stroke-width="1.8"/>
+    </svg>
+  `;
+
+  const bottleSvg = () => `
+    <svg width="64" height="52" viewBox="0 0 64 52" fill="none">
+      <rect x="25" y="4" width="14" height="7" rx="2" fill="#14533C"/>
+      <path d="M22 13h20l3 7v24a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4V20l3-7Z" fill="#FFFFFF" stroke="#14533C" stroke-width="2"/>
+      <rect x="24" y="25" width="16" height="12" rx="2" fill="#E3EFE9"/>
+      <path d="M32 28v6M29 31h6" stroke="#14533C" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  `;
+
+  const unifiedCatalogHtml = `
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <!-- Unified Search + Quick Filter Bar -->
+      <div class="panel" style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div class="field-box" id="search-box" style="flex:1;min-height:36px;padding:6px 10px;font-size:14px;">
           <span><span id="search-text" class="mono" style="color:var(--ink);"></span><span class="type-caret" id="search-caret"></span></span>
-          <span class="mono" style="font-size:11px;color:var(--muted);">CARI</span>
+          <span class="mono" style="font-size:11px;color:var(--muted);">CARI OBAT / RESEP</span>
+        </div>
+        <div class="seg-tabs">
+          <div class="seg-tab active-ink">Semua</div>
+          <div class="seg-tab">Resep</div>
+          <div class="seg-tab">Obat</div>
         </div>
       </div>
 
-      <div id="view-barang">
-        <div class="row-ledger" id="row-amlo">
-          <div>
-            <div style="font-size:15px;font-weight:700;"><span class="mono" style="color:var(--muted);margin-right:6px;">A0002</span>AMLODIPINE 10MG HJ</div>
-            <div class="mono" style="font-size:12px;color:var(--muted);">STRIP/BOX · <span style="color:var(--apotek);font-weight:700;">STOK 98</span> · <span id="amlo-ed" style="color:var(--ink);font-weight:600;">ED 2027-09-30 (FEFO)</span></div>
+      <!-- Section 1: Resep / Racikan (Top, Visually Separate) -->
+      <div class="panel" id="section-resep" style="padding:12px;border-color:rgba(217,72,15,0.35);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="badge badge-racik">RESEP / RACIKAN</span>
+            <span class="mono" style="font-size:11px;color:var(--muted);">1 klik masuk keranjang · tanpa potong stok</span>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="mono" style="font-size:14px;font-weight:700;">Rp8.000</span>
-            <span class="btn btn-primary" id="btn-add-amlo" style="padding:6px 14px;">+<span class="dash-ring" id="ring-add-amlo"></span></span>
-          </div>
+          <span class="mono" style="font-size:11px;font-weight:700;color:var(--verm);">+ Resep Custom</span>
         </div>
-        <div class="row-ledger" id="row-gratheos">
-          <div>
-            <div style="font-size:15px;font-weight:700;"><span class="mono" style="color:var(--muted);margin-right:6px;">A0009</span>GRATHEOS</div>
-            <div class="mono" style="font-size:12px;color:var(--muted);">STRIP/BOX · <span style="color:var(--apotek);font-weight:700;">STOK 41</span> · <span style="color:var(--amber);font-weight:700;">ED 2027-02-15</span></div>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="mono" style="font-size:14px;font-weight:700;">Rp15.000</span>
-            <span class="btn btn-primary" style="padding:6px 14px;">+</span>
-          </div>
-        </div>
-      </div>
-
-      <div id="view-resep" style="display:none;" data-show-display="block">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span class="section-label" style="margin:0;">Pilih Resep (1 Klik Masuk Keranjang)</span>
-          <span class="btn btn-ghost" id="btn-resep-lain" style="padding:5px 10px;font-size:12px;">+ Resep Lain<span class="dash-ring" id="ring-resep-lain"></span></span>
-        </div>
-        <div class="chip-grid">
-          <div class="item-btn" id="chip-rdemam">
-            <div style="font-size:16px;font-weight:700;">R Demam</div>
-            <div class="mono" style="font-size:13px;color:var(--apotek);font-weight:700;margin-top:2px;">Rp49.000</div>
-            <div class="mono" style="font-size:11px;color:var(--muted);margin-top:2px;">1 klik · tanpa potong stok</div>
+        <div class="chip-grid" style="grid-template-columns:${isDesktop ? "repeat(4,1fr)" : "repeat(2,1fr)"};gap:8px;">
+          <div class="item-btn" id="chip-rdemam" style="padding:10px;border-color:rgba(217,72,15,0.35);background:#FFF8F5;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:15px;font-weight:700;">R Demam</span>
+              <span class="badge badge-racik" id="badge-rdemam-qty" style="font-size:11px;">+</span>
+            </div>
+            <div class="mono" style="font-size:13px;color:var(--apotek);font-weight:700;margin-top:4px;">Rp49.000</div>
             <span class="dash-ring" id="ring-rdemam"></span>
           </div>
-          <div class="item-btn">
-            <div style="font-size:16px;font-weight:700;">R Pegal</div>
-            <div class="mono" style="font-size:13px;color:var(--apotek);font-weight:700;margin-top:2px;">Rp55.000</div>
-            <div class="mono" style="font-size:11px;color:var(--muted);margin-top:2px;">1 klik · tanpa potong stok</div>
+          <div class="item-btn" style="padding:10px;">
+            <div style="font-size:15px;font-weight:700;">R Pegal</div>
+            <div class="mono" style="font-size:13px;color:var(--apotek);font-weight:700;margin-top:4px;">Rp55.000</div>
           </div>
-          <div class="item-btn">
-            <div style="font-size:16px;font-weight:700;">R. Gatal</div>
-            <div class="mono" style="font-size:13px;color:var(--apotek);font-weight:700;margin-top:2px;">Rp50.000</div>
-            <div class="mono" style="font-size:11px;color:var(--muted);margin-top:2px;">1 klik · tanpa potong stok</div>
+          <div class="item-btn" style="padding:10px;">
+            <div style="font-size:15px;font-weight:700;">R. Gatal</div>
+            <div class="mono" style="font-size:13px;color:var(--apotek);font-weight:700;margin-top:4px;">Rp50.000</div>
           </div>
-          <div class="item-btn">
-            <div style="font-size:16px;font-weight:700;">Salep Racik</div>
-            <div class="mono" style="font-size:13px;color:var(--apotek);font-weight:700;margin-top:2px;">Rp20.000</div>
-            <div class="mono" style="font-size:11px;color:var(--muted);margin-top:2px;">1 klik · tanpa potong stok</div>
+          <div class="item-btn" style="padding:10px;">
+            <div style="font-size:15px;font-weight:700;">Salep Racik</div>
+            <div class="mono" style="font-size:13px;color:var(--apotek);font-weight:700;margin-top:4px;">Rp20.000</div>
           </div>
         </div>
+      </div>
+
+      <!-- Section 2: Katalog Obat & Produk (Photo Card Grid) -->
+      <div class="panel" id="section-obat" style="padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="badge badge-green">KATALOG OBAT &amp; PRODUK</span>
+            <span class="mono" style="font-size:11px;color:var(--muted);">Auto-FEFO batch ED terdekat</span>
+          </div>
+          <span class="mono" style="font-size:11px;color:var(--muted);">19 SKU</span>
+        </div>
+
+        <div class="photo-card-grid">
+          <div class="photo-card" id="card-amlo">
+            <div class="photo-thumb">
+              ${pillSvg("A0002")}
+              <span class="badge badge-muted" style="position:absolute;top:6px;left:6px;font-size:10px;">A0002</span>
+              <span class="badge badge-green" style="position:absolute;top:6px;right:6px;font-size:10px;">Stok 98</span>
+            </div>
+            <div style="padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+              <div style="font-size:13px;font-weight:700;">AMLODIPINE 10MG HJ</div>
+              <div class="mono" id="amlo-ed" style="font-size:11px;color:var(--apotek);font-weight:600;">ED 2027-09-30 (FEFO)</div>
+              <div class="mono" style="font-size:14px;font-weight:700;">Rp8.000</div>
+              <div class="btn btn-primary" id="btn-add-amlo" style="width:100%;padding:6px;font-size:12px;position:relative;">
+                <span id="btn-add-amlo-label">+ Keranjang</span>
+                <span class="dash-ring" id="ring-add-amlo"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-card" id="card-gratheos">
+            <div class="photo-thumb">
+              ${pillSvg("A0009", "#B45309")}
+              <span class="badge badge-muted" style="position:absolute;top:6px;left:6px;font-size:10px;">A0009</span>
+              <span class="badge badge-warn" style="position:absolute;top:6px;right:6px;font-size:10px;">Stok 41</span>
+            </div>
+            <div style="padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+              <div style="font-size:13px;font-weight:700;">GRATHEOS</div>
+              <div class="mono" style="font-size:11px;color:var(--amber);font-weight:600;">ED 2027-02-15</div>
+              <div class="mono" style="font-size:14px;font-weight:700;">Rp15.000</div>
+              <div class="btn btn-primary" style="width:100%;padding:6px;font-size:12px;">+ Keranjang</div>
+            </div>
+          </div>
+
+          <div class="photo-card" id="card-telon" style="${isDesktop ? "" : "display:none;"}">
+            <div class="photo-thumb">
+              ${bottleSvg()}
+              <span class="badge badge-muted" style="position:absolute;top:6px;left:6px;font-size:10px;">A0014</span>
+              <span class="badge badge-green" style="position:absolute;top:6px;right:6px;font-size:10px;">Stok 14</span>
+            </div>
+            <div style="padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+              <div style="font-size:13px;font-weight:700;">TELON MY BABY</div>
+              <div class="mono" style="font-size:11px;color:var(--muted);">ED 2027-11-15</div>
+              <div class="mono" style="font-size:14px;font-weight:700;">Rp24.000</div>
+              <div class="btn btn-primary" style="width:100%;padding:6px;font-size:12px;">+ Keranjang</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Penjualan Hari Ini -->
+      <div class="panel" id="panel-penjualan" style="padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="section-label" style="margin:0;">Penjualan Hari Ini (22 Des 2026)</span>
+          <span class="btn btn-primary" id="btn-export-xlsx" style="padding:6px 12px;font-size:12px;position:relative;">Export Excel (.xlsx)<span class="dash-ring" id="ring-export"></span></span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>ID Nota</th><th>Item</th><th>Bayar</th><th style="text-align:right;">Total</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr id="row-new-trx" style="display:none;background:var(--apotek-soft);" data-show-display="table-row">
+              <td class="mono" style="font-weight:700;">TRX-20261222-006</td>
+              <td>AMLODIPINE 10MG HJ (2), R Demam</td>
+              <td><span class="badge badge-green">CASH</span></td>
+              <td class="mono" style="text-align:right;font-weight:700;">Rp60.000</td>
+              <td><span class="badge badge-green">AKTIF</span></td>
+            </tr>
+            <tr>
+              <td class="mono">TRX-20261222-005</td>
+              <td>R Demam (5)</td>
+              <td><span class="badge badge-green">CASH</span></td>
+              <td class="mono" style="text-align:right;font-weight:700;">Rp245.000</td>
+              <td><span class="badge badge-green">AKTIF</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   `;
-
-  const cartHtml = `
-    <div class="panel" style="padding:14px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span class="section-label" style="margin:0;">Keranjang Transaksi</span>
-        <span class="badge badge-green" id="cart-count">0 ITEM</span>
-      </div>
-      <div id="cart-empty" style="padding:16px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:4px;">Pilih barang atau klik resep...</div>
-      <div id="cart-items" style="display:none;" data-show-display="block">
-        <div class="row-ledger" id="cart-item-amlo" style="display:none;" data-show-display="flex">
-          <div>
-            <div style="font-size:14px;font-weight:700;"><span class="badge badge-muted" style="margin-right:6px;">SKU</span>AMLODIPINE 10MG HJ ×1</div>
-            <div class="mono" style="font-size:12px;color:var(--apotek);margin-top:2px;">Auto-FEFO: ED 2027-09-30</div>
-          </div>
-          <span class="mono" style="font-size:14px;font-weight:700;">Rp8.000</span>
-        </div>
-        <div class="row-ledger" id="cart-item-resep" style="display:none;" data-show-display="flex">
-          <div>
-            <div style="font-size:14px;font-weight:700;"><span class="badge badge-racik" style="margin-right:6px;">RESEP</span>R Demam ×1</div>
-            <div class="mono" style="font-size:12px;color:var(--muted);margin-top:2px;">1-klik · tidak potong stok obat</div>
-          </div>
-          <span class="mono" style="font-size:14px;font-weight:700;">Rp49.000</span>
-        </div>
-      </div>
-
-      <div style="margin-top:12px;padding-top:12px;border-top:1.5px solid var(--line);display:flex;flex-direction:column;gap:10px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div class="seg-tabs" style="width:100%;">
-            <div class="seg-tab active-apotek" id="pay-cash" style="flex:1;text-align:center;">Cash</div>
-            <div class="seg-tab" id="pay-tf" style="flex:1;text-align:center;">Transfer</div>
-          </div>
-          <span class="btn btn-ghost" id="btn-diskon" style="font-size:13px;">+ Tambah Diskon<span class="dash-ring" id="ring-diskon"></span></span>
-        </div>
-        <div id="diskon-row" style="display:none;justify-content:space-between;font-size:13px;color:var(--danger);" class="mono" data-show-display="flex">
-          <span>Diskon Transaksi</span><span>-Rp5.000</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="section-label" style="margin:0;">Total Bayar</span>
-          <span class="mono" id="cart-total" style="font-size:22px;font-weight:700;">Rp0</span>
-        </div>
-        <div class="btn btn-primary" id="btn-simpan-trx" style="width:100%;padding:12px;font-size:15px;">Simpan Transaksi<span class="dash-ring dash-ring-green" id="ring-simpan"></span></div>
-      </div>
-    </div>
-  `;
-
-  const salesTableHtml = `
-    <div class="panel" id="panel-penjualan" style="padding:14px;margin-top:14px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span class="section-label" style="margin:0;">Penjualan Hari Ini (22 Des 2026)</span>
-        <span class="btn btn-primary" id="btn-export-xlsx" style="padding:6px 12px;font-size:12px;">Export Excel (.xlsx)<span class="dash-ring" id="ring-export"></span></span>
-      </div>
-      <table class="data-table">
-        <thead>
-          <tr><th>ID Nota</th><th>Item</th><th>Bayar</th><th style="text-align:right;">Total</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr id="row-new-trx" style="display:none;background:var(--apotek-soft);" data-show-display="table-row">
-            <td class="mono" style="font-weight:700;">TRX-20261222-006</td>
-            <td>AMLODIPINE 10MG HJ, R Demam</td>
-            <td><span class="badge badge-green">CASH</span></td>
-            <td class="mono" style="text-align:right;font-weight:700;">Rp52.000</td>
-            <td><span class="badge badge-green">AKTIF</span></td>
-          </tr>
-          <tr>
-            <td class="mono">TRX-20261222-005</td>
-            <td>R Demam (5)</td>
-            <td><span class="badge badge-green">CASH</span></td>
-            <td class="mono" style="text-align:right;font-weight:700;">Rp245.000</td>
-            <td><span class="badge badge-green">AKTIF</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  `;
-
-  const bodyHtml = isDesktop
-    ? `<div class="grid-2col"><div>${catalogHtml}${salesTableHtml}</div><div>${cartHtml}</div></div>`
-    : `<div style="display:flex;flex-direction:column;gap:14px;">${catalogHtml}${cartHtml}${salesTableHtml}</div>`;
 
   const overlayHtml = `
-    <div class="frame-modal-backdrop" id="modal-resep">
-      <div class="frame-modal">
-        <div style="font-size:17px;font-weight:700;margin-bottom:10px;">+ Resep Lain (Custom)</div>
-        <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:10px;">
-          <div>
-            <div class="section-label">Nama Resep</div>
-            <div class="field-box"><span id="resep-custom-name">R Batuk Anak</span></div>
+    <!-- Slide-Over Cart Drawer (Full CRUD) -->
+    <div class="cart-drawer-backdrop" id="cart-drawer-backdrop">
+      <div class="cart-drawer-panel" id="cart-drawer-panel">
+        <div style="padding:12px 14px;border-bottom:1.5px solid var(--line);background:var(--paper);display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:15px;font-weight:700;">Keranjang Kasir</span>
+            <span class="badge badge-green" id="drawer-count-badge">2 ITEM</span>
           </div>
-          <div>
-            <div class="section-label">Harga (Rp)</div>
-            <div class="field-box mono">40.000</div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="badge badge-racik">+ Resep</span>
+            <span class="mono" style="font-size:11px;color:var(--danger);font-weight:700;">Kosongkan</span>
           </div>
         </div>
-        <div id="check-save-resep" style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--apotek-soft);border:1.5px solid var(--apotek);border-radius:4px;font-size:14px;font-weight:600;color:var(--apotek);position:relative;">
-          <span class="mono" id="check-box-icon" style="width:20px;height:20px;border:2px solid var(--apotek);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;background:var(--apotek);color:#fff;font-size:12px;">✓</span>
-          <span>Simpan ke daftar resep (biar besok tinggal 1 klik)</span>
-          <span class="dash-ring" id="ring-check-resep"></span>
+
+        <div style="flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden;">
+          <div class="panel" style="padding:10px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:13px;font-weight:700;">AMLODIPINE 10MG HJ</div>
+                <div class="mono" style="font-size:11px;color:var(--apotek);">Batch FEFO: ED 2027-09-30</div>
+              </div>
+              <span class="mono" id="drawer-amlo-sub" style="font-size:13px;font-weight:700;">Rp8.000</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:inline-flex;border:1.5px solid var(--line);border-radius:4px;overflow:hidden;">
+                <span class="mono" style="padding:2px 9px;font-weight:700;">-</span>
+                <span class="mono" id="drawer-amlo-qty" style="padding:2px 10px;font-weight:700;border-left:1px solid var(--line);border-right:1px solid var(--line);">1</span>
+                <span class="mono" id="btn-drawer-plus" style="padding:2px 9px;font-weight:700;background:var(--apotek-soft);color:var(--apotek);position:relative;">+<span class="dash-ring" id="ring-drawer-plus"></span></span>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--muted);">Rp8.000 / unit</span>
+            </div>
+          </div>
+
+          <div class="panel" style="padding:10px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:13px;font-weight:700;"><span class="badge badge-racik" style="margin-right:6px;">RESEP</span>R Demam</div>
+                <div class="mono" style="font-size:11px;color:var(--muted);">Harga satuan bisa diubah langsung</div>
+              </div>
+              <span class="mono" style="font-size:13px;font-weight:700;">Rp49.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:12px 14px;border-top:1.5px solid var(--line);background:var(--paper);display:flex;flex-direction:column;gap:8px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="seg-tabs" style="width:100%;">
+              <div class="seg-tab active-apotek" id="pay-cash" style="flex:1;text-align:center;">Cash</div>
+              <div class="seg-tab" id="pay-tf" style="flex:1;text-align:center;">Transfer</div>
+            </div>
+            <span class="btn btn-ghost" id="btn-diskon" style="font-size:12px;position:relative;">+ Tambah Diskon<span class="dash-ring" id="ring-diskon"></span></span>
+          </div>
+          <div id="diskon-row" style="display:none;justify-content:space-between;font-size:12px;color:var(--danger);" class="mono" data-show-display="flex">
+            <span>Diskon Transaksi</span><span>-Rp5.000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="section-label" style="margin:0;">Total Bayar</span>
+            <span class="mono" id="cart-total" style="font-size:20px;font-weight:700;">Rp57.000</span>
+          </div>
+          <div class="btn btn-primary" id="btn-simpan-trx" style="width:100%;padding:10px;font-size:14px;position:relative;">Simpan Transaksi<span class="dash-ring dash-ring-green" id="ring-simpan"></span></div>
         </div>
       </div>
     </div>
@@ -180,89 +233,94 @@ window.initEp01 = function (mode) {
       activeNav: "kasir",
       epCode: "EP 01 / 05",
       epTag: isDesktop ? "DESKTOP 16:9" : "MOBILE 9:16",
-      headlineHtml: 'KASIR CEPAT: <span class="hl-verm">RESEP 1-KLIK</span>',
-      subtext: "Auto-FEFO expired date, diskon, dan Export Excel harian.",
-      bodyHtml,
+      showCartShortcut: true,
+      headlineHtml: 'KATALOG BERFOTO + <span class="hl-verm">KERANJANG STICKY</span>',
+      subtext: "Obat dan Resep satu layar tanpa pindah tab, CRUD lengkap di Cart Drawer.",
+      bodyHtml: unifiedCatalogHtml,
       overlayHtml,
     },
   });
 
-  const arrAmlo = isDesktop
-    ? MK.addCurvedArrow(svg, "arr-amlo", 620, 210, 730, 190, 860, 278)
-    : MK.addCurvedArrow(svg, "arr-amlo", 660, 440, 790, 440, 880, 505);
+  const arrCart = isDesktop
+    ? MK.addCurvedArrow(svg, "arr-cart", 1420, 340, 1580, 260, 1740, 240)
+    : MK.addCurvedArrow(svg, "arr-cart", 680, 560, 820, 440, 910, 340);
 
-  // Beat 1: Search & Add AMLODIPINE (Auto-FEFO)
-  MK.setStep(tl, "LANGKAH 1 / 4", 'CARI OBAT + <span class="hl-green">AUTO FEFO</span>', "Ketik nama obat, batch ED terdekat terpilih otomatis.", S[1].start);
+  // Beat 1 (S[1]): Unified search & add AMLODIPINE photo card
+  MK.setStep(tl, "LANGKAH 1 / 4", 'KATALOG FOTO + <span class="hl-green">AUTO FEFO</span>', "Cari obat atau resep di satu pencarian, klik tambah.", S[1].start);
   tl.to("#search-caret", { opacity: 1, duration: 0.1 }, S[1].start);
   MK.typeText(tl, "#search-text", "AMLODIPINE", S[1].start + 0.15, 1.3);
-  tl.to("#row-gratheos", { opacity: 0.25, duration: 0.25 }, S[1].start + 1.1);
-  MK.showDashRing(tl, "#ring-add-amlo", S[1].start + 1.6, 1.4);
-  MK.clickAt(tl, mode, "#btn-add-amlo", S[1].start + 2.1);
-  MK.hide(tl, "#cart-empty", S[1].start + 2.25);
-  MK.show(tl, "#cart-items", S[1].start + 2.25, "block");
-  MK.show(tl, "#cart-item-amlo", S[1].start + 2.25, "flex");
+  tl.to("#card-gratheos, #card-telon", { opacity: 0.25, duration: 0.25 }, S[1].start + 1.1);
+  MK.showDashRing(tl, "#ring-add-amlo", S[1].start + 1.8, 1.4);
+  MK.clickAt(tl, mode, "#btn-add-amlo", S[1].start + 2.3);
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
   tl.call(() => {
-    document.getElementById("cart-count").textContent = "1 ITEM";
-    document.getElementById("cart-total").textContent = "Rp8.000";
-  }, null, S[1].start + 2.25);
-  MK.showToast(tl, "A0002 +1 (ED 2027-09-30)", S[1].start + 2.3, 2.2);
+    const card = document.getElementById("card-amlo");
+    if (card) card.classList.add("in-cart");
+    setText("btn-add-amlo-label", "−  1  +");
+    setText("sticky-cart-badge", "1");
+  }, null, S[1].start + 2.75);
+  MK.showToast(tl, "AMLODIPINE 10MG HJ +1 (ED 2027-09-30)", S[1].start + 2.85, 1.8);
 
-  // Beat 2: Highlight FEFO batch with curved arrow & subtle zoom
-  MK.showArrow(tl, arrAmlo, S[2].start + 0.2, 2.6);
-  MK.zoomInner(tl, 1.03, "50% 25%", S[2].start + 0.2, 0.5);
-  MK.zoomInner(tl, 1.0, "50% 25%", S[2].end - 0.5, 0.45);
-
-  // Beat 3: Switch to Resep tab & 1-click R Demam
-  MK.setStep(tl, "LANGKAH 2 / 4", 'RESEP <span class="hl-verm">1-KLIK</span> TANPA KETIK', "Klik R Demam langsung masuk keranjang, tanpa potong stok.", S[3].start);
-  MK.showDashRing(tl, "#ring-tab-resep", S[3].start + 0.2, 1.0);
-  MK.clickAt(tl, mode, "#tab-resep", S[3].start + 0.7);
-  MK.hide(tl, "#view-barang", S[3].start + 0.85);
-  MK.show(tl, "#view-resep", S[3].start + 0.85, "block");
+  // Beat 2 (S[2]): Highlight FEFO badge on photo card
+  tl.to("#amlo-ed", { scale: 1.08, backgroundColor: "#E3EFE9", duration: 0.35, yoyo: true, repeat: 3, ease: "power1.inOut" }, S[2].start + 0.5);
+  tl.to("#card-gratheos, #card-telon", { opacity: 1, duration: 0.3 }, S[2].end - 0.5);
   tl.call(() => {
-    document.getElementById("tab-barang").classList.remove("active-ink");
-    document.getElementById("tab-resep").classList.add("active-racik");
-  }, null, S[3].start + 0.85);
-  MK.showDashRing(tl, "#ring-rdemam", S[3].start + 1.5, 1.5);
-  MK.clickAt(tl, mode, "#chip-rdemam", S[3].start + 2.1);
-  MK.show(tl, "#cart-item-resep", S[3].start + 2.25, "flex");
-  tl.call(() => {
-    document.getElementById("chip-rdemam").classList.add("selected");
-    document.getElementById("cart-count").textContent = "2 ITEM";
-    document.getElementById("cart-total").textContent = "Rp57.000";
-  }, null, S[3].start + 2.25);
-  MK.showToast(tl, "Resep R Demam +1 masuk keranjang", S[4].start + 0.1, 2.2);
+    document.getElementById("search-text").textContent = "";
+  }, null, S[2].end - 0.3);
 
-  // Beat 4: + Resep Lain + Simpan ke daftar resep
-  MK.setStep(tl, "LANGKAH 3 / 4", 'SIMPAN <span class="hl-green">RESEP BARU</span>', "Centang simpan agar besok tinggal 1 klik.", S[5].start);
-  MK.showDashRing(tl, "#ring-resep-lain", S[5].start + 0.1, 0.9);
-  MK.clickAt(tl, mode, "#btn-resep-lain", S[5].start + 0.6);
-  tl.to("#modal-resep", { opacity: 1, duration: 0.25 }, S[5].start + 0.8);
-  MK.showDashRing(tl, "#ring-check-resep", S[5].start + 1.5, 2.2);
-  tl.to("#modal-resep", { opacity: 0, duration: 0.22 }, S[5].end - 0.3);
-
-  // Beat 5: Diskon + Simpan Transaksi
-  MK.setStep(tl, "LANGKAH 4 / 4", 'DISKON, SIMPAN &amp; <span class="hl-verm">EXCEL</span>', "Cash/Transfer, diskon instan, dan Export Excel (.xlsx).", S[6].start);
-  const scrollY1 = isDesktop ? 0 : -240;
-  if (!isDesktop) MK.scrollInner(tl, scrollY1, S[6].start, 0.5);
-  MK.showDashRing(tl, "#ring-diskon", S[6].start + 0.4, 1.1);
-  MK.clickAt(tl, mode, "#btn-diskon", S[6].start + 0.9, scrollY1);
-  MK.show(tl, "#diskon-row", S[6].start + 1.05, "flex");
+  // Beat 3 (S[3]): 1-click R Demam on the same screen (no tab switch!)
+  MK.setStep(tl, "LANGKAH 2 / 4", '<span class="hl-verm">RESEP 1-KLIK</span> TANPA PINDAH TAB', "Bagian Resep tampil terpisah di atas, tanpa potong stok.", S[3].start);
+  MK.showDashRing(tl, "#ring-rdemam", S[3].start + 0.8, 1.6);
+  MK.clickAt(tl, mode, "#chip-rdemam", S[3].start + 1.4);
   tl.call(() => {
-    document.getElementById("cart-total").textContent = "Rp52.000";
-  }, null, S[6].start + 1.05);
-  MK.showDashRing(tl, "#ring-simpan", S[6].start + 2.1, 1.2);
-  MK.clickAt(tl, mode, "#btn-simpan-trx", S[6].start + 2.6, scrollY1);
-  MK.show(tl, "#row-new-trx", S[6].start + 2.75, "table-row");
-  tl.call(() => {
-    document.getElementById("topbar-masuk").textContent = "Rp460.000";
-  }, null, S[6].start + 2.75);
-  MK.showStamp(tl, "#stamp-saved", S[6].start + 2.8, 2.0);
-  MK.showToast(tl, "Tersimpan TRX-20261222-006", S[6].start + 2.85, 2.2);
+    setText("badge-rdemam-qty", "1x");
+    setText("sticky-cart-badge", "2");
+  }, null, S[3].start + 1.85);
+  MK.showToast(tl, "R Demam +1 masuk keranjang", S[3].start + 1.95, 1.8);
 
-  // Beat 6: Export Excel
-  const scrollY2 = isDesktop ? 0 : -480;
-  if (!isDesktop) MK.scrollInner(tl, scrollY2, S[7].start, 0.55);
-  MK.showDashRing(tl, "#ring-export", S[7].start + 0.6, 2.2);
-  MK.clickAt(tl, mode, "#btn-export-xlsx", S[7].start + 1.3, scrollY2);
-  MK.showToast(tl, "Penjualan_2026-12-22.xlsx diunduh", S[7].start + 1.5, 2.8);
+  // Beat 4 (S[4]): Spotlight sticky top-right Cart Shortcut
+  MK.setStep(tl, "LANGKAH 3 / 4", 'SHORTCUT KERANJANG <span class="hl-green">STICKY</span>', "Selalu terlihat di pojok kanan atas di seluruh halaman.", S[4].start);
+  MK.showArrow(tl, arrCart, S[4].start + 0.4, 3.8);
+  MK.showDashRing(tl, "#ring-sticky-cart", S[4].start + 0.8, 2.6);
+
+  // Beat 5 (S[5]): Click sticky shortcut -> open Slide-Over Cart Drawer + full CRUD (qty +1, diskon -Rp5.000)
+  MK.clickAt(tl, mode, "#btn-sticky-cart", S[5].start + 0.3);
+  tl.to("#cart-drawer-backdrop", { opacity: 1, duration: 0.25 }, S[5].start + 0.65);
+  tl.to("#cart-drawer-panel", { x: 0, duration: 0.35, ease: "power2.out" }, S[5].start + 0.65);
+
+  MK.showDashRing(tl, "#ring-drawer-plus", S[5].start + 1.6, 1.0);
+  MK.clickAt(tl, mode, "#btn-drawer-plus", S[5].start + 1.9);
+  tl.call(() => {
+    setText("drawer-amlo-qty", "2");
+    setText("drawer-amlo-sub", "Rp16.000");
+    setText("drawer-count-badge", "3 ITEM");
+    setText("sticky-cart-badge", "3");
+    setText("cart-total", "Rp65.000");
+  }, null, S[5].start + 2.3);
+
+  MK.showDashRing(tl, "#ring-diskon", S[5].start + 3.2, 1.1);
+  MK.clickAt(tl, mode, "#btn-diskon", S[5].start + 3.5);
+  tl.set("#diskon-row", { display: "flex" }, S[5].start + 3.9);
+  tl.call(() => {
+    document.getElementById("cart-total").textContent = "Rp60.000";
+  }, null, S[5].start + 3.9);
+
+  // Beat 6 (S[6]): Save transaction from Cart Drawer
+  MK.setStep(tl, "LANGKAH 4 / 4", 'SIMPAN + <span class="hl-green">EXPORT EXCEL</span>', "Nota langsung tercatat dan stok terpotong otomatis.", S[6].start);
+  MK.showDashRing(tl, "#ring-simpan", S[6].start + 0.7, 1.4);
+  MK.clickAt(tl, mode, "#btn-simpan-trx", S[6].start + 1.2);
+  tl.to("#cart-drawer-panel", { x: "100%", duration: 0.3, ease: "power2.in" }, S[6].start + 1.65);
+  tl.to("#cart-drawer-backdrop", { opacity: 0, duration: 0.25 }, S[6].start + 1.75);
+  tl.call(() => {
+    setText("sticky-cart-badge", "0");
+    setText("topbar-masuk", "Rp468.000");
+  }, null, S[6].start + 1.85);
+  tl.set("#row-new-trx", { display: "table-row" }, S[6].start + 1.9);
+  MK.showStamp(tl, "#stamp-saved", S[6].start + 1.95, 1.9);
+
+  // Beat 7 (S[7]): Scroll to Penjualan & Export Excel
+  MK.scrollInner(tl, isDesktop ? -160 : -240, S[7].start + 0.2, 0.55);
+  MK.showDashRing(tl, "#ring-export", S[7].start + 0.85, 1.6);
+  MK.clickAt(tl, mode, "#btn-export-xlsx", S[7].start + 1.35, isDesktop ? -160 : -240);
+  MK.showToast(tl, "Export Excel penjualan 2026-12-22 berhasil.", S[7].start + 1.8, 2.2);
 };

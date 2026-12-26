@@ -46,8 +46,14 @@
     };
   }
 
-  function buildChromeHTML({ mode, activeNav, epCode, epTag, headlineHtml, subtext, actorName = "Ica (owner)", masukText = "Rp408.000", bodyHtml, overlayHtml = "" }) {
+  function buildChromeHTML({ mode, activeNav, epCode, epTag, headlineHtml, subtext, actorName = "Ica (owner)", masukText = "Rp408.000", showCartShortcut = false, bodyHtml, overlayHtml = "" }) {
     const isDesktop = mode === "desktop";
+    const cartBtnDesk = showCartShortcut
+      ? `<span class="mvp-cart-btn" id="btn-sticky-cart"><span>Keranjang</span><span class="mvp-cart-badge" id="sticky-cart-badge">0</span><span class="dash-ring" id="ring-sticky-cart"></span></span>`
+      : "";
+    const cartBtnMob = showCartShortcut
+      ? `<span class="mvp-cart-btn" id="btn-sticky-cart" style="padding:5px 9px;font-size:12px;"><span>Keranjang</span><span class="mvp-cart-badge" id="sticky-cart-badge">0</span><span class="dash-ring" id="ring-sticky-cart"></span></span>`
+      : "";
     const navItemsHtml = NAV_ITEMS.map((n) => {
       const active = n.id === activeNav ? " active" : "";
       const badge = n.badge ? `<span class="sidebar-badge">${n.badge}</span>` : "";
@@ -88,7 +94,7 @@
             <div class="mvp-topbar-right">
               <span class="mvp-pill-date">2026-12-22</span>
               <span class="mvp-pill-masuk" id="topbar-masuk">${masukText}</span>
-              <span class="mvp-actor">${actorName}</span>
+              ${cartBtnDesk}
             </div>
           </header>
           <div class="mvp-body">
@@ -109,6 +115,7 @@
           </div>
           <div class="mvp-topbar-right">
             <span class="mvp-pill-masuk" id="topbar-masuk">${masukText}</span>
+            ${cartBtnMob}
           </div>
         </header>
         <div class="mvp-body">

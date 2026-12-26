@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { useApotekStore } from '@/stores/apotek'
 import { formatRp, formatDateTime, ledgerLabel } from '@/utils/format'
 import ReverseModal from '@/components/ReverseModal.vue'
+import { compressImageFile, getFallbackProductSvg, handleProductImgError } from '@/utils/image'
 
 const route = useRoute()
 const store = useApotekStore()
@@ -117,19 +118,38 @@ function savePrice() {
   priceModal.value = null
 }
 
+const compressingPhoto = ref(false)
+
 function openNewProd() {
   prodModal.value = {
     isEdit: false, id: null,
     kode: `A${String(store.products.length + 1).padStart(4, '0')}`,
-    nama: '', sediaan: 'STRIP', satuan: 'BOX', hargaJual: 10000, stokAwal: 20, stokMin: 10, expiredDate: '', catatanHarga: ''
+    nama: '', sediaan: 'STRIP', satuan: 'BOX', hargaJual: 10000, stokAwal: 20, stokMin: 10, expiredDate: '', catatanHarga: '', foto: ''
   }
 }
 function openEditProd(p) {
   prodModal.value = {
     isEdit: true, id: p.id,
     kode: p.kode, nama: p.nama, sediaan: p.sediaan, satuan: p.satuan,
-    hargaJual: p.hargaJual, stokMin: p.stokMin ?? 10, catatanHarga: ''
+    hargaJual: p.hargaJual, stokMin: p.stokMin ?? 10, catatanHarga: '', foto: p.foto || ''
   }
+}
+async function onProdPhotoFile(e) {
+  const file = e.target.files?.[0]
+  if (!file || !prodModal.value) return
+  compressingPhoto.value = true
+  try {
+    prodModal.value.foto = await compressImageFile(file, { maxDim: 320, quality: 0.72 })
+    store.notify('Foto berhasil dikompres dan siap disimpan.')
+  } catch (err) {
+    store.notify(err?.message || 'Gagal memproses foto', 'error')
+  } finally {
+    compressingPhoto.value = false
+    e.target.value = ''
+  }
+}
+function onTableImgError(e, item) {
+  handleProductImgError(e, item)
 }
 function saveProd() {
   const f = prodModal.value
@@ -226,8 +246,21 @@ function confirmLedgerReverse(reason) {
               <tr v-for="r in filteredRows" :key="r.product.id" :class="r.product.aktif === false ? 'bg-paper/80 opacity-60' : 'hover:bg-paper/40'">
                 <td class="td font-mono text-xs text-muted whitespace-nowrap">{{ r.product.kode }}</td>
                 <td class="td text-sm font-medium">
-                  <span :class="r.product.aktif === false ? 'line-through' : ''">{{ r.product.nama }}</span>
-                  <span v-if="r.product.aktif === false" class="ml-1.5 font-mono text-[10px] text-danger">[TERHAPUS]</span>
+                  <div class="flex items-center gap-2">
+                    <img
+                      :src="r.product.foto || getFallbackProductSvg(r.product.sediaan, r.product.kode)"
+                      :alt="r.product.nama"
+                      width="32"
+                      height="32"
+                      loading="lazy"
+                      class="w-8 h-8 rounded-[4px] object-cover border border-line bg-paper shrink-0"
+                      @error="onTableImgError($event, r.product)"
+                    />
+                    <div class="min-w-0">
+                      <span :class="r.product.aktif === false ? 'line-through' : ''">{{ r.product.nama }}</span>
+                      <span v-if="r.product.aktif === false" class="ml-1.5 font-mono text-[10px] text-danger">[TERHAPUS]</span>
+                    </div>
+                  </div>
                 </td>
                 <td class="td font-mono text-[11px] text-muted whitespace-nowrap">{{ r.product.sediaan }}/{{ r.product.satuan }}</td>
                 <td class="td text-right font-mono text-xs tabular-nums whitespace-nowrap">{{ formatRp(r.product.hargaJual) }}</td>
@@ -317,7 +350,7 @@ function confirmLedgerReverse(reason) {
               <div class="flex items-center gap-1.5">
                 <select v-model="it.productId" @change="onReceiptProductChange(it)" class="field flex-1 min-w-0 text-xs py-1.5">
                   <option value="" disabled>Pilih obat...</option>
-                  <option v-for="p in store.activeProducts" :key="p.id" :value="p.id">{{ p.kode }} — {{ p.nama }}</option>
+                  <option v-for="p in store.activeProducts" :key="p.id" :value="p.id">{{ p.kode }}: {{ p.nama }}</option>
                 </select>
                 <button v-if="receiptForm.items.length > 1" @click="receiptForm.items.splice(idx, 1)" class="btn-ghost px-2 py-1.5 text-xs shrink-0">×</button>
               </div>
@@ -410,7 +443,7 @@ function confirmLedgerReverse(reason) {
               </span>
             </div>
             <p class="text-[11px] text-muted">
-              Hanya nama &amp; harga — tidak terkait stok daftar obat.
+              Hanya nama &amp; harga: tidak terkait stok daftar obat.
             </p>
           </div>
 
@@ -555,6 +588,34 @@ function confirmLedgerReverse(reason) {
         <div v-if="prodModal.isEdit">
           <label class="label">Catatan Harga (jika berubah)</label>
           <input v-model="prodModal.catatanHarga" class="field text-xs" placeholder="Opsional..." />
+        </div>
+        <div class="border border-line rounded-[4px] bg-paper/60 p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="label mb-0">Foto Produk (URL atau Upload Kompres)</span>
+            <button v-if="prodModal.foto" type="button" @click="prodModal.foto = ''" class="text-[11px] font-semibold text-danger hover:underline">Hapus Foto</button>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <img
+              :src="prodModal.foto || getFallbackProductSvg(prodModal.sediaan, prodModal.kode)"
+              :alt="prodModal.nama || 'Preview foto produk'"
+              width="52"
+              height="52"
+              class="w-[52px] h-[52px] rounded-[4px] object-cover border border-line bg-white shrink-0"
+              @error="onTableImgError($event, prodModal)"
+            />
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <input
+                v-model="prodModal.foto"
+                class="field text-xs font-mono"
+                placeholder="https://... (URL gambar)"
+                aria-label="URL Foto Produk"
+              />
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-apotek cursor-pointer hover:underline rounded-[4px] px-1 py-0.5 focus-within:ring-2 focus-within:ring-apotek">
+                <input type="file" accept="image/*" class="sr-only" @change="onProdPhotoFile" />
+                <span>{{ compressingPhoto ? 'Mengompres foto...' : 'Atau upload file foto (auto-kompres)' }}</span>
+              </label>
+            </div>
+          </div>
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button @click="prodModal = null" class="btn-ghost">Batal</button>
